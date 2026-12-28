@@ -1,0 +1,182 @@
+/* Nero e rosso come il nastro della macchina da scrivere. Il rosso dice sempre che cosa fare. */
+:root{color-scheme:light;--desk:#c9ad7c;--tab:#b3945f;--paper:#fff;--ink:#1f1c1a;--red:#b01e28;--grey:#6a645d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 18px/1.6 "Courier Prime","Courier New",monospace;overflow-x:clip}
+.in{max-width:980px;margin:auto;padding:28px max(16px,3vw) 40px}
+h1,h2,h3,p,ol{margin:0}p{max-width:62ch;text-wrap:pretty}
+h1,h2,h3,.tabs,.num{font-family:"Special Elite","Courier Prime","Courier New",monospace;font-weight:400}
+h1{font-size:clamp(32px,5.4vw,50px);line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,38px);line-height:1.15}
+h3{font-size:20px;line-height:1.35}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+:root[lang=it] [lang=de],:root[lang=de] [lang=it]{display:none!important}
+.leva{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:400 18px/1 "Special Elite","Courier Prime",monospace;cursor:pointer}
+.leva i{width:58px;height:30px;border:2px solid var(--ink);border-radius:16px;background:var(--paper);position:relative}
+.leva i::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--red);transition:left .15s}
+.leva[aria-checked=true] i::after{left:30px}
+.g{font-style:normal;border-bottom:2px dotted var(--red);cursor:help}
+.g:focus-visible{outline-offset:2px}
+#tip{position:fixed;z-index:9;max-width:min(280px,90vw);padding:6px 12px;background:var(--ink);color:#fff;font:400 17px/1.35 "Courier Prime","Courier New",monospace;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.leva i::after{transition:none}}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tabs button{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 16px;border:0;border-radius:10px 10px 0 0;background:var(--tab);color:var(--ink);font:inherit;font-size:19px;line-height:1.15;text-align:left;cursor:pointer}
+.tabs .num{font-size:30px}
+.tabs [aria-selected=true]{background:var(--paper)}
+.tabs [aria-selected=true] .num{color:var(--red)}
+.sheet{background:var(--paper);padding:clamp(24px,5vw,56px);box-shadow:0 10px 0 -4px #a58a59,0 20px 0 -8px #927848}
+.do{color:var(--red);font-weight:700;font-size:20px;margin-top:14px}
+.txt{font-size:20px;margin-top:16px}
+.casa{font:700 clamp(9px,2.05vw,16px)/1.15 "Courier Prime","Courier New",monospace;margin:18px 0 4px;white-space:pre;overflow:hidden}
+.due-q{margin-top:30px}
+.casa b{color:var(--red)}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{padding:0;margin-bottom:8px}
+.lev{display:flex;flex-wrap:wrap;gap:4px 28px}
+.lev label,.ob label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.lev input,.ob input{flex:none;appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);display:grid;place-items:center;font:700 24px/1 "Special Elite",monospace;color:var(--red)}
+.lev input:checked::after,.ob input:checked::after{content:"x"}
+.lev input:checked+span{font-weight:700}
+.parte{margin-top:28px;padding-top:24px;border-top:2px dashed var(--ink)}
+.parte h3{font-size:26px}.parte>.do,.scrivi>.do{margin-top:0}
+h4{margin:0;font:400 20px/1.3 "Special Elite","Courier Prime",monospace}
+.giorno{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--ink);border:2px solid var(--ink);margin-top:20px}
+.giorno>div{background:var(--paper);min-height:150px;display:grid}
+.carta{border:0;margin:0;padding:0;background:var(--desk);color:var(--ink);font:400 40px/1 "Special Elite","Courier Prime",monospace;cursor:pointer;width:100%}
+.carta:hover{color:var(--red)}.carta:focus-visible{outline:3px solid var(--red);outline-offset:-6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.faccia{padding:16px 18px}.faccia:focus{outline:0}.carta[hidden],.faccia[hidden],.copri[hidden]{display:none}
+.copri{border:0;background:none;padding:10px 0;margin-top:6px;font:inherit;font-size:16px;color:var(--ink);text-decoration:underline;cursor:pointer}
+.giorno p{margin:0}
+@media(max-width:620px){.giorno{grid-template-columns:minmax(0,1fr)}.giorno>div{min-height:72px}}
+.chunks{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:16px 18px}
+.chunks li{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:7px 18px;margin-bottom:12px;max-width:100%}
+.chunks li::before,.chunks li::after{content:"";position:absolute;left:24px;top:100%;border:solid transparent;border-width:14px 14px 0 0;border-top-color:var(--ink)}
+.chunks li::after{left:26px;top:calc(100% - 1px);border-width:10px 10px 0 0;border-top-color:var(--paper)}
+.chunks li:nth-child(even)::before{left:auto;right:24px;border-width:14px 0 0 14px}
+.chunks li:nth-child(even)::after{left:auto;right:26px;border-width:10px 0 0 10px}
+.ricorda{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:20px;padding:16px 20px;border:2px solid var(--ink);background:#efe4cd}
+.ricorda p{flex:1 1 220px;font:400 clamp(20px,2.8vw,24px)/1.35 "Special Elite","Courier Prime",monospace}
+.mini{flex:none;width:208px;height:108px;overflow:hidden}
+.mini pre{margin:0;width:max-content;font:700 10px/1.1 "Courier Prime","Courier New",monospace;transform:scale(.65);transform-origin:0 0;-webkit-text-stroke:.7px currentColor}.ricorda+fieldset{margin-top:24px}.mini b{color:var(--red)}
+.scelta{display:grid;grid-template-columns:repeat(4,max-content);align-items:center;gap:6px 14px}.chunks .scelta{padding:14px 18px}
+.op{background:#efe4cd;border-radius:6px;padding:3px 10px;align-self:stretch}
+@media(max-width:620px){.scelta{grid-template-columns:auto auto min-content auto;gap:5px;font-size:14px}.scelta>*{min-width:min-content}.chunks .scelta{padding:12px 10px}.op{padding:3px 5px}}
+.foglio{margin-top:22px}
+.dossier{display:flex;flex-wrap:wrap;align-items:center;gap:12px 36px;margin-top:20px}
+.dossier svg{overflow:visible;flex:1 1 300px;max-width:440px;width:100%;height:auto}
+.dossier p{flex:1 1 190px;font:400 clamp(28px,4.4vw,38px)/1.2 "Special Elite","Courier Prime",monospace}
+.dossier b{font-weight:400;color:var(--red)}
+.dossier text{font-family:"Special Elite","Courier Prime",monospace;fill:var(--ink)}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:32px}
+.btn{font:400 19px/1.2 "Special Elite","Courier Prime",monospace;min-height:48px;padding:10px 22px;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer}
+.btn.w{background:none;border-color:var(--ink);color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.tabs :focus-visible{outline-offset:-5px}
+details{margin-top:38px;border-top:1px solid var(--grey);font-size:16px}
+.ins{margin-top:8px;border:0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;width:fit-content;color:var(--grey)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"[+]"}details[open]>summary::before{content:"[-]"}
+details p+p,details ol{margin-top:10px}
+.sheet{scroll-margin-top:16px}
+[hidden]{display:none!important}
+.ob label{padding:7px 0;line-height:1.4}
+.ob{border-top:2px dashed var(--ink);font-size:18px;padding-top:10px}.ob summary{color:var(--ink);font:400 20px/1.3 "Special Elite","Courier Prime",monospace}.ob .do{margin:4px 0 6px}
+.conf{margin:6px 0 0;padding-left:1.4em;font-size:20px;list-style:"– "}
+.filmati{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 28px;margin-top:26px}
+.filmati a{display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none;font-size:16px}
+.filmati b{font:400 20px/1.3 "Special Elite","Courier Prime",monospace}
+.filmati .tit{font:400 19px/1.3 "Special Elite","Courier Prime",monospace;margin-top:6px}.filmati a:hover .tit{text-decoration:underline}
+.video{display:grid;place-items:center;aspect-ratio:16/9;background:var(--ink)}.video iframe{display:block;width:100%;height:100%;border:0}
+.tri{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--red)}
+.tri::before{content:"";margin-left:6px;border:15px solid transparent;border-left:24px solid #fff;border-right:0}
+@media(max-width:600px){.tabs button{flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;font-size:15px}.tabs .num{font-size:24px}}
+@media print{body{background:none}.tabs,.go,details:not(.ob){display:none}.sheet{display:block!important;box-shadow:none;padding:20px 0}}
+/* --- modulo 2 e home --- */
+.abbina{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px 24px;margin-top:18px}
+.abbina>div{display:flex;flex-direction:column;gap:10px}
+.abbina button{flex:1 0 auto;min-height:52px;padding:9px 16px;border:2px solid var(--ink);background:#efe4cd;color:var(--ink);font:400 17px/1.4 "Courier Prime","Courier New",monospace;text-align:left;cursor:pointer}
+.nomi button{font:400 19px/1.25 "Special Elite","Courier Prime",monospace}
+.motivi button{background:var(--paper)}
+.abbina button:hover{border-color:var(--red)}
+.abbina button[aria-pressed=true]{background:var(--ink);color:#fff}
+#esito{min-height:32px;margin-top:14px;font-weight:700}
+.trovati{list-style:none;margin:6px 0 0;padding:0}
+.trovati li{padding:14px 0;border-top:2px dashed var(--ink)}
+.trovati b{font:400 21px/1.3 "Special Elite","Courier Prime",monospace;color:var(--red)}
+.nomi small{display:block;font:400 15px/1.3 "Courier Prime","Courier New",monospace}
+.trovati small{display:block;font-size:16px;color:var(--grey)}.trovati a{color:inherit}
+@media(max-width:620px){.abbina{gap:12px 10px}.abbina button{padding:8px 9px;font-size:15px}.nomi button{font-size:14px;padding:8px 7px}.abbina{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.nomi small{font-size:12px}}
+.ins a{color:inherit}
+.su{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font:400 18px/1 "Special Elite","Courier Prime",monospace;text-underline-offset:4px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+/* Tabella per insegnanti */
+.tab{width:100%;border-collapse:collapse;font-size:15px;line-height:1.4;margin-top:14px}
+.tab th,.tab td{padding:8px 14px 8px 0;border-top:1px solid var(--grey);text-align:left;vertical-align:top}.tab td:first-child{white-space:nowrap;font-weight:700}
+@media(max-width:620px){.tab thead{display:none}.tab tr{display:block;border-top:1px solid var(--grey);padding:8px 0}.tab td{display:block;border:0;padding:2px 0}.tab td[data-t]::before{content:attr(data-t)": ";font-weight:700}}
+h1.lungo{flex:1 1 420px;font-size:clamp(28px,4.4vw,42px)}
+header:has(.lungo){align-items:flex-start;margin-bottom:12px}
+.sottotitolo{font-size:19px;line-height:1.5;margin-bottom:28px}
+.impressum{margin-top:36px;padding-top:16px;border-top:2px dashed var(--ink);font-size:16px;line-height:1.5}.impressum h2{font-size:20px;margin-bottom:4px}
+/* Home: ogni finestra della casa è un modulo */
+.tetto{height:clamp(56px,11vw,116px);background:var(--ink);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
+.muro{background:var(--paper);border:3px solid var(--ink);border-top:0;padding:clamp(18px,4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,36px)}
+.fin{position:relative;display:grid;min-height:290px;border:3px solid var(--ink);background:#efe4cd;overflow:hidden}
+.dentro{display:flex;flex-direction:column;padding:62px 18px 18px;color:var(--ink);text-decoration:none}
+.fin .num{font-size:44px;line-height:1;color:var(--red)}
+.fin b{font:400 clamp(20px,2.5vw,25px)/1.2 "Special Elite","Courier Prime",monospace;margin:6px 0 10px}
+.fin .descr{font-size:16px;line-height:1.5}
+a.dentro:hover{background:var(--paper)}a.dentro:hover b{text-decoration:underline;text-underline-offset:4px}
+a.dentro:focus-visible{outline-offset:-6px}
+.buio{background:var(--ink);color:#efe4cd;align-items:center;justify-content:center;font:400 22px/1.2 "Special Elite","Courier Prime",monospace}
+/* La serranda alzata lascia vedere in alto tre stecche con la maniglia */
+.serranda{position:absolute;inset:0;width:100%;padding:0;border:0;border-bottom:3px solid var(--ink);background:repeating-linear-gradient(to top,#8c151e 0 3px,var(--red) 3px 16px);display:grid;place-items:center;cursor:pointer;transition:transform .7s cubic-bezier(.35,0,.3,1)}
+.serranda[aria-expanded=true]{transform:translateY(calc(-100% + 48px))}
+.serranda:hover .maniglia{background:var(--desk)}
+.serranda:focus-visible{outline:3px solid #fff;outline-offset:-7px}
+.targa{background:var(--paper);color:var(--ink);border:3px solid var(--ink);padding:6px 14px 2px;font:400 32px/1.1 "Special Elite","Courier Prime",monospace}
+.maniglia{position:absolute;bottom:13px;left:50%;width:64px;height:16px;margin-left:-32px;border:3px solid var(--ink);border-radius:8px;background:var(--paper)}
+@media(prefers-reduced-motion:reduce){.serranda{transition:none}}
+.terra{height:12px;background:var(--ink);margin:0 -10px}
+.sotto{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:28px}
+@media(max-width:760px){.muro{grid-template-columns:repeat(2,minmax(0,1fr))}.fin{grid-column:1/-1;min-height:0}.fin.chiusa{grid-column:auto;min-height:150px}}
+/* Gioco: regole numerate e miniature delle carte */
+.passi{list-style:none;padding:0;margin:26px 0;display:grid;gap:16px;counter-reset:p}
+.passi li{counter-increment:p;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:center}
+.passi li::before{content:counter(p);width:44px;height:44px;border:3px solid var(--red);border-radius:50%;display:grid;place-items:center;padding-top:4px;font:400 22px/1 "Special Elite","Courier Prime",monospace}
+.passi span{max-width:62ch}.parte h4{margin-top:30px}
+.mini-carte{display:grid;grid-template-columns:repeat(auto-fit,252px);justify-content:space-between;gap:28px 14px;margin:28px 0 34px}
+.mini-carte figure{margin:0}.mini-carte figcaption{margin-top:14px;font:400 17px/1.35 "Special Elite","Courier Prime",monospace}
+.scala{zoom:.69}
+.k{position:relative;width:93mm;height:92mm;background:#fff;border:2px solid var(--ink);padding:4.5mm 6mm;display:flex;flex-direction:column;font-size:11pt;line-height:1.4;overflow:hidden}
+.mazzetto .k{box-shadow:5px 5px 0 -1px #efe4cd,5px 5px 0 1px var(--ink),10px 10px 0 -1px #efe4cd,10px 10px 0 1px var(--ink)}
+.k h3{font-size:12.5pt;line-height:1.25;margin-top:1.5mm}
+.k .set{display:flex;align-items:center;gap:2.5mm;font:400 14pt/1 "Special Elite",monospace;color:var(--red)}.k .set small{margin-left:auto;font:400 9pt/1 "Courier Prime",monospace;color:#5b554e}
+.k .n{width:8.5mm;height:8.5mm;border:.6mm solid var(--red);border-radius:50%;display:grid;place-items:center;font:400 13pt/1 "Special Elite",monospace;padding-top:.8mm}
+.k .t{margin-top:2mm}.k i{font-style:normal;border-bottom:.5mm dotted var(--red)}
+.k footer{margin-top:auto;font-size:9pt;line-height:1.35}.k .gl{border-top:.3mm solid #8d867d;padding-top:1.5mm;margin-bottom:1.5mm;font-size:9.5pt}
+.k .chi{display:flex;justify-content:space-between;color:#5b554e;font-size:8.3pt;white-space:nowrap}
+.k.f{padding:6mm 7mm 5.5mm}.k.f::before{content:"";position:absolute;inset:2.5mm;border:.7mm solid var(--red)}.k.f h3{color:var(--red);font-size:15pt;margin-top:0}
+.k.f .t{margin-bottom:2mm;font-size:10.6pt;line-height:1.35}.k .q{margin-top:auto;margin-bottom:3mm;font-size:10pt;line-height:1.35}.k.f footer{margin-top:0}
+.k ol{padding-left:6mm;margin:2.5mm 0 0;font-size:10pt;line-height:1.3}.k li{margin-bottom:1.4mm}.k.d b{color:var(--red)}
+.fonte{margin-top:24px;font-size:15px;line-height:1.45;color:var(--grey)}
+@media(max-width:400px){.tabs button{padding:8px 6px;font-size:14px}}
+/* Modulo 2, primo passo: pellicola, scene, carte da girare */
+.pellicola{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px;padding:24px 12px;scroll-margin-top:12px;background:repeating-linear-gradient(90deg,#efe4cd 0 12px,transparent 12px 26px) 7px 7px/100% 10px repeat-x,repeating-linear-gradient(90deg,#efe4cd 0 12px,transparent 12px 26px) 7px calc(100% - 7px)/100% 10px repeat-x,var(--ink)}
+.pellicola button{display:flex;flex-direction:column;padding:0;border:3px solid transparent;background:#efe4cd;color:var(--ink);font:400 17px/1.25 "Special Elite","Courier Prime",monospace;text-align:left;cursor:pointer}
+.pellicola img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;filter:grayscale(1)}
+.pellicola button>span{padding:9px 10px 7px}.pellicola b{font-weight:400;color:var(--red);font-size:22px}
+.pellicola [aria-current=true]{border-color:var(--red);background:var(--paper)}.pellicola [aria-current=true] img,.pellicola button:hover img{filter:none}
+.pellicola :focus-visible{outline-color:#fff}
+.scena{margin-top:28px}.scena:focus{outline:0}.scena>h3{font-size:28px}.scena h4{margin-top:24px}
+.scena .parte .do:not(:first-child),.scena .gira+.do{margin-top:30px}
+.foto{display:block;width:min(100%,520px);height:auto;margin-top:20px;border:3px solid var(--ink)}
+.filmato{margin:20px 0 0;max-width:716px}.filmato video{display:block;width:100%;height:auto;max-height:78vh;background:var(--ink)}
+.filmato figcaption{margin-top:8px;font-size:15px;line-height:1.45;color:var(--grey)}.filmato a{color:inherit}
+.copione{margin-top:6px;border:0;font-size:17px}
+.gira{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.gira button{display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:110px;padding:18px 20px;border:2px solid var(--ink);background:var(--desk);color:var(--ink);font:400 18px/1.5 "Courier Prime","Courier New",monospace;text-align:left;cursor:pointer}
+.gira button:hover{border-color:var(--red)}.gira [aria-expanded=true]{background:var(--paper)}
+.gira .retro{padding-top:12px;border-top:2px dashed var(--ink);color:var(--red);font-weight:700}
+.gira .retro b{font:400 24px/1.3 "Special Elite","Courier Prime",monospace}
+@media(max-width:620px){.pellicola{grid-template-columns:repeat(2,minmax(0,1fr))}.pellicola button{font-size:15px}}

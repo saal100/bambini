@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Figli degli stagionali: una storia da rielaborare</title>
+<meta name="description" content="Home di un sito didattico bilingue, italiano e tedesco, per il liceo: una sequenza di italiano e storia. Una casa con sei finestre: due sono aperte e portano ai moduli «Nessuno lo sa!» e «Testimonianze», le altre sono ancora chiuse. Le serrande si abbassano e si alzano con un clic. Testo da macchina da scrivere, una levetta per la lingua e un dossier da stampare.">
+<meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<div class="in">
+<header>
+  <h1 class="lungo"><span lang="it">Figli degli stagionali: una storia da rielaborare</span><span lang="de">Kinder der Saisonniers: eine Geschichte zum Aufarbeiten</span></h1>
+  <button class="leva" id="leva" type="button" role="switch" aria-checked="false" aria-label="Deutsch"><span>Italiano</span><i></i><span>Deutsch</span></button>
+</header>
+<p class="sottotitolo"><span lang="it">Una sequenza didattica per l’insegnamento interdisciplinare al liceo, nelle materie italiano e storia</span><span lang="de">Eine Lektionsreihe für den interdisziplinären Gymnasialunterricht in den Fächern Italienisch und Geschichte</span></p>
+<main>
+  <!-- Ogni finestra è un modulo e ha una serranda: aria-expanded="true" = alzata, "false" = abbassata.
+       Quando un modulo è pronto: al posto di <div class="dentro buio"> un <a class="dentro"> come nei primi due, e aria-expanded="true". -->
+  <div class="tetto" aria-hidden="true"></div>
+  <div class="muro">
+    <div class="fin"><a class="dentro" href="modulo1.html"><span class="num">1</span>
+      <b><span lang="it">Nessuno lo sa!</span><span lang="de">Niemand weiss es!</span></b>
+      <span class="descr" lang="it">Immagina: sei in casa e nessuno deve saperlo. Che regole ti dai? Poi scopri la realtà.</span><span class="descr" lang="de">Stell dir vor: Du bist in der Wohnung und niemand darf es wissen. Welche Regeln gibst du dir? Dann entdeckst du die Wirklichkeit.</span></a><button class="serranda" type="button" aria-expanded="true" data-n="1"><span class="targa">1</span><i class="maniglia"></i></button></div>
+    <div class="fin"><a class="dentro" href="modulo2.html"><span class="num">2</span>
+      <b><span lang="it">Testimonianze</span><span lang="de">Zeugnisse</span></b>
+      <span class="descr" lang="it">Entra nell’epoca, scopri tanti nomi per la stessa storia e racconta la vita di un’altra persona.</span><span class="descr" lang="de">Tauch in die Zeit ein, entdecke viele Namen für dieselbe Geschichte und erzähl das Leben einer anderen Person.</span></a><button class="serranda" type="button" aria-expanded="true" data-n="2"><span class="targa">2</span><i class="maniglia"></i></button></div>
+    <div class="fin chiusa"><div class="dentro buio"><span lang="it">In arrivo</span><span lang="de">Folgt</span></div><button class="serranda" type="button" aria-expanded="false" data-n="3"><span class="targa">3</span><i class="maniglia"></i></button></div>
+    <div class="fin chiusa"><div class="dentro buio"><span lang="it">In arrivo</span><span lang="de">Folgt</span></div><button class="serranda" type="button" aria-expanded="false" data-n="4"><span class="targa">4</span><i class="maniglia"></i></button></div>
+    <div class="fin chiusa"><div class="dentro buio"><span lang="it">In arrivo</span><span lang="de">Folgt</span></div><button class="serranda" type="button" aria-expanded="false" data-n="5"><span class="targa">5</span><i class="maniglia"></i></button></div>
+    <div class="fin chiusa"><div class="dentro buio"><span lang="it">In arrivo</span><span lang="de">Folgt</span></div><button class="serranda" type="button" aria-expanded="false" data-n="6"><span class="targa">6</span><i class="maniglia"></i></button></div>
+  </div>
+  <div class="terra" aria-hidden="true"></div>
+  <div class="sotto"><a class="btn" href="dossier.html"><span lang="it">Dossier da stampare</span><span lang="de">Dossier zum Ausdrucken</span></a>
+    <p lang="it">Altri moduli sono in arrivo.</p><p lang="de">Weitere Module folgen.</p></div>
+</main>
+<footer class="impressum"><h2>Impressum</h2>
+  <p>Sara Alloatti <span lang="it">e</span><span lang="de">und</span> Urs Roemer<br><span lang="de-CH">Praktikumslehrpersonentagung, Universität Zürich</span>, 29.1.2027</p></footer>
+</div>
+<script>
+{
+const leva=document.getElementById('leva');let lingua='it';
+try{if(localStorage.getItem('nds-lingua')==='de')lingua='de'}catch{}
+// Serrande: un clic le abbassa o le alza. Dietro una serranda abbassata niente si può toccare.
+const serrande=document.querySelectorAll('.serranda');
+const nome=s=>{const su=s.getAttribute('aria-expanded')==='true';s.previousElementSibling.inert=!su;
+  s.setAttribute('aria-label',(lingua==='de'?(su?'Rollladen herunterlassen: Fenster ':'Rollladen hochziehen: Fenster '):(su?'Abbassa la serranda della finestra ':'Alza la serranda della finestra '))+s.dataset.n)};
+serrande.forEach(s=>s.addEventListener('click',()=>{s.setAttribute('aria-expanded',s.getAttribute('aria-expanded')!=='true');nome(s)}));
+const mostra=()=>{document.documentElement.lang=lingua;leva.setAttribute('aria-checked',lingua==='de');serrande.forEach(nome)};
+leva.addEventListener('click',()=>{lingua=lingua==='de'?'it':'de';try{localStorage.setItem('nds-lingua',lingua)}catch{}mostra()});
+mostra();
+}
+</script>
+</body>
+</html>

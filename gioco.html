@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Raccontami la tua storia! Gioco di carte</title>
+<meta name="description" content="Gioco di carte da stampare per il liceo, italiano e storia. Cinque biografie inventate di figli di lavoratori stagionali in Svizzera, otto carte con fatti storici per lo storico o la storica, cinque carte con domande e soluzioni per il finale. Si sceglie la versione: A1/A2 con note, B1, madrelingua (dal tedesco all’italiano) o solo tedesco. Fogli A4 bianchi con testo da macchina da scrivere, nero e rosso.">
+<meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* Stessa grafica del dossier. Ogni storia sta su un foglio A4 da ritagliare in sei carte. */
+:root{color-scheme:light;--desk:#c9ad7c;--ink:#1f1c1a;--red:#b01e28}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 12.5pt/1.5 "Courier Prime","Courier New",monospace}
+h1,h2,h3,p,ul,ol{margin:0}
+.se,h1,h2,h3{font-family:"Special Elite","Courier Prime",monospace;font-weight:400}
+.barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:20px 16px 0;max-width:210mm;margin:auto;font-size:18px}
+.barra label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.barra input{appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;font:700 24px/1 "Special Elite",monospace;color:var(--red)}
+.barra input:checked::after{content:"x"}.barra input:checked+span{font-weight:700}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#fogli{width:210mm;margin:0 auto;padding-bottom:20px}
+.a4{position:relative;width:210mm;height:297mm;margin:20px 0;padding:18mm;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.a4 h1{font-size:40pt;line-height:1.1;color:var(--red)}
+.a4 h2{font-size:25pt;line-height:1.2}
+/* carte */
+.carte{padding:10mm 12mm}
+.mazzo{display:grid;grid-template-columns:93mm 93mm;grid-template-rows:repeat(3,92mm);border:.3mm dashed #8d867d;width:max-content}
+.mazzo.due{grid-template-rows:repeat(2,92mm)}
+.k{position:relative;border:.3mm dashed #8d867d;padding:4.5mm 6mm 4.5mm;display:flex;flex-direction:column;font-size:11pt;line-height:1.4;overflow:hidden}
+.k h3{font-size:12.5pt;line-height:1.25;margin-top:1.5mm}
+.k .set{display:flex;align-items:center;gap:2.5mm;font:400 14pt/1 "Special Elite",monospace;color:var(--red)}.k .set small{margin-left:auto;font:400 9pt/1 "Courier Prime",monospace;color:#5b554e}
+.k .n{width:8.5mm;height:8.5mm;border:.6mm solid var(--red);border-radius:50%;display:grid;place-items:center;font:400 13pt/1 "Special Elite",monospace;padding-top:.8mm}
+.k .t{margin-top:2mm}
+.k i{font-style:normal;border-bottom:.5mm dotted var(--red)}
+.k footer{margin-top:auto;font-size:9pt;line-height:1.35}
+.k .gl{border-top:.3mm solid #8d867d;padding-top:1.5mm;margin-bottom:1.5mm;font-size:9.5pt}
+.k .chi{display:flex;justify-content:space-between;color:#5b554e}
+.tit{background:var(--desk);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tit .nome{font:400 33pt/1 "Special Elite",monospace;color:var(--red);margin-top:4mm}
+.tit ul{list-style:"– ";padding-left:5mm;margin:2mm 0 0}
+.tit .t{font-size:10.6pt;line-height:1.35}.tit b{margin-top:auto;padding-top:1.5mm}
+.tit .chi{margin-top:3mm;color:var(--ink)}
+.f{border:.3mm dashed #8d867d}.f::before{content:"";position:absolute;inset:2.5mm;border:.7mm solid var(--red);pointer-events:none}
+.f{padding:6mm 7mm 5.5mm}.f h3{color:var(--red);font-size:15pt;padding:0}
+.f .t{margin-bottom:2mm;font-size:10.6pt;line-height:1.35}.f .q{margin-top:auto;margin-bottom:3mm;font-size:10pt;line-height:1.35}.f footer{margin-top:0}.f .chi{font-size:8.3pt;white-space:nowrap}
+.d ol{padding-left:6mm;margin:2.5mm 0 0;font-size:10pt;line-height:1.3}.d li{margin-bottom:1.4mm}.d b{color:var(--red)}
+/* tabelle di controllo */
+table{border-collapse:collapse;width:100%;margin-top:5mm;font-size:8.7pt;line-height:1.28}
+th,td{border-top:.25mm solid #8d867d;padding:1.1mm 2mm 1.1mm 0;text-align:left;vertical-align:top}
+th{font-weight:700;border-top:0}
+td:first-child{white-space:nowrap}
+.testo{margin-top:4mm;font-size:10.5pt;line-height:1.4}
+.ins{padding:14mm 14mm}.testo a{color:var(--red)}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.barra{display:none}#fogli{zoom:1!important;padding:0}.a4{margin:0;break-after:page}.a4:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<div class="barra" style="padding-bottom:0"><a href="index.html" style="color:inherit;font:400 18px/1 'Special Elite',monospace;min-height:44px;display:inline-flex;align-items:center">Home</a><a href="modulo2.html#passo-3" style="color:inherit;font:400 18px/1 'Special Elite',monospace;min-height:44px;display:inline-flex;align-items:center">Regole</a></div>
+<div class="barra" id="barra" style="padding-top:0" role="radiogroup" aria-label="Versione"></div>
+<main id="fogli"></main>
+<script>
+{
+// Nel testo: [parola|traduzione] diventa parola sottolineata a puntini e nota in fondo alla carta.
+// Ogni carta: luogo e data, testo, fatti che si possono giocare, base nello studio, che cosa è inventato.
+const storie=[
+{nome:'Lucia',chi:'Racconta la tua vita. Usa le 5 carte, ma trasforma tutto al passato!',inizio:['Mi chiamo Lucia e sono nata a …','Quando avevo … anni, …'],c:[
+ ['Zurigo, aprile 1968','Nasco a Zurigo. Papà fa il [muratore|Maurer] e dorme in una [baracca|Baracke] con altri undici uomini. La mamma lavora in fabbrica e divide una camera con tre donne. Tutti e due hanno solo un permesso da [stagionale|Saisonnier]. Per ora io dormo nel letto della mamma.','SB','coniugi separati (65), baracca in 12 (67), camera in 4 (68)','nome, lavori, letto della mamma'],
+ ['Zurigo, luglio 1968','Ho tre mesi e non posso più restare in Svizzera: lo dice la legge. La [polizia degli stranieri|Fremdenpolizei] dà un ordine alla mamma: la bambina deve partire. Se resto, devono andare via anche i miei genitori. Ma io sono nata qui!','NF','limite dei tre mesi (73), ordine di partenza ed espulsione dei genitori (74)','la scena'],
+ ['Provincia di Avellino, 1970','Vivo dalla nonna. I miei genitori tornano solo d\'inverno, quando il contratto è finito. Dopo poco, però, ripartono, e io resto di nuovo con la nonna, a più di mille chilometri da mamma e papà. [Mi mancano|ich vermisse sie] ogni giorno …','SF','provincia di Avellino (67), tre mesi a casa (71), nonni (73)','la scena'],
+ ['Zurigo, 1972','La nonna [si è ammalata|ist krank geworden], non può più [occuparsi di me|sich um mich kümmern]. Arrivo a Zurigo con un permesso da turista. Poi il permesso scade, ma io resto. Ho quattro anni e vivo nascosta in una stanza. Non posso cantare, correre o piangere.','HF','nonna che non può badare al nipote (74), permesso turistico e clandestinità (73), divieti (73)','la malattia, la stanza'],
+ ['Vicino a Como, 1973','Qualcuno mi ha sentita e la polizia mi ha [scoperta|entdeckt]. I miei genitori mi portano in un [collegio|Internat] di suore in Italia, vicino alla frontiera. Qui posso giocare ad alta voce e presto andrò a scuola. I miei genitori mi mancano tantissimo e piango tutti i giorni.','ICH','istituti a Como (74), gestiti da religiosi (73)','la scoperta, il pianto']]},
+{nome:'Antonio',chi:'Racconta la tua vita. Usa le 5 carte, ma trasforma tutto al passato!',inizio:['Mi chiamo Antonio e sono nato in …','Quando avevo … anni, …'],c:[
+ ['Provincia di Lecce, marzo 1967','Ho tre anni. I miei genitori partono per la Svizzera con un contratto di nove mesi. Non possono portarmi con loro: è [vietato|verboten]. Io resto con la nonna. Quando l\'autobus parte, gli corro dietro.','SF','provincia di Lecce (67), nove mesi e divieto (65-66), nonni (73)','l\'autobus'],
+ ['Provincia di Lecce, 1968','La nonna mi legge una lettera di papà. A Berna lui vive in una [baracca|Baracke] e [risparmia|spart] su tutto, anche sul mangiare: vuole farmi studiare. Per il permesso annuale servono cinque stagioni [di fila|hintereinander]. Lui è solo alla seconda.','BA','baracca (67), risparmio per far studiare i figli (69), cinque anni di fila (66)','la lettera'],
+ ['Berna, estate 1971','Ho sette anni. Arrivo con un permesso da turista per tre mesi. Quando [scade|abläuft], non riparto. Adesso viviamo tutti in una stanza. Papà chiude la porta a chiave e mi dice di non aprire a nessuno.','HF','permesso turistico, clandestinità, timore di essere scoperti (73)','la stanza, la chiave'],
+ ['Berna, autunno 1971','Vivo nascosto. Non posso giocare, cantare o piangere. Se la polizia mi trova, devo partire, e forse anche i miei genitori. Dietro la [tenda|Vorhang] guardo i bambini che vanno a scuola. Io non posso andarci.','CH','divieti e timore di essere scoperti (73), espulsione dei genitori (74), molti bambini nascosti non vanno a scuola (70)','la tenda'],
+ ['Berna, 1973','Papà ha lavorato cinque stagioni [di fila|hintereinander] e ora ha il permesso annuale. Dopo una lunga attesa ho un permesso anch\'io. A nove anni entro per la prima volta in una scuola svizzera. Adesso posso parlare forte, ma parlo ancora [sottovoce|leise].','AC','passaggio ad annuale, poi ricongiungimento (66)','la voce bassa']]},
+{nome:'Rosa',chi:'Racconta la vita di tua sorella. Tu sei cresciuto/a in Sicilia. Usa le 5 carte, ma trasforma tutto al passato!',inizio:['Mia sorella si chiama Rosa ed è nata a …','Quando Rosa aveva … anni, …'],c:[
+ ['Ginevra, estate 1965','Mia sorella Rosa nasce a Ginevra. I nostri genitori sono [stagionali|Saisonniers]. Sono sposati, ma non possono vivere insieme: papà dorme nella [baracca|Baracke] del cantiere, la mamma nell\'albergo dove lavora. Io ho cinque anni e sto in Sicilia dagli zii.','SBF','coniugi separati (65), Sicilia (67), parenti in Italia (73)','albergo, cantiere'],
+ ['Ginevra, autunno 1965','Rosa ha tre mesi. La polizia scrive una data nel [libretto|Ausländerausweis] della mamma: entro quel giorno la bambina deve partire. La mamma la porta in Sicilia, da noi. Dopo una settimana riparte da sola.','NF','tre mesi (73), data scritta nel libretto (74)','la settimana'],
+ ['Ginevra, primavera 1971','Gli zii non possono più tenere Rosa. Lei torna a Ginevra [di nascosto|heimlich]. Per sei mesi vive in una stanza con le tende chiuse. Gioca senza scarpe. Quando qualcuno [bussa|klopft], non respira più.','HF','da 3 a 6 mesi in clandestinità, timore di essere scoperti (73)','tende, scarpe'],
+ ['Ginevra, autunno 1971','Rosa ha sei anni, ma una bambina nascosta non può andare a scuola. La mamma trova una soluzione: le [suore|Nonnen] del «Regina Margherita», un istituto vicino all\'aeroporto. Chi vive lì ha un permesso speciale per la scuola.','CIH','Regina Margherita, permesso speciale per la scuola (75)','l\'arrivo di Rosa'],
+ ['Ginevra, 1972','Nell\'istituto vivono molti figli di stagionali. Fuori dall\'orario di scuola devono restare [invisibili|unsichtbar]. Rosa guarda gli aerei e pensa alla Sicilia. Papà ha perso una stagione: il permesso annuale è di nuovo lontano. Io le scrivo ogni domenica.','IA','visibili solo a scuola (75), conto da capo (66)','aerei, lettere']]},
+{nome:'Vito',chi:'Racconta la vita di tuo cugino. Tu sei cresciuto/a in Puglia. Usa le 5 carte, ma trasforma tutto al passato!',inizio:['Mio cugino si chiama Vito ed è nato a …','Quando Vito aveva … anni, …'],c:[
+ ['Briga, estate 1966','Mio cugino Vito nasce a Briga, in Vallese. Suo papà lavora in un [cantiere|Baustelle] e dorme in [baracca|Baracke]. Sua mamma lavora in un albergo. A dicembre il contratto finisce: per tre mesi gli stagionali devono tornare in Italia.','SB','nove mesi (65), tre mesi a casa (71), baracca (65, 67)','luogo, lavori'],
+ ['Briga, autunno 1966','Vito ha più di tre mesi. È nato in Svizzera, ma non può restare. I suoi genitori non vogliono [separarsi|sich trennen] da lui e lo nascondono. Quando piange, la mamma accende la radio.','NH','clandestinità dopo il terzo mese (73)','la radio'],
+ ['Provincia di Bari, 1967','La mamma ha troppa paura: se la polizia trova Vito, anche i genitori devono lasciare la Svizzera. Così lo porta dai nonni, in Puglia. Noi cugini giochiamo con lui. Dopo un po\' Vito chiama «mamma» la nonna.','FN','espulsione dei genitori (74), nonni (73), provincia di Bari (67)','il nome «mamma»'],
+ ['Domodossola, 1972','I nonni sono vecchi. A sei anni Vito entra alla «Casa del fanciullo» di Domodossola, in Italia, vicino alla frontiera. Ci sono solo maschi e molti hanno i genitori in Svizzera. Come bambino nascosto Vito non potrebbe andare a scuola. Qui sì.','IC','Casa del fanciullo, solo maschi (75)','l\'arrivo di Vito. La scuola a Domodossola è nel Dizionario storico della Svizzera, non nello studio'],
+ ['Domodossola, dicembre 1974','I genitori di Vito sono a Briga, dall\'altra parte della montagna. Il papà ha già ricominciato una volta a contare le stagioni. Ora ne manca solo una per il permesso annuale. Poi arriva la [crisi|Krise] e il padrone non rinnova il contratto. Vito guarda la montagna e aspetta.','AIS','permessi non rinnovati nella crisi (72), conto delle stagioni (66)','la montagna']]},
+{nome:'Elena',chi:'Racconta la tua vita. Usa le 5 carte, ma trasforma tutto al passato!',inizio:['Mi chiamo Elena e sono nata a …','Quando avevo … anni, …'],c:[
+ ['Bellinzona, 1970','Nasco a Bellinzona. I miei genitori vengono dalla provincia di Brescia e sono [stagionali|Saisonniers]. Papà vive nella [baracca|Baracke] dell\'impresa, la mamma in una cameretta sopra il ristorante. Per una culla non c\'è posto: dormo in un [cassetto|Schublade].','SB','coniugi separati (65), provincia di Brescia (67), baracca dell\'impresa (68)','ristorante, cassetto'],
+ ['Bellinzona, tre mesi dopo','Arriva l\'ordine: devo lasciare la Svizzera. Non importa dove sono nata. La mamma mi porta dagli zii, vicino a Brescia. Resta due giorni, poi deve tornare al lavoro.','NF','tre mesi, parenti in Italia (73), ordine di partenza (74)','i due giorni'],
+ ['Bellinzona, primavera 1974','Gli zii non possono più tenermi. Ho quattro anni e vivo a Bellinzona senza permesso. Mentre i miei genitori lavorano, sono sola. Gioco in silenzio con una scatola di [bottoni|Knöpfe].','HF','clandestinità, silenzio (73)','bottoni'],
+ ['Bellinzona, autunno 1974','Le [autorità|Behörden] mi scoprono. Decidono loro, non i miei genitori: devo vivere in un istituto in città. La nostra stanza è a dieci minuti a piedi, ma io non posso tornarci.','IH','collocamenti coatti (73-74), le autorità decidono, istituto a Bellinzona (76)','la distanza, il divieto di tornare'],
+ ['Bellinzona, 1975','Ho cinque anni e vivo ancora in istituto. Con la [crisi|Krise] papà perde il lavoro. Non ha mai lavorato cinque stagioni di fila, quindi non ha il permesso annuale. Torniamo tutti a Brescia.','AIS','crisi (72), cinque anni di fila (66)','il ritorno']]}];
+
+const fatti={
+S:['Lo stagionale','Uno stagionale ha un contratto di nove mesi, poi deve tornare nel suo paese. Non può cambiare posto di lavoro. Questa legge è [in vigore|in Kraft] dal 1934 e viene [abolita|abgeschafft] solo nel 2002.','contratto, lavoro o ritorno in Italia','65-66, 71'],
+F:['Famiglia vietata','Uno stagionale non può portare la famiglia in Svizzera. Per questo, dal 1949 al 1975, circa mezzo milione di bambini italiani vive nascosto, lontano dai genitori o in un istituto.','genitori e figli che non possono stare insieme','65-66, 72, 77'],
+N:['Nati in Svizzera','Nascere in Svizzera non dà il [diritto|Recht] di restare. Dopo tre mesi il figlio di due stagionali deve partire. Se resta, è clandestino e la polizia può mandare via anche i genitori.','una nascita in Svizzera o un ordine della polizia','73-74'],
+B:['Le baracche','Il [datore di lavoro|Arbeitgeber] dà un letto agli stagionali, spesso in una baracca. Marito e moglie vivono spesso separati, anche se sono sposati.','dove dormono i genitori','65, 67-68'],
+H:['I bambini nascosti','Quasi 50 000 bambini italiani vivono nascosti in Svizzera: alcuni per pochi mesi, altri fino a quattro anni. Non possono giocare, cantare o piangere. Hanno paura di essere scoperti.','silenzio, paura o porte chiuse','72-73, 77'],
+C:['La scuola','Dal 1948 la Dichiarazione universale dei diritti dell\'uomo dice che ogni bambino ha diritto alla scuola. In Svizzera, però, molti bambini nascosti non ci vanno. «La Stampa» lo scrive già nel 1968.','scuola','69-70'],
+I:['Gli istituti','Molti genitori portano i figli in un istituto in Italia, vicino alla frontiera: a Como, Varese o Domodossola. Altri bambini vivono in un istituto svizzero. Spesso gli istituti sono di [ordini religiosi|religiöse Orden].','un collegio o un istituto','73-76'],
+A:['Il permesso annuale','Dal 1965 uno stagionale può avere il permesso annuale dopo 45 mesi di lavoro, cioè cinque stagioni di fila. Se salta una stagione, ricomincia da zero. Solo più tardi può far venire la famiglia.','il permesso annuale o una stagione persa','66']};
+
+// Carte «domande» per la fine del gioco: domanda e soluzione, nello stesso ordine delle storie
+const domande=[
+[['Perché Lucia ha dovuto lasciare la Svizzera a tre mesi?','Lo diceva la legge.'],['Con chi ha vissuto in Italia?','Con la nonna.'],['Perché è tornata a Zurigo?','La nonna si è ammalata.'],['Dove l\'hanno portata i genitori dopo la scoperta?','In un collegio vicino a Como.']],
+[['Perché i genitori non hanno portato Antonio con loro?','Era vietato.'],['Che cosa ha fatto il papà per farlo studiare?','Ha risparmiato su tutto.'],['Che cosa guardava da dietro la tenda, a Berna?','I bambini che andavano a scuola.'],['Quanti anni aveva quando è entrato in una scuola svizzera?','Nove.']],
+[['Dove dormivano i genitori di Rosa?','Lui in baracca, lei in albergo.'],['Per quanto tempo ha vissuto nascosta in una stanza?','Per sei mesi.'],['Perché al «Regina Margherita» poteva andare a scuola?','C\'era un permesso speciale.'],['Che cosa guardava dall\'istituto?','Gli aerei.']],
+[['Che cosa faceva la mamma quando Vito piangeva?','Accendeva la radio.'],['Perché la mamma lo ha portato dai nonni?','Aveva paura della polizia.'],['In quale città era la «Casa del fanciullo»?','A Domodossola.'],['Perché il papà non ha avuto il permesso annuale?','Per la crisi: niente contratto.']],
+[['Dove dormiva Elena appena nata?','In un cassetto.'],['Chi si è occupato di lei vicino a Brescia?','Gli zii.'],['Chi ha deciso di metterla in un istituto?','Le autorità, non i genitori.'],['Perché la famiglia è tornata a Brescia?','Il papà ha perso il lavoro.']]];
+
+// Le altre due versioni: stesse storie, stessi numeri, stessi fatti. Testi di storie (luogo, testo), fatti e domande.
+// Parte per l'insegnante in tedesco: controlloDe[storia][carta] = [dallo studio, inventato], come storie[..].c[..][3] e [4]
+const controlloDe=[[["Ehepaare getrennt (65), Baracke zu zwölft (67), Zimmer zu viert (68)", "Name, Berufe, Bett der Mutter"], ["Grenze von drei Monaten (73), Befehl zur Ausreise und Ausweisung der Eltern (74)", "die Szene"], ["Provinz Avellino (67), drei Monate zu Hause (71), Grosseltern (73)", "die Szene"], ["Grossmutter, die nicht für das Enkelkind sorgen kann (74), Touristenbewilligung und Leben im Versteck (73), Verbote (73)", "die Krankheit, das Zimmer"], ["Heime in Como (74), von Ordensleuten geführt (73)", "die Entdeckung, das Weinen"]],
+[["Provinz Lecce (67), neun Monate und Verbot (65-66), Grosseltern (73)", "der Bus"], ["Baracke (67), Sparen für die Ausbildung der Kinder (69), fünf Jahre nacheinander (66)", "der Brief"], ["Touristenbewilligung, Leben im Versteck, Angst vor Entdeckung (73)", "das Zimmer, der Schlüssel"], ["Verbote und Angst vor Entdeckung (73), Ausweisung der Eltern (74), viele versteckte Kinder gehen nicht zur Schule (70)", "der Vorhang"], ["Wechsel zur Jahresbewilligung, danach Familiennachzug (66)", "die leise Stimme"]],
+[["Ehepaare getrennt (65), Sizilien (67), Verwandte in Italien (73)", "Hotel, Baustelle"], ["drei Monate (73), Datum im Ausländerausweis (74)", "die Woche"], ["3 bis 6 Monate im Versteck, Angst vor Entdeckung (73)", "Vorhänge, Schuhe"], ["Regina Margherita, spezielle Bewilligung für die Schule (75)", "Rosas Ankunft"], ["nur in der Schule sichtbar (75), Zählung beginnt von vorn (66)", "Flugzeuge, Briefe"]],
+[["neun Monate (65), drei Monate zu Hause (71), Baracke (65, 67)", "Ort, Berufe"], ["Leben im Versteck nach dem dritten Monat (73)", "das Radio"], ["Ausweisung der Eltern (74), Grosseltern (73), Provinz Bari (67)", "das Wort «Mama»"], ["Casa del fanciullo, nur für Knaben (75)", "Vitos Ankunft. Die Schule in Domodossola steht im Historischen Lexikon der Schweiz, nicht in der Studie"], ["nicht erneuerte Bewilligungen in der Krise (72), Zählung der Saisons (66)", "der Berg"]],
+[["Ehepaare getrennt (65), Provinz Brescia (67), Baracke der Firma (68)", "Restaurant, Schublade"], ["drei Monate, Verwandte in Italien (73), Befehl zur Ausreise (74)", "die zwei Tage"], ["Leben im Versteck, Stille (73)", "Knöpfe"], ["Zwangsplatzierungen (73-74), die Behörden entscheiden, Heim in Bellinzona (76)", "die Entfernung, das Verbot zurückzukehren"], ["Krise (72), fünf Jahre nacheinander (66)", "die Rückkehr"]]];
+const altre={
+a:{
+storie:[
+[["Zurigo, aprile 1968","Nasco a Zurigo. Papà è [muratore|Maurer]. Dorme in una [baracca|Baracke] con undici uomini. La mamma lavora in fabbrica e dorme in una camera con tre donne. I miei genitori sono [stagionali|Saisonniers]. Io dormo nel [letto|Bett] della mamma."],
+["Zurigo, luglio 1968","Ho tre mesi. Non posso più [restare|bleiben] in Svizzera: lo dice la [legge|Gesetz]. La polizia parla con la mamma. Se io resto, anche mamma e papà devono [partire|abreisen]. Ma io [sono nata|bin geboren] qui!"],
+["Provincia di Avellino, 1970","Abito con la nonna. I miei genitori [tornano|kommen zurück] solo d'[inverno|Winter]. Dopo poco tempo [ripartono|fahren wieder weg] e io resto con la nonna. Mamma e papà sono a più di mille chilometri. [Mi mancano|ich vermisse sie] ogni giorno …"],
+["Zurigo, 1972","La nonna è [malata|krank]. Vado a Zurigo come [turista|Touristin]. Poi devo partire, ma resto. Ho quattro anni e vivo [nascosta|versteckt] in una stanza. Non posso cantare, [correre|rennen] o [piangere|weinen]."],
+["Vicino a Como, 1973","Qualcuno mi [sente|hört] e la polizia mi trova. I miei genitori mi [portano|bringen] in un [collegio|Internat] di [suore|Nonnen] in Italia. Qui posso giocare e presto vado a scuola. Ma mamma e papà [mi mancano|fehlen mir] tantissimo. [Piango|ich weine] tutti i giorni."]],
+[["Provincia di Lecce, marzo 1967","Ho tre anni. I miei genitori vanno in Svizzera. Hanno un lavoro per nove mesi. Io non posso andare con loro: è [vietato|verboten]. Resto con la nonna. L'autobus parte e io [corro|renne] dietro."],
+["Provincia di Lecce, 1968","La nonna legge una [lettera|Brief] di papà. Papà abita a Berna in una [baracca|Baracke]. [Risparmia|spart] su tutto, perché vuole farmi studiare. Dopo cinque stagioni [di fila|hintereinander] può avere il [permesso annuale|Jahresbewilligung]. Ora è alla seconda."],
+["Berna, estate 1971","Ho sette anni. Arrivo a Berna come turista. Dopo tre mesi devo partire, ma [resto|bleibe]. Abitiamo tutti in una [stanza|Zimmer]. Papà [chiude a chiave|schliesst ab] la porta. Non posso [aprire|öffnen] a nessuno."],
+["Berna, autunno 1971","Vivo [nascosto|versteckt]. Non posso giocare, cantare o [piangere|weinen]. Ho [paura|Angst]: se la polizia mi trova, devo partire. Dalla [finestra|Fenster] vedo i bambini che vanno a scuola. Io non posso andare a scuola."],
+["Berna, 1973","Papà ha lavorato cinque stagioni [di fila|hintereinander]. Ora ha il [permesso annuale|Jahresbewilligung]. Dopo molti mesi ho un permesso anch'io. Ho nove anni e vado in una scuola svizzera. Ora posso parlare [forte|laut], ma parlo ancora [piano|leise]."]],
+[["Ginevra, estate 1965","Mia [sorella|Schwester] Rosa nasce a Ginevra. I nostri genitori sono [stagionali|Saisonniers]. Sono [sposati|verheiratet], ma non possono abitare insieme. Papà dorme in una [baracca|Baracke], la mamma in un albergo. Io ho cinque anni e sto in Sicilia con gli [zii|Onkel und Tante]."],
+["Ginevra, autunno 1965","Rosa ha tre mesi. La polizia scrive una data: [entro|bis] quel giorno Rosa deve partire. La mamma [porta|bringt] Rosa in Sicilia, da noi. Dopo una [settimana|Woche] la mamma torna a Ginevra da sola."],
+["Ginevra, primavera 1971","Rosa non può più restare con gli zii. Torna a Ginevra. Per sei mesi vive [nascosta|versteckt] in una stanza. Le [tende|Vorhänge] sono chiuse. Rosa gioca senza [scarpe|Schuhe]. Quando qualcuno [bussa|klopft], non [respira|atmet] più."],
+["Ginevra, autunno 1971","Rosa ha sei anni. Una bambina [nascosta|versteckt] non può andare a scuola. Ma c'è il «Regina Margherita», un [istituto|Heim] di [suore|Nonnen] vicino all'aeroporto. Chi abita lì ha un permesso speciale e può andare a scuola."],
+["Ginevra, 1972","Nell'[istituto|Heim] ci sono molti figli di stagionali. Fuori dalla scuola devono essere [invisibili|unsichtbar]. Rosa guarda gli [aerei|Flugzeuge] e pensa alla Sicilia. Papà ha perso una stagione: non ha il [permesso annuale|Jahresbewilligung]. Io scrivo a Rosa ogni domenica."]],
+[["Briga, estate 1966","Mio [cugino|Cousin] Vito nasce a Briga, in Vallese. Suo papà lavora in un [cantiere|Baustelle] e dorme in una [baracca|Baracke]. Sua mamma lavora in un albergo. A dicembre il contratto [finisce|endet]. Per tre mesi gli stagionali devono tornare in Italia."],
+["Briga, autunno 1966","Vito ha più di tre mesi. [È nato|ist geboren] in Svizzera, ma non può [restare|bleiben]. I suoi genitori [lo nascondono|verstecken ihn]. Quando Vito [piange|weint], la mamma [accende|schaltet ein] la radio."],
+["Provincia di Bari, 1967","La mamma ha [paura|Angst]: se la polizia trova Vito, tutta la famiglia deve partire. La mamma porta Vito dai [nonni|Grosseltern], in Puglia. Noi cugini giochiamo con lui. Dopo un po' Vito [chiama|nennt] «mamma» la nonna."],
+["Domodossola, 1972","I nonni sono vecchi. Vito ha sei anni e va in un [istituto|Heim] in Italia, vicino alla [frontiera|Grenze]: la «Casa del fanciullo». Ci sono solo [maschi|Knaben]. Molti hanno i genitori in Svizzera. Lì un bambino [nascosto|versteckt] non può andare a scuola. Qui sì."],
+["Domodossola, dicembre 1974","I genitori di Vito sono a Briga, dall'[altra parte|andere Seite] della montagna. Al papà manca una stagione per il [permesso annuale|Jahresbewilligung]. Poi arriva la [crisi|Krise] e il papà non ha più un contratto. Vito guarda la montagna e [aspetta|wartet]."]],
+[["Bellinzona, 1970","Nasco a Bellinzona. I miei genitori sono [stagionali|Saisonniers] e vengono dalla provincia di Brescia. Papà abita in una [baracca|Baracke]. La mamma ha una piccola camera sopra il ristorante. Non c'è [posto|Platz] per un altro letto: dormo in un [cassetto|Schublade]."],
+["Bellinzona, tre mesi dopo","La polizia dice che devo [lasciare|verlassen] la Svizzera. Ma io [sono nata|bin geboren] qui! La mamma mi [porta|bringt] dagli [zii|Onkel und Tante], vicino a Brescia. Resta due giorni, poi torna al lavoro."],
+["Bellinzona, primavera 1974","Non posso più restare con gli zii. Ho quattro anni e abito a Bellinzona [senza|ohne] permesso. I miei genitori lavorano e io sono [sola|allein]. Gioco in [silenzio|Stille] con i [bottoni|Knöpfe]."],
+["Bellinzona, autunno 1974","Le [autorità|Behörden] mi trovano. Loro [decidono|entscheiden], non i miei genitori. Devo vivere in un [istituto|Heim] in città. La nostra stanza è a dieci minuti [a piedi|zu Fuss]. Ma io non posso tornare lì."],
+["Bellinzona, 1975","Ho cinque anni e vivo ancora in [istituto|Heim]. C'è la [crisi|Krise] e papà [perde|verliert] il lavoro. Non ha lavorato cinque stagioni [di fila|hintereinander], quindi non ha il [permesso annuale|Jahresbewilligung]. Torniamo tutti a Brescia."]]],
+fatti:[
+["Lo stagionale","Uno stagionale lavora nove mesi in Svizzera. Poi deve tornare nel suo [paese|Land]. Non può [cambiare|wechseln] lavoro. Questa [legge|Gesetz] c'è dal 1934 al 2002.","contratto, lavoro o ritorno in Italia"],
+["Famiglia vietata","Uno stagionale non può portare la famiglia: è [vietato|verboten]. Dal 1949 al 1975 circa [mezzo milione|eine halbe Million] di bambini italiani vive [nascosto|versteckt], lontano dai genitori o in un [istituto|Heim].","genitori e figli che non possono stare insieme"],
+["Nati in Svizzera","Un bambino nasce in Svizzera. I genitori sono stagionali. Dopo tre mesi il bambino deve [partire|abreisen]. Se [resta|bleibt], la polizia può [mandare via|wegschicken] anche i genitori.","una nascita in Svizzera o un ordine della polizia"],
+["Le baracche","Gli stagionali ricevono un letto dal [datore di lavoro|Arbeitgeber], spesso in una [baracca|Baracke]. [Marito e moglie|Mann und Frau] spesso non possono abitare insieme.","dove dormono i genitori"],
+["I bambini nascosti","Quasi 50 000 bambini italiani vivono [nascosti|versteckt] in Svizzera: alcuni per pochi mesi, altri fino a quattro anni. Non possono giocare, cantare o [piangere|weinen]. Hanno [paura|Angst]: nessuno deve trovarli.","silenzio, paura o porte chiuse"],
+["La scuola","Ogni bambino ha [diritto|Recht] alla scuola. Lo dice la [Dichiarazione dei diritti dell'uomo|Erklärung der Menschenrechte] del 1948. Ma in Svizzera molti bambini nascosti non vanno a scuola. «La Stampa», un [giornale|Zeitung], lo scrive nel 1968.","scuola"],
+["Gli istituti","Molti genitori portano i figli in un [istituto|Heim] in Italia, vicino alla [frontiera|Grenze]: a Como, Varese o Domodossola. Altri bambini vivono in un istituto svizzero. Spesso ci lavorano [suore o frati|Nonnen oder Mönche].","un collegio o un istituto"],
+["Il permesso annuale","Dal 1965 uno stagionale può avere il [permesso annuale|Jahresbewilligung] dopo cinque stagioni [di fila|hintereinander] (45 mesi). Se [perde|verpasst] una stagione, ricomincia da zero. Solo dopo può portare la famiglia.","il permesso annuale o una stagione persa"]],
+domande:[
+[["Perché Lucia è [partita|abgereist] dopo tre mesi?","Lo diceva la legge."],["Con chi ha abitato in Italia?","Con la nonna."],["Perché è tornata a Zurigo?","La nonna era malata."],["Dove è andata dopo Zurigo?","In un collegio vicino a Como."]],
+[["Perché i genitori sono partiti senza Antonio?","Era vietato portarlo."],["Perché il papà ha [risparmiato|gespart]?","Per far studiare Antonio."],["Che cosa vedeva dalla [finestra|Fenster], a Berna?","I bambini che andavano a scuola."],["Quanti anni aveva il primo giorno di scuola in Svizzera?","Nove."]],
+[["Dove dormivano i genitori di Rosa?","Lui in baracca, lei in albergo."],["Per quanto tempo è stata [nascosta|versteckt] in una stanza?","Per sei mesi."],["Perché al «Regina Margherita» poteva andare a scuola?","C'era un permesso speciale."],["Che cosa guardava Rosa dall'istituto?","Gli aerei."]],
+[["Vito piangeva. Che cosa faceva la mamma?","Accendeva la radio."],["Perché la mamma ha portato Vito dai nonni?","Aveva paura della polizia."],["In quale città era la «Casa del fanciullo»?","A Domodossola."],["Perché il papà non ha avuto il [permesso annuale|Jahresbewilligung]?","C'era la crisi: niente contratto."]],
+[["Dove dormiva Elena [appena nata|als Neugeborene]?","In un cassetto."],["Con chi ha abitato vicino a Brescia?","Con gli zii."],["Chi ha [deciso|entschieden] di metterla in un istituto?","Le autorità, non i genitori."],["Perché la famiglia è tornata a Brescia?","Il papà ha perso il lavoro."]]]},
+d:{
+storie:[
+[["Zürich, April 1968","Ich komme in Zürich zur Welt. Papa ist [Maurer|muratore] und schläft mit elf anderen Männern in einer [Baracke|baracca]. Mama arbeitet in einer Fabrik und teilt ein Zimmer mit drei Frauen. Beide sind [Saisonniers|stagionali]. Ich schlafe bei Mama im Bett."],
+["Zürich, Juli 1968","Ich bin drei Monate alt. Ich darf nicht mehr in der Schweiz bleiben. So ist das [Gesetz|legge]. Die Polizei sagt zu meiner Mutter: Das Kind muss weg. Wenn ich bleibe, müssen meine Eltern auch gehen. Aber ich bin hier geboren!"],
+["Provinz Avellino, 1970","Ich wohne bei meiner Nonna. Meine Eltern kommen nur im Winter, wenn der [Vertrag|contratto] zu Ende ist. Aber bald fahren sie wieder weg. Ich bleibe bei der Nonna, mehr als tausend Kilometer weg von Mama und Papa. Ich vermisse sie jeden Tag …"],
+["Zürich, 1972","Die Nonna ist krank. Sie kann nicht mehr für mich sorgen. Ich komme als Touristin nach Zürich. Bald muss ich gehen, aber ich bleibe. Ich bin vier Jahre alt und lebe [versteckt|nascosta] in einem Zimmer. Ich darf nicht singen, rennen oder weinen."],
+["In der Nähe von Como, 1973","Jemand hat mich gehört und die Polizei hat mich gefunden. Meine Eltern bringen mich in ein [Internat|collegio] mit Nonnen. Es ist in Italien, nahe an der [Grenze|frontiera]. Hier darf ich laut spielen und bald gehe ich zur Schule. Ich vermisse meine Eltern sehr und weine jeden Tag."]],
+[["Provinz Lecce, März 1967","Ich bin drei Jahre alt. Meine Eltern fahren in die Schweiz. Sie haben einen [Vertrag|contratto] für neun Monate. Ich darf nicht mitkommen: Das ist [verboten|vietato]. Ich bleibe bei der Nonna. Der Bus fährt ab und ich renne ihm nach."],
+["Provinz Lecce, 1968","Die Nonna liest mir einen Brief von Papa vor. Er wohnt in Bern in einer Baracke. Er [spart|risparmia] überall, auch beim Essen, denn ich soll später studieren. Für die [Jahresbewilligung|permesso annuale] braucht er fünf Saisons nacheinander. Das ist erst die zweite."],
+["Bern, Sommer 1971","Ich bin sieben Jahre alt. Ich komme als Tourist nach Bern und darf drei Monate bleiben. Danach fahre ich nicht zurück. Wir wohnen alle in einem Zimmer. Papa schliesst die Tür ab. Ich darf niemandem die Tür öffnen."],
+["Bern, Herbst 1971","Ich lebe [versteckt|nascosto]. Ich darf nicht spielen, singen oder weinen. Wenn die Polizei mich findet, muss ich weg, und vielleicht auch meine Eltern. Hinter dem [Vorhang|tenda] sehe ich die Kinder. Sie gehen zur Schule. Ich darf nicht zur Schule gehen."],
+["Bern, 1973","Papa hat fünf Saisons nacheinander gearbeitet. Jetzt hat er die [Jahresbewilligung|permesso annuale]. Nach langer Zeit bekomme ich auch eine Bewilligung. Ich bin neun und gehe zum ersten Mal in eine Schweizer Schule. Jetzt darf ich laut sprechen, aber ich spreche immer noch [leise|sottovoce]."]],
+[["Genf, Sommer 1965","Meine Schwester Rosa kommt in Genf zur Welt. Unsere Eltern sind [Saisonniers|stagionali]. Sie sind verheiratet, aber sie dürfen nicht zusammen wohnen: Papa schläft in einer [Baracke|baracca], Mama im Hotel, wo sie arbeitet. Ich bin fünf und wohne in Sizilien bei Onkel und Tante."],
+["Genf, Herbst 1965","Rosa ist drei Monate alt. Die Polizei schreibt ein Datum in den Ausweis von Mama. Bis zu diesem Tag muss Rosa weg. Mama bringt sie zu uns nach Sizilien. Nach einer Woche fährt sie allein zurück."],
+["Genf, Frühling 1971","Rosa kann nicht mehr bei Onkel und Tante bleiben. Sie fährt [heimlich|di nascosto] nach Genf zurück. Sechs Monate lang lebt sie in einem Zimmer. Die [Vorhänge|tende] sind zu. Sie spielt ohne Schuhe. Wenn jemand klopft, atmet sie nicht mehr."],
+["Genf, Herbst 1971","Rosa ist sechs, aber ein verstecktes Kind darf nicht zur Schule gehen. Mama findet eine Lösung: das «Regina Margherita», ein [Heim|istituto] von [Nonnen|suore] beim Flughafen. Wer dort wohnt, darf mit einer speziellen Bewilligung zur Schule."],
+["Genf, 1972","Im [Heim|istituto] leben viele Kinder von Saisonniers. Ausserhalb der Schule müssen sie [unsichtbar|invisibili] sein. Rosa schaut die Flugzeuge an und denkt an Sizilien. Papa hat eine Saison verpasst: Die Jahresbewilligung ist wieder weit weg. Ich schreibe Rosa jeden Sonntag."]],
+[["Brig, Sommer 1966","Mein Cousin Vito kommt in Brig zur Welt, im Wallis. Sein Papa arbeitet auf einer [Baustelle|cantiere] und schläft in einer [Baracke|baracca]. Seine Mama arbeitet in einem Hotel. Im Dezember endet der Vertrag: Alle Saisonniers müssen für drei Monate nach Italien zurück."],
+["Brig, Herbst 1966","Vito ist mehr als drei Monate alt. Er ist in der Schweiz geboren, aber er darf nicht bleiben. Seine Eltern wollen ihn nicht weggeben. Sie [verstecken|nascondono] ihn. Wenn er weint, macht Mama das Radio an."],
+["Provinz Bari, 1967","Die Mama hat zu viel Angst: Wenn die Polizei Vito findet, müssen auch die Eltern die Schweiz verlassen. Sie bringt ihn zu den [Grosseltern|nonni] nach Apulien. Wir Cousins spielen mit ihm. Nach einer Weile sagt Vito «Mama» zur Nonna."],
+["Domodossola, 1972","Die Grosseltern sind alt. Mit sechs kommt Vito in die «Casa del fanciullo», ein [Heim|istituto] in Italien, nahe an der [Grenze|frontiera]. Dort sind nur Knaben. Viele haben ihre Eltern in der Schweiz. Als verstecktes Kind dürfte Vito nicht zur Schule. Hier darf er."],
+["Domodossola, Dezember 1974","Vitos Eltern sind in Brig, auf der anderen Seite des Berges. Dem Papa fehlt nur noch eine Saison für die [Jahresbewilligung|permesso annuale]. Dann kommt die Krise und er bekommt keinen neuen [Vertrag|contratto]. Vito schaut den Berg an und wartet."]],
+[["Bellinzona, 1970","Ich komme in Bellinzona zur Welt. Meine Eltern sind [Saisonniers|stagionali] aus der Provinz Brescia. Papa wohnt in einer [Baracke|baracca], Mama in einem kleinen Zimmer über dem Restaurant. Für ein Kinderbett gibt es keinen Platz: Ich schlafe in einer [Schublade|cassetto]."],
+["Bellinzona, drei Monate später","Der Befehl kommt: Ich muss die Schweiz verlassen. Es ist egal, wo ich geboren bin. Mama bringt mich zu [Onkel und Tante|zii] in die Nähe von Brescia. Sie bleibt zwei Tage, dann muss sie wieder arbeiten."],
+["Bellinzona, Frühling 1974","Ich kann nicht mehr bei Onkel und Tante bleiben. Ich bin vier und lebe ohne [Bewilligung|permesso] in Bellinzona. Meine Eltern arbeiten und ich bin allein. Ich spiele ganz leise mit [Knöpfen|bottoni]."],
+["Bellinzona, Herbst 1974","Die [Behörden|autorità] finden mich. Sie entscheiden, nicht meine Eltern: Ich muss in ein [Heim|istituto] in der Stadt. Unser Zimmer ist nur zehn Minuten zu Fuss entfernt, aber ich darf nicht dorthin zurück."],
+["Bellinzona, 1975","Ich bin fünf und lebe immer noch im Heim. Es ist [Krise|crisi] und Papa verliert die Arbeit. Er hat nie fünf Saisons nacheinander gearbeitet. Darum hat er keine [Jahresbewilligung|permesso annuale]. Wir gehen alle nach Brescia zurück."]]],
+fatti:[
+["Der Saisonnier","Ein Saisonnier hat einen [Vertrag|contratto] für neun Monate. Dann muss er in sein Land zurück. Er darf die Stelle nicht wechseln. Dieses [Gesetz|legge] gilt ab 1934. Erst 2002 wird es abgeschafft.","Vertrag, Arbeit oder Rückkehr nach Italien"],
+["Familie verboten","Ein Saisonnier darf seine Familie nicht in die Schweiz bringen. Darum leben von 1949 bis 1975 etwa eine halbe Million italienische Kinder [versteckt|nascosti], weit weg von den Eltern oder in einem [Heim|istituto].","Eltern und Kinder, die nicht zusammen sein dürfen"],
+["In der Schweiz geboren","Wer in der Schweiz geboren ist, darf nicht automatisch bleiben. Nach drei Monaten muss das Kind von Saisonniers gehen. Bleibt es, ist es illegal hier. Die Polizei kann auch die Eltern [wegschicken|mandare via].","eine Geburt in der Schweiz oder ein Befehl der Polizei"],
+["Die Baracken","Der [Arbeitgeber|datore di lavoro] gibt den Saisonniers ein Bett, oft in einer [Baracke|baracca]. Mann und Frau wohnen oft getrennt, auch wenn sie verheiratet sind.","wo die Eltern schlafen"],
+["Die versteckten Kinder","Fast 50 000 italienische Kinder leben [versteckt|nascosti] in der Schweiz: einige für ein paar Monate, andere bis zu vier Jahre. Sie dürfen nicht spielen, singen oder weinen. Sie haben Angst, dass man sie findet.","Stille, Angst oder geschlossene Türen"],
+["Die Schule","Seit 1948 sagt die Allgemeine Erklärung der Menschenrechte: Jedes Kind hat ein [Recht|diritto] auf Schule. Aber in der Schweiz gehen viele versteckte Kinder nicht zur Schule. Die Zeitung «La Stampa» schreibt das schon 1968.","Schule"],
+["Die Heime","Viele Eltern bringen ihre Kinder in ein [Heim|istituto] in Italien, nahe an der [Grenze|frontiera]: in Como, Varese oder Domodossola. Andere Kinder leben in einem Heim in der Schweiz. Oft arbeiten dort Nonnen oder Mönche.","ein Internat oder ein Heim"],
+["Die Jahresbewilligung","Ab 1965 kann ein Saisonnier nach 45 Monaten Arbeit eine [Jahresbewilligung|permesso annuale] bekommen. Das sind fünf Saisons nacheinander. Verpasst er eine Saison, beginnt er wieder bei null. Erst später darf die Familie kommen.","die Jahresbewilligung oder eine verpasste Saison"]],
+domande:[
+[["Warum musste Lucia nach drei Monaten weg?","So war das Gesetz."],["Bei wem hat sie in Italien gewohnt?","Bei der Nonna."],["Warum ist sie nach Zürich zurückgekommen?","Die Nonna war krank."],["Wohin haben die Eltern sie danach gebracht?","In ein Internat bei Como."]],
+[["Warum sind die Eltern ohne Antonio gefahren?","Es war verboten, ihn mitzunehmen."],["Was hat der Papa gemacht, damit Antonio studieren kann?","Er hat überall gespart."],["Was hat er in Bern hinter dem Vorhang gesehen?","Kinder auf dem Weg zur Schule."],["Wie alt war er am ersten Tag in einer Schweizer Schule?","Neun."]],
+[["Wo haben Rosas Eltern geschlafen?","Er in der Baracke, sie im Hotel."],["Wie lange hat sie versteckt in einem Zimmer gelebt?","Sechs Monate."],["Warum durfte sie im «Regina Margherita» zur Schule?","Es gab eine spezielle Bewilligung."],["Was hat sie vom Heim aus angeschaut?","Die Flugzeuge."]],
+[["Was hat die Mama gemacht, wenn Vito geweint hat?","Sie hat das Radio angemacht."],["Warum hat sie ihn zu den Grosseltern gebracht?","Sie hatte Angst vor der Polizei."],["In welcher Stadt war die «Casa del fanciullo»?","In Domodossola."],["Warum hat der Papa keine Jahresbewilligung bekommen?","Krise: kein neuer Vertrag."]],
+[["Wo hat Elena als Baby geschlafen?","In einer Schublade."],["Bei wem war sie in der Nähe von Brescia?","Bei Onkel und Tante."],["Wer hat entschieden, dass sie ins Heim muss?","Die Behörden, nicht die Eltern."],["Warum ist die Familie nach Brescia zurückgegangen?","Der Papa hat die Arbeit verloren."]]]}};
+
+// Testi fissi: ruoli, etichette
+const ita={
+ di:'Storia di',inizia:'Per cominciare:',inv:'Storia inventata',ruolo:'Il tuo ruolo',st:'Lo/a storico/a',ascolta:'Ascolta bene. Quando un tuo fatto spiega la storia, gioca la tua carta.',spiega:'Per spiegare:',sp:['Questo succedeva perché …','In quegli anni la legge …','Non era l\'unico caso: …'],nf:'8 fatti',cue:'Giocala quando senti parlare di:'};
+const V={
+ a:{n:'A1/A2',lang:'it',nota:'de',...ita,...altre.a},
+ b:{n:'B1',lang:'it',nota:'de',...ita,storie:storie.map(s=>s.c),fatti:Object.values(fatti),domande},
+ // Madrelingua: storie e fatti in tedesco da tradurre, ruoli e domande in italiano
+ m:{n:'Madrelingua',lang:'de',ruoli:'it',nota:'it',...ita,storie:altre.d.storie,fatti:altre.d.fatti,domande,cue:'Spiel sie bei diesen Themen:',
+  ascolta:'Ascolta bene. Quando un tuo fatto spiega la storia, gioca la tua carta. Traduci in italiano semplice.'},
+ d:{n:'Nur Deutsch',lang:'de',nota:'it',...altre.d,
+ di:'Geschichte von',inizia:'Zum Beginnen:',inv:'Erfundene Geschichte',ruolo:'Deine Rolle',st:'Historiker/in',ascolta:'Hör gut zu. Wenn ein Fakt die Geschichte erklärt, spiel deine Karte.',spiega:'Zum Erklären:',sp:['Das ist passiert, weil …','Damals hat das Gesetz …','Das war kein Einzelfall: …'],nf:'8 Fakten',cue:'Spiel sie bei diesen Themen:'}};
+const passato=' Usa le 5 carte, ma trasforma tutto al passato!',verg=' Benutze die 5 Karten, aber erzähl in der Vergangenheit!',traduci=' Traduci le 5 carte in italiano semplice e trasforma tutto al passato!';
+const tit=(k,i)=>{const s=storie[i];if(k!=='d')return[k==='m'?s.chi.replace(passato,traduci):s.chi,s.inizio];
+  const io=['Erzähl dein Leben.','Erzähl dein Leben.','Erzähl das Leben deiner Schwester. Du bist in Sizilien aufgewachsen.','Erzähl das Leben deines Cousins. Du bist in Apulien aufgewachsen.','Erzähl dein Leben.'][i];
+  const chi=i===2?'Meine Schwester heisst Rosa und ist in … geboren.':i===3?'Mein Cousin heisst Vito und ist in … geboren.':`Ich heisse ${s.nome} und bin in … geboren.`;
+  return[io+verg,[chi,i===2||i===3?`Als ${s.nome} … Jahre alt war, …`:'Als ich … Jahre alt war, …']]};
+
+const txt=s=>s.replace(/\[(.+?)\|.+?\]/g,'<i>$1</i>');
+const gl=(s,l)=>{const v=new Set(),g=[...s.matchAll(/\[(.+?)\|(.+?)\]/g)].filter(m=>!v.has(m[1])&&v.add(m[1])).map(m=>`${m[1]} = <span lang="${l}">${m[2]}</span>`).join(' · ');return g?`<p class="gl">${g}</p>`:''};
+const carta=(v,l,t,n,a)=>`<article class="k"><p class="set"><span class="n">${n}</span>${a}<small>${v.n}</small></p><h3>${l}</h3><p class="t">${txt(t)}</p><footer>${gl(t,v.nota)}</footer></article>`;
+const pag=Object.values(fatti).map(f=>f[3]);
+const fatto=v=>([t,x,q],i)=>`<article class="k f"><h3>${t}</h3><p class="t">${txt(x)}</p><p class="q"><b>${v.cue}</b> ${q}.</p><footer>${gl(x,v.nota)}<p class="chi"><span>Ricciardi 2022, p. ${pag[i]}</span><span>${v.n}</span></p></footer></article>`;
+const nomi=s=>[...s].map(k=>fatti[k][0]).join(', ');
+const li=x=>x.map(y=>`<li>${y}</li>`).join('');
+
+const mazzo=k=>{const v=V[k],F=v.fatti.map(fatto(v));return[
+...v.storie.map((c,i)=>{const[chi,ini]=tit(k,i);return`<section class="a4 carte"><div class="mazzo"><article class="k tit" lang="${v.ruoli||v.lang}"><p>${v.di}</p><p class="nome">${storie[i].nome}</p><p class="t">${chi}</p><b>${v.inizia}</b><ul>${li(ini)}</ul><p class="chi"><span>${v.inv}</span><span>${v.n}</span></p></article>${c.map((x,j)=>carta(v,x[0],x[1],j+1,storie[i].nome)).join('')}</div></section>`}),
+`<section class="a4 carte"><div class="mazzo"><article class="k tit" lang="${v.ruoli||v.lang}"><p>${v.ruolo}</p><p class="nome" style="font-size:25pt">${v.st}</p><p class="t">${v.ascolta}</p><b>${v.spiega}</b><ul>${li(v.sp)}</ul><p class="chi"><span>${v.nf}</span><span>${v.n}</span></p></article>${F.slice(0,5).join('')}</div></section>`,
+`<section class="a4 carte"><div class="mazzo due">${F.slice(5).join('')}</div></section>`,
+`<section class="a4 carte"><div class="mazzo">${v.domande.map((d,i)=>`<article class="k d" lang="${v.ruoli||v.lang}"><p class="set"><span class="n">?</span>${storie[i].nome}<small>${v.n}</small></p><ol>${d.map(([q,a])=>`<li>${txt(q)}<br><b>${a}</b></li>`).join('')}</ol><footer>${gl(d.map(x=>x[0]).join(' '),v.ruoli?'de':v.nota)}</footer></article>`).join('')}</div></section>`]};
+
+const $=i=>document.getElementById(i),scelte={a:V.a.n,b:V.b.n,m:V.m.n,d:V.d.n};
+const misura=()=>{$('fogli').style.zoom=Math.min(1,(document.documentElement.clientWidth-16)/794)};
+const scegli=k=>{$('fogli').lang=V[k].lang;$('fogli').innerHTML=mazzo(k).join('');misura()};
+$('barra').innerHTML=Object.entries(scelte).map(([k,n])=>`<label><input type="radio" name="v" value="${k}"><span>${n}</span></label>`).join('');
+$('barra').addEventListener('change',e=>scegli(e.target.value));addEventListener('resize',misura);
+const h=location.hash.slice(1),avvio=scelte[h]?h:'b';document.querySelector(`[value=${avvio}]`).checked=true;scegli(avvio);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Dossier da stampare</title>
+<meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* Una pagina A4 per compito. Le quattro versioni hanno gli stessi numeri di pagina. */
+:root{color-scheme:light;--desk:#c9ad7c;--ink:#1f1c1a;--red:#b01e28}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 12.5pt/1.5 "Courier Prime","Courier New",monospace}
+h1,h2,h3,p,ul,ol,pre{margin:0}
+.se,h1,h2,h3{font-family:"Special Elite","Courier Prime",monospace;font-weight:400}
+.barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:20px 16px 0;max-width:210mm;margin:auto;font-size:18px}
+.barra label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.barra input{appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;font:700 24px/1 "Special Elite",monospace;color:var(--red)}
+.barra input:checked::after{content:"x"}.barra input:checked+span{font-weight:700}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#fogli{width:210mm;margin:0 auto;padding-bottom:20px}
+.a4{position:relative;width:210mm;height:297mm;margin:20px 0;padding:18mm 18mm 24mm;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.a4 h2{font-size:25pt;line-height:1.2}
+.do{color:var(--red);font-weight:700;font-size:13.5pt;margin-top:5mm}
+.num{position:absolute;right:16mm;bottom:11mm;width:11mm;height:11mm;border:.7mm solid var(--red);border-radius:50%;display:grid;place-items:center;font:400 15pt/1 "Special Elite",monospace;padding-top:1mm}
+.dial{flex:1;margin-top:5mm;display:flex;flex-direction:column}
+.dial div{height:10mm;border-bottom:.3mm solid #8d867d;padding-top:3mm;font:400 12.5pt/1.2 "Special Elite",monospace}
+.chunks{list-style:none;padding:0;margin-top:6mm;display:flex;flex-wrap:wrap;gap:2mm 4mm;font-size:11.5pt}
+.chunks li{position:relative;border:.5mm solid var(--ink);border-radius:5mm;padding:1mm 4mm;margin-bottom:3mm;background:#fff}
+.chunks li::before,.chunks li::after{content:"";position:absolute;left:7mm;top:100%;border:solid transparent;border-width:3.5mm 3.5mm 0 0;border-top-color:var(--ink)}
+.chunks li::after{left:7.5mm;top:calc(100% - .3mm);border-width:2.4mm 2.4mm 0 0;border-top-color:#fff}
+.chunks .scelta{display:grid;grid-template-columns:repeat(4,max-content);align-items:center;gap:1mm 3mm;padding:2.5mm 4mm}
+.op{background:#efe4cd;border-radius:1.5mm;padding:.3mm 2.5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.parole{margin-top:6mm;font-size:10.5pt;line-height:1.45;border-top:.5mm dashed var(--ink);padding-top:3mm}
+.cop{justify-content:space-between}
+.cop h1{font-size:54pt;line-height:1;color:var(--red);margin-top:18mm}
+.casa{font:700 12.6pt/1.15 "Courier Prime","Courier New",monospace;white-space:pre;align-self:center}.casa b{color:var(--red)}
+.nome{display:grid;grid-template-columns:auto 1fr;gap:9mm 5mm;align-items:end;font-size:16pt;margin-bottom:12mm}.nome i{border-bottom:.4mm solid var(--ink)}
+.pensa{display:flex;align-items:center;gap:3mm;margin-top:5mm}.pensa img{width:62mm;height:60mm;object-fit:cover;border:.6mm solid var(--ink);flex:none}.pensa i{flex:none;width:3mm;height:3mm;border:.5mm solid var(--ink);border-radius:50%}.pensa i+i{width:4.5mm;height:4.5mm}.pensa i+i+i{width:6mm;height:6mm}.pensa .chunks{margin:0 0 0 2mm}
+.film{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-top:5mm}
+.film h3{font-size:14pt;margin-bottom:2mm}
+.schermo{display:grid;place-items:center;height:34mm;border:.6mm solid var(--ink);background:#1f1c1a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.schermo i{display:grid;place-items:center;width:14mm;height:14mm;border-radius:50%;background:var(--red)}
+.schermo i::before{content:"";margin-left:1.4mm;border:3mm solid transparent;border-left:5mm solid #fff;border-right:0}
+.film .t{font:400 11pt/1.3 "Special Elite",monospace;margin-top:2mm}.film .d{font-size:10pt}
+.agg{display:flex;flex-wrap:wrap;gap:1.5mm 6mm;list-style:none;padding:3mm 4mm;margin-top:4mm;border:.6mm solid var(--ink)}
+.agg small{font-size:9pt}
+.frasi{flex:1;display:flex;flex-direction:column;justify-content:space-between;list-style:none;padding:0;margin-top:5mm}
+.frasi li{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 2mm}
+.frasi u{flex:1 1 34mm;height:8.5mm;border-bottom:.3mm solid #8d867d;text-decoration:none}.frasi .v{margin-left:-1.6mm}.frasi u.p{flex-basis:8mm}.frasi u.r{flex-basis:100%}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.barra{display:none}#fogli{zoom:1!important;padding:0}.a4{margin:0;break-after:page}.a4:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<div class="barra" style="padding-bottom:0"><a href="index.html" style="color:inherit;font:400 18px/1 'Special Elite',monospace;min-height:44px;display:inline-flex;align-items:center">Home</a></div>
+<div class="barra" id="barra" style="padding-top:0" role="radiogroup" aria-label="Versione"></div>
+<main id="fogli"></main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const open=['.-----.','|  |  |','|--+--|','|  |  |',"'-----'"],shut=['.-----.','|#####|','|#####|','|#####|',"'-----'"],door=['.-----.','|     |','|     |','|   o |','|     |'];
+const row=l=>[0,1,2,3,4].map(i=>'|  '+l.map(w=>w===shut?`<b>${w[i]}</b>`:w[i]).join('   ')+'  |').join('\n');
+const w=51,gap='|'+' '.repeat(w)+'|';
+const casa=[' '+'_'.repeat(w)+' ','/'+'/'.repeat(w)+'/',gap,row([open,open,open,shut,open]),gap,row([open,open,door,open,open]),'='.repeat(w+2)].join('\n');
+
+const it={nome:'Nome',classe:'Classe',t1:'Inventa regole',t2:'Confronta i due video',v:['Primo video','Secondo video'],
+  c1:'Individualmente: ricorda le risposte che hai dato e scrivi le regole per la tua giornata.',
+  c2:'Completa le frasi. Scegli gli aggettivi.',t3:'Chi erano i bambini nascosti?',
+  t4:'A che cosa pensa la donna allo sportello?',c5:'Individualmente: scrivi i suoi pensieri.',
+  c3:'Individualmente: spiega a una persona che non lo sa. Usa almeno tre nomi.',
+  nomi:['bambini nascosti','bambini armadio','bambini clandestini','bambini proibiti','bambini ombra','orfani di frontiera','bambino lucertola','infanzia negata']};
+// Nelle frasi: _ riga breve, = riga intera
+const V={
+ a:{n:'A1/A2',...it,
+  c3:'Individualmente: spiega a una persona che non lo sa. Usa tre nomi.',
+  c6:['Penso a …','Ho paura, perché …','Non posso dire che …','Vorrei …'],
+  g4:'lo sportello = Schalter · i suoi pensieri = ihre Gedanken · ho paura = ich habe Angst · non posso dire = ich darf nicht sagen · vorrei = ich möchte',
+  c4:['Io uso …','Il nome … è giusto, perché …','Il nome … è troppo duro.'],
+  g3:'spiega = erkläre es · nascosto = versteckt · l’armadio = Schrank · clandestino = illegal · proibito = verboten · l’ombra = Schatten · l’orfano = Waise · la lucertola = Eidechse · l’infanzia negata = verweigerte Kindheit',
+  g1:'individualmente = Einzelarbeit · ricorda = erinnere dich an · le risposte che hai dato = deine Antworten · le regole per la tua giornata = die Regeln für deinen Tag',
+  c:['Sì, posso …','No, non posso …',{se:['faccio rumore,','vado alla finestra,','…'],poi:['mi sentono.','mi vedono.','…']}],
+  agg:['informativo|informativ','interessante|interessant','triste|traurig','lungo|lang','breve|kurz','chiaro|klar','difficile|schwierig','semplice|einfach','personale|persönlich','commovente|berührend','impattante|eindrücklich','critico|kritisch','neutrale|neutral','attuale|aktuell'],
+  f:['Il primo video è più _ .','Il primo video è meno _ .','Il secondo video è più _ .','Il secondo video è meno _ .','Il video più critico verso la Svizzera è il _ .','Preferisco il _ video,','perché è _ e _ .']},
+ b:{n:'B1',...it,c:['Non è permesso …','È vietato …','Non bisogna …','È meglio …','Devo stare attento/a a …','…, altrimenti / sennò …'],
+  c6:['Spero che …','Ho paura che …','Devo far finta di …','Se l’impiegato sapesse che …','Mancano ancora … anni, poi …'],
+  c4:['Li chiamavano … perché …','Io userei …, perché …','Questo nome mette in evidenza …','Invece il nome … non dice che …'],
+  agg:['informativo','impattante','critico','commovente','oggettivo','personale','neutrale','emotivo','superficiale','approfondito','attuale','chiaro','complesso','convincente','provocatorio','equilibrato'],
+  f:['Il primo video è più _ , perché =','Il secondo video è più _ , perché =','Il primo video è meno _ del secondo, perché =','Il video più critico verso la Svizzera è il _ , perché =','Il video che mi ha colpito di più è il _ , perché =']},
+ m:{n:'Madrelingua',...it,
+  c3:'Individualmente: spiega a una persona che non lo sa. Usa almeno quattro nomi e di’ quale punto di vista c’è dietro ognuno.',
+  c1:'Scrivi un dialogo tra te e mamma o papà. Lei/lui ti spiega le regole da rispettare mentre loro sono al lavoro. Tu reagisci e chiedi precisazioni.',dial:1,
+  agg:['informativo','impattante','critico','commovente','oggettivo','distaccato','empatico','incisivo','esaustivo','superficiale','approfondito','sobrio','crudo','retorico','provocatorio','equilibrato','convincente','attuale'],
+  f:['Il primo video è più _ , mentre il secondo =','Rispetto al primo, il secondo video è meno _ , perché =','Il più critico verso la Svizzera è il _ , come dimostra =','Il video che mi ha colpito di più è il _ , perché =','Nessuno dei due video dice che =']},
+ d:{n:'Deutsch',nome:'Name',classe:'Klasse',t1:'Erfinde Regeln',t2:'Vergleiche die zwei Videos',v:['Erstes Video','Zweites Video'],
+  c1:'Einzelarbeit: Erinnere dich an deine Antworten und schreib die Regeln für deinen Tag.',c2:'Ergänze die Sätze. Wähle passende Adjektive.',t3:'Wer waren die versteckten Kinder?',
+  t4:'Woran denkt die Frau am Schalter?',c5:'Einzelarbeit: Schreib ihre Gedanken auf.',
+  c3:'Einzelarbeit: Erkläre es jemandem, der es nicht weiss. Verwende mindestens drei Namen.',
+  nomi:['versteckte Kinder','Schrankkinder','illegale Kinder','verbotene Kinder','vergessene Kinder','Grenz-Waisen','Eidechsenkind','verweigerte Kindheit'],
+  agg:['informativ','eindrücklich','kritisch','berührend','sachlich','persönlich','neutral','emotional','oberflächlich','vertieft','aktuell','klar','komplex','überzeugend','provokativ','ausgewogen'],
+  f:['Das erste Video ist eher _ , weil =','Das zweite Video ist eher _ , weil =','Das erste Video ist weniger _ als das zweite, weil =','Kritischer gegenüber der Schweiz ist das _ Video, weil =','Mehr beeindruckt hat mich das _ Video, weil =']}};
+const film=[['Ab in den Schrank: Immigranten-Kinder mussten sich in der Schweiz verstecken','6:34, SRF Kulturplatz 2008'],['Die vergessenen Kinder des Schweizer Wirtschaftswunders','2:57, SRF Tagesschau 2021']];
+const frase=s=>'<li>'+s.replace(/ ([,.])/g,'$1').split(/([_=])/).map(p=>p==='_'?'<u></u>':p==='='?'<u class="p"></u><u class="r"></u>':p.trim()?`<span${/^[,.]/.test(p)?' class="v"':''}>${p.trim()}</span>`:'').join('')+'</li>';
+const scelta=x=>{const op=(a,c)=>a.map((t,i)=>`<span class="op" style="grid-area:${i+1}/${c}">${t}</span>`).join('');
+  return `<li class="scelta"><b style="grid-area:1/1/4">Se</b>${op(x.se,2)}<b style="grid-area:1/3/4">i vicini</b>${op(x.poi,4)}</li>`};
+const pagine=v=>`<section class="a4 cop"><h1 class="se">DOSSIER</h1><pre class="casa" aria-hidden="true">${casa}</pre><div class="nome se"><span>${v.nome}</span><i></i><span>${v.classe}</span><i></i></div></section>
+<section class="a4"><h2>${v.t1}</h2><p class="do">${v.c1}</p>${v.c?`<ul class="chunks">${v.c.map(x=>x.se?scelta(x):`<li>${x}</li>`).join('')}</ul>`:''}<div class="dial">${v.dial?'<div>Mamma:</div><div></div><div>Io:</div><div></div>'.repeat(5):'<div></div>'.repeat(v.g1?13:v.c?17:21)}</div>${v.g1?`<p class="parole">${v.g1}</p>`:''}<span class="num">1</span></section>
+<section class="a4"><h2>${v.t2}</h2><div class="film">${film.map((f,i)=>`<div><h3>${v.v[i]}</h3><div class="schermo"><i></i></div><p class="t" lang="de">«${f[0]}»</p><p class="d">${f[1]}</p></div>`).join('')}</div>
+<p class="do">${v.c2}</p><ul class="agg">${v.agg.map(a=>{const[p,t]=a.split('|');return `<li>${p}${t?` <small>(${t})</small>`:''}</li>`}).join('')}</ul><ol class="frasi">${v.f.map(frase).join('')}</ol><span class="num">2</span></section>
+<section class="a4"><h2>${v.t4}</h2><p class="do">${v.c5}</p><div class="pensa"><img src="video/donna.jpg" alt=""><i></i><i></i><i></i>${v.c6?`<ul class="chunks">${v.c6.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div><div class="dial">${'<div></div>'.repeat(v.g4?13:15)}</div>${v.g4?`<p class="parole">${v.g4}</p>`:''}<span class="num">3</span></section>
+<section class="a4"><h2>${v.t3}</h2><p class="do">${v.c3}</p><ul class="agg">${v.nomi.map(x=>`<li>${x}</li>`).join('')}</ul>${v.c4?`<ul class="chunks">${v.c4.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="dial">${'<div></div>'.repeat(v.g3?13:v.c4?15:17)}</div>${v.g3?`<p class="parole">${v.g3}</p>`:''}<span class="num">4</span></section>`;
+const misura=()=>{$('fogli').style.zoom=Math.min(1,(document.documentElement.clientWidth-16)/794)};
+const scegli=k=>{document.documentElement.lang=k==='d'?'de':'it';$('fogli').innerHTML=pagine(V[k]);misura()};
+$('barra').innerHTML=Object.entries(V).map(([k,v])=>`<label><input type="radio" name="v" value="${k}"${k==='b'?' checked':''}><span>${v.n}</span></label>`).join('');
+$('barra').addEventListener('change',e=>scegli(e.target.value));addEventListener('resize',misura);
+const h=location.hash.slice(1);if(V[h])document.querySelector(`[value=${h}]`).checked=true;scegli(V[h]?h:'b');
+}
+</script>
+</body>
+</html>

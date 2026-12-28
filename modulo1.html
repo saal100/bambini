@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Nessuno lo sa!</title>
+<meta name="description" content="Pagina didattica bilingue, italiano e tedesco, per il liceo: fase 1 di una sequenza di italiano e storia. In coppia gli studenti immaginano di vivere nascosti in un appartamento, rispondono a domande e scrivono regole, a tre livelli. Tre passi in una cartella d'archivio con testo da macchina da scrivere, una levetta per la lingua e traduzioni sulle parole difficili.">
+<meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<div class="in">
+<a class="su" href="index.html">Home</a>
+<header>
+  <h1><span lang="it">Nessuno lo sa!</span><span lang="de">Niemand weiss es!</span></h1>
+  <button class="leva" id="leva" type="button" role="switch" aria-checked="false" aria-label="Deutsch"><span>Italiano</span><i></i><span>Deutsch</span></button>
+</header>
+<!-- Ogni testo sta due volte nella pagina: lang="it" e lang="de". La levetta mostra una lingua sola.
+     Parola con aiuto: <i class="g" data-t="traduzione">parola</i> -->
+<nav class="tabs" role="tablist" aria-label="I passi / Die Schritte">
+  <button role="tab" id="tab-1" aria-controls="passo-1"><span class="num">1</span><span lang="it">Immagina</span><span lang="de">Stell dir vor</span></button>
+  <button role="tab" id="tab-2" aria-controls="passo-2"><span class="num">2</span><span lang="it">Inventa regole</span><span lang="de">Erfinde Regeln</span></button>
+  <button role="tab" id="tab-3" aria-controls="passo-3"><span class="num">3</span><span lang="it">Scopri la realtà</span><span lang="de">Entdecke die Realität</span></button>
+</nav>
+<main>
+<section class="sheet" id="passo-1" role="tabpanel" aria-labelledby="tab-1">
+  <div lang="it">
+    <h2>Immagina</h2>
+    <p class="do">Leggi.</p>
+    <p class="txt">I tuoi genitori <i class="g" data-t="wandern aus">emigrano</i> in un altro Paese per lavoro. Loro hanno un <i class="g" data-t="Aufenthaltsbewilligung">permesso di soggiorno</i>, ma tu no, sei illegale! Per questo sei <i class="g" data-t="versteckt">nascosto/a</i> nell’appartamento in cui vivono i tuoi genitori.</p>
+    <p class="txt">Di giorno, vanno a lavorare. Tu <i class="g" data-t="bleibst dort">resti lì</i>. E nessuno, <i class="g" data-t="wirklich niemand">proprio nessuno</i>, deve saperlo!</p>
+    <p class="do due-q">Discutete in due: cosa rappresenta questa immagine?</p>
+  </div>
+  <div lang="de">
+    <h2>Stell dir vor</h2>
+    <p class="do">Lies den Text.</p>
+    <p class="txt">Deine Eltern wandern für die Arbeit in ein anderes Land aus. Sie haben eine Aufenthaltsbewilligung, aber du nicht, du bist illegal! Deshalb bist du in der Wohnung versteckt, in der deine Eltern leben.</p>
+    <p class="txt">Tagsüber gehen sie arbeiten. Du bleibst dort. Und niemand, wirklich niemand, darf es wissen!</p>
+    <p class="do due-q">Diskutiert zu zweit: Was stellt dieses Bild dar?</p>
+  </div>
+  <pre class="casa" id="casa" role="img" aria-label="Una casa disegnata con i caratteri della macchina da scrivere. Una sola finestra è chiusa."></pre>
+  <div class="go"><button class="btn" data-go="2"><span lang="it">Avanti</span><span lang="de">Weiter</span></button></div>
+</section>
+
+<section class="sheet" id="passo-2" role="tabpanel" aria-labelledby="tab-2">
+  <div lang="it"><h2>Inventa regole</h2></div>
+  <div lang="de"><h2>Erfinde Regeln</h2></div>
+  <div class="ricorda"><div class="mini" aria-hidden="true"><pre id="casetta"></pre></div>
+    <p lang="it"><span data-l="a"><i class="g" data-t="Denk daran">Ricorda</i>: <i class="g" data-t="niemand">nessuno</i> <i class="g" data-t="darf wissen">deve sapere</i> che <i class="g" data-t="du zu Hause bist">sei in casa</i>!</span><span data-l="bmd">Ricorda: nessuno deve sapere che sei in casa!</span></p>
+    <p lang="de">Denk daran: Niemand darf wissen, dass du zu Hause bist!</p></div>
+  <fieldset><legend class="do"><span lang="it">Scegli il tuo livello:</span><span lang="de">Wähle dein Niveau:</span></legend><div class="lev" id="livelli"></div></fieldset>
+  <details class="ins"><summary><span lang="it">Per insegnanti</span><span lang="de">Für Lehrpersonen</span></summary>
+    <div lang="it">
+    <p>Le attività differenziate sono pensate sia per classi disomogenee, sia per una materia «Italiano con storia» a cui possono partecipare anche apprendenti senza grandi conoscenze dell’italiano.</p>
+    <p>La possibilità di tradurre in tedesco ogni singola pagina (in alto a destra) facilita il team teaching con insegnanti di storia con poche conoscenze dell’italiano.</p></div>
+    <div lang="de">
+    <p>Die differenzierten Aufgaben sind sowohl für heterogene Klassen gedacht als auch für ein Fach «Italienisch mit Geschichte», an dem auch Lernende ohne grosse Italienischkenntnisse teilnehmen können.</p>
+    <p>Dass sich jede einzelne Seite oben rechts auf Deutsch umstellen lässt, erleichtert das Teamteaching mit Geschichtslehrpersonen, die wenig Italienisch können.</p></div>
+  </details>
+  <div class="parte">
+        <p class="do" lang="it"><span data-l="a"><i class="g" data-t="Zu zweit">In due</i>. <i class="g" data-t="Abwechselnd">A turno</i>, <i class="g" data-t="klickt auf eine Karte">cliccate su una carta</i> e <i class="g" data-t="antwortet">rispondete</i>.</span><span data-l="bmd">In due. A turno, cliccate su una carta e rispondete.</span></p>
+    <p class="do" lang="de">Zu zweit. Klickt abwechselnd auf eine Karte und antwortet.</p>
+    <div class="giorno" id="giorno"></div>
+    <button class="copri" id="copri" type="button" hidden><span lang="it">Copri tutte le carte</span><span lang="de">Alle Karten zudecken</span></button>
+    <div id="aiuti"></div>
+  </div>
+  <div class="parte">
+    <div id="fogli"></div>
+  </div>
+  <div class="go"><button class="btn" data-go="3"><span lang="it">Avanti</span><span lang="de">Weiter</span></button></div>
+</section>
+
+<section class="sheet" id="passo-3" role="tabpanel" aria-labelledby="tab-3">
+  <div lang="it">
+    <h2>Scopri la realtà</h2>
+    <p class="do">Leggi insieme a tutta la classe.</p>
+    <p class="txt">Era un <i class="g" data-t="Gedankenexperiment">esperimento mentale</i>.</p>
+    <p class="txt">Ma questa situazione <i class="g" data-t="hat es wirklich gegeben">è esistita davvero</i>, con bambini veri.</p>
+    <p class="txt">In Svizzera. Lo <i class="g" data-t="Saisonnierstatut">statuto</i> che la causava è finito solo nel 2002.</p>
+    <p class="do">Guarda questi due mini-reportage: preparati a confrontarli.</p>
+    <p class="txt">Quale dei due:</p>
+    <ul class="conf"><li>è più informativo?</li><li>è più <i class="g" data-t="eindrücklich">impattante</i>?</li><li>è più <i class="g" data-t="kritisch gegenüber der Schweiz">critico verso la Svizzera</i>?</li></ul>
+  </div>
+  <div lang="de">
+    <h2>Entdecke die Realität</h2>
+    <p class="do">Lies zusammen mit der ganzen Klasse.</p>
+    <p class="txt">Es war ein Gedankenexperiment.</p>
+    <p class="txt">Aber diese Situation hat es wirklich gegeben, mit echten Kindern.</p>
+    <p class="txt">In der Schweiz. Das Saisonnierstatut, das dazu führte, endete erst 2002.</p>
+    <p class="do">Schau dir diese zwei Kurzreportagen an und bereite dich darauf vor, sie zu vergleichen.</p>
+    <p class="txt">Welche der beiden:</p>
+    <ul class="conf"><li>ist informativer?</li><li>ist eindrücklicher?</li><li>ist kritischer gegenüber der Schweiz?</li></ul>
+  </div>
+  <!-- Il video parte solo dopo il clic. Dentro l'anteprima di Claude i siti esterni sono bloccati: lì il clic apre Play SRF. -->
+  <div class="filmati" id="filmati">
+    <a href="https://www.srf.ch/play/tv/kulturplatz/video/ab-in-den-schrank-immigranten-kinder-in-der-schweiz-mussten-sich-jahrelang-verstecken?urn=urn:srf:video:b0397425-26ae-4dbd-9a12-9c15fef9f3db" data-urn="b0397425-26ae-4dbd-9a12-9c15fef9f3db" target="_blank" rel="noopener"><b><span lang="it">Primo video</span><span lang="de">Erstes Video</span></b><span class="video"><span class="tri"></span></span><span class="tit" lang="de-CH">«Ab in den Schrank: Immigranten-Kinder mussten sich in der Schweiz verstecken»</span><span>6:34, SRF Kulturplatz 2008</span></a>
+    <a href="https://www.srf.ch/play/tv/tagesschau/video/die-vergessenen-kinder-des-schweizer-wirtschaftswunders?urn=urn:srf:video:6c4110a4-5f0e-40f4-bdc0-1c8f65c016a4" data-urn="6c4110a4-5f0e-40f4-bdc0-1c8f65c016a4" target="_blank" rel="noopener"><b><span lang="it">Secondo video</span><span lang="de">Zweites Video</span></b><span class="video"><span class="tri"></span></span><span class="tit" lang="de-CH">«Die vergessenen Kinder des Schweizer Wirtschaftswunders»</span><span>2:57, SRF Tagesschau 2021</span></a>
+  </div>
+  <div class="parte"><p class="do" lang="it">Discutete in due le tre domande. Dite anche perché.</p><p class="do" lang="de">Besprecht zu zweit die drei Fragen. Sagt auch, warum.</p><div id="confronto"></div></div>
+  <div class="go"><button class="btn w" data-go="2"><span lang="it">Indietro</span><span lang="de">Zurück</span></button><a class="btn" href="modulo2.html"><span lang="it">Modulo 2</span><span lang="de">Modul 2</span></a></div>
+  <details class="ob"><summary><span lang="it">Obiettivi: che cosa sai fare adesso?</span><span lang="de">Ziele: Was kannst du jetzt?</span></summary>
+    <p class="do" lang="it">Segna con una x.</p><p class="do" lang="de">Kreuze an.</p>
+    <label><input type="checkbox" id="ob1-1"><span lang="it">Riesco a immaginare alcune difficoltà di un bambino nascosto.</span><span lang="de">Ich kann mir einige Schwierigkeiten eines versteckten Kindes vorstellen.</span></label>
+    <label><input type="checkbox" id="ob1-2"><span lang="it">So descrivere che cosa può fare o non può fare un bambino nascosto.</span><span lang="de">Ich kann beschreiben, was ein verstecktes Kind tun darf und was nicht.</span></label>
+    <label><input type="checkbox" id="ob1-4"><span lang="it">So confrontare i due mini-reportage di SRF sui bambini nascosti.</span><span lang="de">Ich kann die zwei SRF-Kurzreportagen über versteckte Kinder vergleichen.</span></label>
+  </details>
+</section>
+</main>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const get=k=>{try{return localStorage.getItem('nds-'+k)||''}catch{return ''}},put=(k,v)=>{try{localStorage.setItem('nds-'+k,v)}catch{}};
+const T=(it,de)=>`<span lang="it">${it}</span><span lang="de">${de}</span>`;
+// Nei testi qui sotto [parola|traduzione] diventa una parola con aiuto
+const g=x=>x.replace(/\[([^|\]]+)\|([^\]]+)\]/g,'<i class="g" data-t="$2">$1</i>');
+
+// La casa scritta a macchina: ogni finestra è larga 7 caratteri, quella chiusa è rossa
+const open=['.-----.','|  |  |','|--+--|','|  |  |',"'-----'"],shut=['.-----.','|#####|','|#####|','|#####|',"'-----'"],door=['.-----.','|     |','|     |','|   o |','|     |'];
+const row=l=>[0,1,2,3,4].map(i=>'|  '+l.map(w=>w===shut?`<b>${w[i]}</b>`:w[i]).join('   ')+'  |').join('\n');
+const w=51,gap='|'+' '.repeat(w)+'|';
+$('casa').innerHTML=[' '+'_'.repeat(w)+' ','/'+'/'.repeat(w)+'/',gap,row([open,open,open,shut,open]),gap,row([open,open,door,open,open]),'='.repeat(w+2)].join('\n');
+$('casetta').innerHTML=$('casa').innerHTML;
+
+// Domande: italiano, poi tedesco
+const G=[
+ ['È ora di pranzo e hai fame:','che cosa puoi o non puoi fare?','Es ist Mittag und du hast Hunger:','Was darfst du tun und was nicht?'],
+ ['Devi andare in bagno:','puoi [tirare l’acqua|spülen]?','Du musst aufs WC:','Darfst du spülen?'],
+ ['Hai il [raffreddore|Schnupfen, Erkältung]:','puoi [tossire|husten] o [starnutire|niesen]?','Du bist erkältet:','Darfst du husten oder niesen?'],
+ ['Ti senti solo/a:','puoi incontrare qualcuno o parlare con qualcuno?','Du fühlst dich allein:','Darfst du jemanden treffen oder mit jemandem sprechen?'],
+ ['[Ti annoi|Dir ist langweilig]:','a che cosa puoi giocare?','Dir ist langweilig:','Was kannst du spielen?'],
+ ['[Hai voglia di muoverti|Du möchtest dich bewegen]:','puoi correre o [saltare|springen]?','Du möchtest dich bewegen:','Darfst du rennen oder springen?'],
+ ['Senti altri bambini in [cortile|Hof]:','puoi andare alla finestra?','Du hörst andere Kinder im Hof:','Darfst du ans Fenster gehen?'],
+ ['[Suonano alla porta|Es klingelt an der Tür] e hai paura:','che cosa fai?','Es klingelt an der Tür und du hast Angst:','Was tust du?'],
+ ['[Cadi|Du fällst hin] e [ti fai male|tust dir weh]:','puoi piangere o [chiamare aiuto|um Hilfe rufen]?','Du fällst hin und tust dir weh:','Darfst du weinen oder um Hilfe rufen?']];
+$('giorno').innerHTML=G.map(([b,d,x,y],i)=>`<div><button class="carta" type="button">${T(`<span class="sr">Carta </span>${i+1}`,`<span class="sr">Karte </span>${i+1}`)}</button><div class="faccia" tabindex="-1" hidden><p>${T(g(b)+' '+g(d),x+' '+y)}</p></div></div>`).join('');
+$('giorno').addEventListener('click',e=>{const c=e.target.closest('.carta');if(!c)return;c.hidden=true;c.nextElementSibling.hidden=false;c.nextElementSibling.focus({preventScroll:true});$('copri').hidden=false});
+$('copri').addEventListener('click',()=>{document.querySelectorAll('.carta').forEach(c=>{c.hidden=false;c.nextElementSibling.hidden=true});$('copri').hidden=true;document.querySelector('.carta').focus({preventScroll:true})});
+
+// t: aiuto per parlare, c: frasi utili, s: consegna per scrivere, l: titoli sulla pagina del dossier. Il foglio d (tutto in tedesco) si può scegliere solo con la levetta su Deutsch.
+const F=[
+ {id:'a',n:'A1/A2',t:T('Chunk utili:','Nützliche Chunks:'),c:['Sì, posso …','No, non posso …',{se:['faccio [rumore|Lärm],','vado alla finestra,','…'],poi:['mi sentono.','mi vedono.','…']}],s:T('[Individualmente|Einzelarbeit]: [ricorda|erinnere dich an] le [risposte|Antworten] [che hai dato sopra|die du oben gegeben hast] e scrivi [le regole per la tua giornata|die Regeln für deinen Tag].','Einzelarbeit: Erinnere dich an deine Antworten von oben und schreib auf Italienisch die Regeln für deinen Tag.'),l:[]},
+ {id:'b',n:'B1',t:T('Chunk utili:','Nützliche Chunks:'),c:['Non è permesso …','[È vietato|Es ist verboten] …','[Non bisogna|Man soll nicht] …','È meglio …','Devo [stare attento/a a|aufpassen auf] …','…, [altrimenti|sonst] / [sennò|sonst] …'],s:T('Individualmente: ricorda le risposte che hai dato sopra e scrivi le regole per la tua giornata.','Einzelarbeit: Erinnere dich an deine Antworten von oben und schreib auf Italienisch die Regeln für deinen Tag.'),l:[]},
+ {id:'m',n:T('Madrelingua','Muttersprache Italienisch'),t:T('Per ogni risposta trovate un motivo e una conseguenza.','Findet zu jeder Antwort einen Grund und eine Folge.'),c:[],s:T('Scrivi un dialogo tra te e mamma o papà. Lei/lui ti spiega le regole da rispettare mentre loro sono al lavoro. Tu reagisci e chiedi precisazioni.','Schreib auf Italienisch einen Dialog zwischen dir und Mama oder Papa. Sie/er erklärt dir die Regeln für die Zeit, in der sie bei der Arbeit sind. Du reagierst und fragst genauer nach.'),l:['Mamma:','Io:','Mamma:','Io:','Mamma:']},
+ {id:'d',n:'Deutsch',t:'Nennt zu jeder Antwort einen Grund.',c:[],s:'Einzelarbeit: Erinnere dich an deine Antworten von oben und schreib die Regeln für deinen Tag.',l:[]}];
+$('livelli').innerHTML=[F[3],F[0],F[1],F[2]].map(f=>`<label${f.id==='d'?' lang="de"':''}><input type="radio" name="liv" id="liv-${f.id}" value="${f.id}"><span>${f.n}</span></label>`).join('');
+// Fumetto con una base fissa (Se … i vicini) e più continuazioni a scelta
+const scelta=x=>{const op=(a,c)=>a.map((t,i)=>`<span class="op" style="grid-area:${i+1}/${c}">${g(t)}</span>`).join('');
+  return `<li class="scelta"><b style="grid-area:1/1/4">Se</b>${op(x.se,2)}<b style="grid-area:1/3/4">${g('i [vicini|Nachbarn]')}</b>${op(x.poi,4)}</li>`};
+$('aiuti').innerHTML=F.map(f=>`<div class="foglio" data-l="${f.id}"><h4>${f.t}</h4>${f.c.length?`<ul class="chunks">${f.c.map(x=>x.se?scelta(x):`<li>${g(x)}</li>`).join('')}</ul>`:''}</div>`).join('');
+// Anteprima del dossier: copertina, pagina 1 secondo il livello, matita
+const dossier=(f,n=1)=>{const de=f.id==='d',tab=f.l.length===2,ys=[0,1,2,3,4,5].map(i=>116+i*24);
+  const riga=(a,b,y)=>`<path d="M${a} ${y}H${b}" stroke="#b9b2a8" stroke-width="1.5"/>`;
+  const righe=tab?`<path d="M176 74H376V244H176ZM276 74V244" fill="none" stroke="#1f1c1a" stroke-width="2"/><text x="184" y="94" font-size="13">${f.l[0]}</text><text x="284" y="94" font-size="13">${f.l[1]}</text>${ys.slice(0,5).map(y=>riga(184,268,y+8)+riga(284,368,y+8)).join('')}`
+    :[92,...ys].map((y,i)=>f.l[i]?`<text x="176" y="${y-3}" font-size="13">${f.l[i]}</text>`+riga(f.l[i]==='Io:'?202:232,376,y):riga(176,376,y)).join('');
+  const vid=x=>`<path d="M${x} 68h92v52h-92Z" fill="#1f1c1a"/><circle cx="${x+46}" cy="94" r="13" fill="#b01e28"/><path d="M${x+42} 87l12 7l-12 7Z" fill="#fff"/>`;
+  const due=vid(176)+vid(284)+(de?['Das erste …','Das zweite …','Kritischer …']:['Il primo è più …','Il secondo …','Il più critico …']).map((t,i)=>`<text x="176" y="${149+i*32}" font-size="13">${t}</text>`+riga(176+t.length*8.2,376,152+i*32)).join('');
+  if(n===2)f={...f,l:[]};
+  const x0=n===2?(de?272:304):tab?186:f.l.length?234:178,y0=n===2?146:tab?164:132;
+  const mano=(x,y,n)=>`<path d="M${x} ${y}q5 -12 9 -1${'t9 -1t9 1'.repeat(n)}" fill="none" stroke="#1f1c1a" stroke-width="1.8" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 440 320" aria-hidden="true"><g transform="rotate(-7 130 170)"><path d="M24 40H236V296H24Z" fill="#92784a"/><path d="M18 34H230V290H18Z" fill="#c9ad7c" stroke="#1f1c1a" stroke-width="2"/><path d="M34 34V290" stroke="#1f1c1a" stroke-width="2"/><text x="46" y="80" font-size="20" style="fill:#b01e28">DOSSIER</text></g>
+  <g transform="rotate(3 276 160)"><path d="M156 18H396V292H156Z" fill="#fff" stroke="#1f1c1a" stroke-width="2"/><text x="176" y="54" font-size="20">${n===2?(de?'Vergleiche':'Confronta'):de?'Erfinde Regeln':'Inventa regole'}</text>${n===2?due:righe}
+  ${n===2?'':mano(x0,y0-48,tab?3:f.l.length?6:9)+mano(f.l.length&&!tab?206:x0,y0-24,tab?3:8)}${mano(x0,y0,n===2?1:3)}<circle cx="366" cy="268" r="15" fill="none" stroke="#b01e28" stroke-width="3"/><text x="366" y="275" font-size="19" text-anchor="middle">${n}</text></g>
+  <g transform="translate(${x0+(n===2?33:69)} ${y0+4}) rotate(-27)"><path d="M0 0L22 -8V8Z" fill="#e8d3ac" stroke="#1f1c1a" stroke-width="2" stroke-linejoin="round"/><path d="M0 0L8 -3V3Z" fill="#1f1c1a"/><path d="M22 -8H128V8H22Z" fill="#b01e28" stroke="#1f1c1a" stroke-width="2"/><path d="M22 0H128" stroke="#1f1c1a"/><path d="M128 -8H142V8H128Z" fill="#c9c4bd" stroke="#1f1c1a" stroke-width="2"/></g></svg>`};
+$('fogli').innerHTML=F.map(f=>`<div class="scrivi" data-l="${f.id}"><p class="do">${g(f.s)}</p><div class="dossier">${dossier(f)}<p>${T('Scrivi il tuo testo nel <b>dossier</b>.','Schreib deinen Text ins <b>Dossier</b>.')}</p></div></div>`).join('');
+$('confronto').innerHTML=[[F[1],'abm'],[F[3],'d']].map(([f,l])=>`<div class="dossier" data-l="${l}">${dossier(f,2)}<p>${T('Confronta i due video nel <b>dossier</b>.','Vergleiche die zwei Videos im <b>Dossier</b>.')}</p></div>`).join('');
+
+// Il livello scelto si ricorda per ogni lingua
+let lingua=get('lingua')==='de'?'de':'it';
+const scelto={it:['a','b','m'].includes(get('liv'))?get('liv'):'b',de:['a','b','m','d'].includes(get('liv-de'))?get('liv-de'):'d'};
+const foglio=()=>scelto[lingua];
+const vista=()=>{document.documentElement.lang=lingua;$('leva').setAttribute('aria-checked',lingua==='de');$('liv-'+foglio()).checked=true;
+  document.querySelectorAll('[data-l]').forEach(e=>e.hidden=!e.dataset.l.includes(foglio()));via()};
+$('livelli').addEventListener('change',e=>{scelto[lingua]=e.target.value;put(lingua==='de'?'liv-de':'liv',e.target.value);vista()});
+$('leva').addEventListener('click',()=>{lingua=lingua==='de'?'it':'de';put('lingua',lingua);vista()});
+
+document.querySelectorAll('.ob input').forEach(c=>{c.checked=get(c.id)==='1';c.addEventListener('change',()=>put(c.id,c.checked?'1':''))});
+
+// Traduzione sulle parole con i puntini: passaggio del mouse, tocco o tastiera
+const tip=$('tip');let su=null;
+function via(){tip.hidden=true;su=null}
+const mostra=e=>{su=e;tip.textContent=e.dataset.t;tip.hidden=false;const r=e.getClientRects()[0],w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,document.documentElement.clientWidth-w-8))+'px';
+  tip.style.top=(r.top-h-6<4?r.bottom+6:r.top-h-6)+'px'};
+document.querySelectorAll('.g').forEach(e=>{e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label',e.textContent+', '+e.dataset.t);
+  e.addEventListener('mouseenter',()=>mostra(e));e.addEventListener('mouseleave',via);e.addEventListener('focus',()=>mostra(e));e.addEventListener('blur',via);e.addEventListener('click',()=>mostra(e))});
+addEventListener('scroll',via,{passive:true});addEventListener('keydown',e=>{if(e.key==='Escape')via()});
+
+// Video: sul sito pubblicato parte qui dentro
+$('filmati').addEventListener('click',e=>{const a=e.target.closest('a'),v=a&&a.querySelector('.video');if(self!==top||!v||!v.contains(e.target)&&v.querySelector('iframe'))return;e.preventDefault();
+  const f=document.createElement('iframe');f.src='https://www.srf.ch/play/embed?urn=urn:srf:video:'+a.dataset.urn;f.title=a.querySelector('.tit').textContent;f.allow='autoplay; encrypted-media; fullscreen';f.allowFullscreen=true;v.replaceChildren(f)});
+
+// Un passo alla volta
+const tabs=[1,2,3].map(n=>$('tab-'+n)),passi=[1,2,3].map(n=>$('passo-'+n));
+const segna=n=>{via();tabs.forEach((t,i)=>{const s=i+1===n;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1;passi[i].hidden=!s})};
+const go=n=>{segna(n);scrollTo(0,0);try{history.replaceState(null,'','#passo-'+n)}catch{}};
+const daIndirizzo=()=>+(location.hash.match(/^#passo-([123])$/)||[0,1])[1];
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>go(i+1));
+  t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:2}[e.key];if(d){const k=(i+d)%3;go(k+1);tabs[k].focus({preventScroll:true})}})});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+addEventListener('hashchange',()=>segna(daIndirizzo()));segna(daIndirizzo());vista();
+
+}
+</script>
+</body>
+</html>

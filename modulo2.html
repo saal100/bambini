@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Testimonianze</title>
+<meta name="description" content="Pagina didattica bilingue, italiano e tedesco, per il liceo: modulo 2 di una sequenza di italiano e storia. Tre passi: quattro video sull’epoca con attività, abbinamento dei nomi italiani e tedeschi dei bambini nascosti in Svizzera con il loro motivo, gioco di ruolo con carte da stampare.">
+<meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<div class="in">
+<a class="su" href="index.html">Home</a>
+<header>
+  <h1><span lang="it">Testimonianze</span><span lang="de">Zeugnisse</span></h1>
+  <button class="leva" id="leva" type="button" role="switch" aria-checked="false" aria-label="Deutsch"><span>Italiano</span><i></i><span>Deutsch</span></button>
+</header>
+<!-- Ogni testo sta due volte nella pagina: lang="it" e lang="de". La levetta mostra una lingua sola. -->
+<nav class="tabs" role="tablist" aria-label="I passi / Die Schritte">
+  <button role="tab" id="tab-1" aria-controls="passo-1"><span class="num">1</span><span lang="it">Entra nell’epoca</span><span lang="de">Tauch in die Zeit ein</span></button>
+  <button role="tab" id="tab-2" aria-controls="passo-2"><span class="num">2</span><span lang="it">Abbina i nomi</span><span lang="de">Ordne die Namen zu</span></button>
+  <button role="tab" id="tab-3" aria-controls="passo-3"><span class="num">3</span><span lang="it">Raccontami la tua storia!</span><span lang="de">Erzähl mir deine Geschichte!</span></button>
+</nav>
+<main>
+<section class="sheet" id="passo-1" role="tabpanel" aria-labelledby="tab-1">
+  <div lang="it"><h2>Entra nell’epoca</h2><p class="txt">Quattro video, una domanda: dove sono i bambini?</p></div>
+  <div lang="de"><h2>Tauch in die Zeit ein</h2><p class="txt">Vier Videos, eine Frage: Wo sind die Kinder?</p></div>
+  <fieldset><legend class="do"><span lang="it">Scegli il tuo livello:</span><span lang="de">Wähle dein Niveau:</span></legend><div class="lev livelli"></div></fieldset>
+  <!-- Pellicola e scene: testi in SCENE, nello script -->
+  <div class="pellicola" id="pellicola"></div>
+  <div id="scene"></div>
+  <details class="ins"><summary><span lang="it">Per insegnanti</span><span lang="de">Für Lehrpersonen</span></summary>
+    <div lang="it"><p>L’ordine dei video: una scena senza spiegazioni, la regola che la spiega, un posto dove vivono i bambini, quanti sono. Alla fine si torna allo sportello.</p>
+    <p>I quattro casi del secondo video sono inventati. Il video dice «quattro anni dal 1970»; Ricciardi (2022, p. 66) parla di 45 mesi dal 1965, come la carta «Il permesso annuale» del gioco. Un buon punto per confrontare le fonti.</p>
+    <p>Lo stesso vale per i numeri: il video dice da 48 000 a 70 000 bambini nascosti, la carta «I bambini nascosti» ne indica quasi 50 000.</p>
+    <p>Perché proprio a Como? Il video dice solo che il collegio è vicino alla frontiera. Il motivo resta un’ipotesi della classe.</p></div>
+    <div lang="de"><p>Die Reihenfolge der Videos: eine Szene ohne Erklärung, die Regel dahinter, ein Ort, an dem die Kinder leben, wie viele es sind. Am Schluss geht es zurück an den Schalter.</p>
+    <p>Die vier Fälle zum zweiten Video sind erfunden. Das Video sagt «vier Jahre ab 1970»; Ricciardi (2022, S. 66) nennt 45 Monate ab 1965, wie die Karte «Die Jahresbewilligung» im Spiel. Ein guter Anlass, Quellen zu vergleichen.</p>
+    <p>Dasselbe gilt für die Zahlen: Das Video nennt 48 000 bis 70 000 versteckte Kinder, die Karte im Spiel fast 50 000.</p>
+    <p>Warum gerade Como? Das Video sagt nur, dass das Heim nahe an der Grenze liegt. Der Grund bleibt eine Vermutung der Klasse.</p></div>
+  </details>
+</section>
+<section class="sheet" id="passo-2" role="tabpanel" aria-labelledby="tab-2">
+  <div lang="it"><h2>Abbina i nomi</h2><p class="txt">Questi bambini hanno molti nomi. Ogni nome racconta qualcosa di diverso.</p></div>
+  <div lang="de"><h2>Ordne die Namen zu</h2><p class="txt">Diese Kinder haben viele Namen. Jeder Name erzählt etwas anderes.</p></div>
+  <fieldset><legend class="do"><span lang="it">Scegli il tuo livello:</span><span lang="de">Wähle dein Niveau:</span></legend><div class="lev livelli"></div></fieldset>
+  <div class="parte">
+    <p class="do" lang="it"><span data-l="a"><i class="g" data-t="Zu zweit">In due</i>. <i class="g" data-t="Ordnet jedem Namen den Grund zu">Abbinate ogni nome al suo perché</i>.</span><span data-l="bmd">In due. Abbinate ogni nome al suo perché.</span></p>
+    <p class="do" lang="de">Zu zweit. Ordnet jedem Namen seinen Grund zu.</p>
+    <div id="giochi"></div>
+    <p id="esito" role="status"></p>
+    <ul class="trovati" id="trovati"></ul>
+  </div>
+  <div class="parte">
+    <p class="do" lang="it"><span data-l="a"><i class="g" data-t="Diskutiert zu zweit">Discutete in due</i>: quale nome <i class="g" data-t="würdet ihr verwenden">usereste</i> voi? Perché?</span><span data-l="bmd">Discutete in due: quale nome usereste voi? Perché?</span></p>
+    <p class="do" lang="de">Diskutiert zu zweit: Welchen Namen würdet ihr verwenden? Warum?</p>
+    <div id="aiuti"></div>
+  </div>
+  <div class="parte" id="fogli"></div>
+  <div class="go"><button class="btn" data-go="3"><span lang="it">Avanti</span><span lang="de">Weiter</span></button><button class="btn w" data-go="1"><span lang="it">Indietro</span><span lang="de">Zurück</span></button></div>
+</section>
+<section class="sheet" id="passo-3" role="tabpanel" aria-labelledby="tab-3">
+  <h2><span lang="it">Raccontami la tua storia!</span><span lang="de">Erzähl mir deine Geschichte!</span></h2>
+  <fieldset><legend class="do"><span lang="it">Scegli il tuo livello:</span><span lang="de">Wähle dein Niveau:</span></legend><div class="lev livelli"></div></fieldset>
+  <div class="parte">
+    <div lang="it"><div data-l="a"><p class="do">In gruppi da 4 a 6: <i class="g" data-t="erzählt">raccontate</i> le <i class="g" data-t="Leben">vite</i> di bambini <i class="g" data-t="von den Eltern getrennt">separati dai genitori</i>.</p></div><div data-l="bmd"><p class="do">In gruppi da 4 a 6: raccontate le vite di bambini separati dai genitori.</p></div></div>
+    <div lang="de"><p class="do">In Gruppen von 4 bis 6 Personen: Erzählt das Leben von Kindern, die von ihren Eltern getrennt sind.</p></div>
+    <div class="mini-carte" data-l="a" lang="it-CH"><figure><div class="scala"><div class="mazzetto"><article class="k"><p class="set"><span class="n">1</span>Lucia<small>A1/A2</small></p><h3>Zurigo, aprile 1968</h3><p class="t">Nasco a Zurigo. Papà è <i>muratore</i>. Dorme in una <i>baracca</i> con undici uomini. La mamma lavora in fabbrica e dorme in una camera con tre donne. I miei genitori sono <i>stagionali</i>. Io dormo nel <i>letto</i> della mamma.</p><footer><p class="gl">muratore = <span lang="de-CH">Maurer</span> · baracca = <span lang="de-CH">Baracke</span> · stagionali = <span lang="de-CH">Saisonniers</span> · letto = <span lang="de-CH">Bett</span></p></footer></article></div></div><figcaption><span lang="it">Le storie: 5 carte per Lucia, 5 per Antonio, 5 per Rosa, ecc.</span><span lang="de">Die Geschichten: 5 Karten für Lucia, 5 für Antonio, 5 für Rosa usw.</span></figcaption></figure>
+    <figure><div class="scala"><article class="k f"><h3>Lo stagionale</h3><p class="t">Uno stagionale lavora nove mesi in Svizzera. Poi deve tornare nel suo <i>paese</i>. Non può <i>cambiare</i> lavoro. Questa <i>legge</i> c'è dal 1934 al 2002.</p><p class="q"><b>Giocala quando senti parlare di:</b> contratto, lavoro o ritorno in Italia.</p><footer><p class="gl">paese = <span lang="de-CH">Land</span> · cambiare = <span lang="de-CH">wechseln</span> · legge = <span lang="de-CH">Gesetz</span></p><p class="chi"><span>Ricciardi 2022, p. 65-66, 71</span><span>A1/A2</span></p></footer></article></div><figcaption><span lang="it">I fatti: 8 carte per una persona che fa lo storico/la storica</span><span lang="de">Die Fakten: 8 Karten für eine Person, die Historiker/in ist</span></figcaption></figure>
+    <figure><div class="scala"><article class="k d"><p class="set"><span class="n">?</span>Lucia<small>A1/A2</small></p><ol><li>Perché Lucia è <i>partita</i> dopo tre mesi?<br><b>soluzione</b></li><li>Con chi ha abitato in Italia?<br><b>soluzione</b></li><li>Perché è tornata a Zurigo?<br><b>soluzione</b></li><li>Dove è andata dopo Zurigo?<br><b>soluzione</b></li></ol></article></div><figcaption><span lang="it">Le domande: per la fine</span><span lang="de">Die Fragen: für den Schluss</span></figcaption></figure></div>
+    <div class="mini-carte" data-l="b" lang="it-CH"><figure><div class="scala"><div class="mazzetto"><article class="k"><p class="set"><span class="n">1</span>Lucia<small>B1</small></p><h3>Zurigo, aprile 1968</h3><p class="t">Nasco a Zurigo. Papà fa il <i>muratore</i> e dorme in una <i>baracca</i> con altri undici uomini. La mamma lavora in fabbrica e divide una camera con tre donne. Tutti e due hanno solo un permesso da <i>stagionale</i>. Per ora io dormo nel letto della mamma.</p><footer><p class="gl">muratore = <span lang="de-CH">Maurer</span> · baracca = <span lang="de-CH">Baracke</span> · stagionale = <span lang="de-CH">Saisonnier</span></p></footer></article></div></div><figcaption><span lang="it">Le storie: 5 carte per Lucia, 5 per Antonio, 5 per Rosa, ecc.</span><span lang="de">Die Geschichten: 5 Karten für Lucia, 5 für Antonio, 5 für Rosa usw.</span></figcaption></figure>
+    <figure><div class="scala"><article class="k f"><h3>Lo stagionale</h3><p class="t">Uno stagionale ha un contratto di nove mesi, poi deve tornare nel suo paese. Non può cambiare posto di lavoro. Questa legge è <i>in vigore</i> dal 1934 e viene <i>abolita</i> solo nel 2002.</p><p class="q"><b>Giocala quando senti parlare di:</b> contratto, lavoro o ritorno in Italia.</p><footer><p class="gl">in vigore = <span lang="de-CH">in Kraft</span> · abolita = <span lang="de-CH">abgeschafft</span></p><p class="chi"><span>Ricciardi 2022, p. 65-66, 71</span><span>B1</span></p></footer></article></div><figcaption><span lang="it">I fatti: 8 carte per una persona che fa lo storico/la storica</span><span lang="de">Die Fakten: 8 Karten für eine Person, die Historiker/in ist</span></figcaption></figure>
+    <figure><div class="scala"><article class="k d"><p class="set"><span class="n">?</span>Lucia<small>B1</small></p><ol><li>Perché Lucia ha dovuto lasciare la Svizzera a tre mesi?<br><b>soluzione</b></li><li>Con chi ha vissuto in Italia?<br><b>soluzione</b></li><li>Perché è tornata a Zurigo?<br><b>soluzione</b></li><li>Dove l'hanno portata i genitori dopo la scoperta?<br><b>soluzione</b></li></ol></article></div><figcaption><span lang="it">Le domande: per la fine</span><span lang="de">Die Fragen: für den Schluss</span></figcaption></figure></div>
+    <div class="mini-carte" data-l="m" lang="de-CH"><figure><div class="scala"><div class="mazzetto"><article class="k"><p class="set"><span class="n">1</span>Lucia<small>Madrelingua</small></p><h3>Zürich, April 1968</h3><p class="t">Ich komme in Zürich zur Welt. Papa ist <i>Maurer</i> und schläft mit elf anderen Männern in einer <i>Baracke</i>. Mama arbeitet in einer Fabrik und teilt ein Zimmer mit drei Frauen. Beide sind <i>Saisonniers</i>. Ich schlafe bei Mama im Bett.</p><footer><p class="gl">Maurer = <span lang="it-CH">muratore</span> · Baracke = <span lang="it-CH">baracca</span> · Saisonniers = <span lang="it-CH">stagionali</span></p></footer></article></div></div><figcaption><span lang="it">Le storie: 5 carte per Lucia, 5 per Antonio, 5 per Rosa, ecc.</span><span lang="de">Die Geschichten: 5 Karten für Lucia, 5 für Antonio, 5 für Rosa usw.</span></figcaption></figure>
+    <figure><div class="scala"><article class="k f"><h3>Der Saisonnier</h3><p class="t">Ein Saisonnier hat einen <i>Vertrag</i> für neun Monate. Dann muss er in sein Land zurück. Er darf die Stelle nicht wechseln. Dieses <i>Gesetz</i> gilt ab 1934. Erst 2002 wird es abgeschafft.</p><p class="q"><b>Spiel sie bei diesen Themen:</b> Vertrag, Arbeit oder Rückkehr nach Italien.</p><footer><p class="gl">Vertrag = <span lang="it-CH">contratto</span> · Gesetz = <span lang="it-CH">legge</span></p><p class="chi"><span>Ricciardi 2022, p. 65-66, 71</span><span>Madrelingua</span></p></footer></article></div><figcaption><span lang="it">I fatti: 8 carte per una persona che fa lo storico/la storica</span><span lang="de">Die Fakten: 8 Karten für eine Person, die Historiker/in ist</span></figcaption></figure>
+    <figure><div class="scala"><article class="k d" lang="it-CH"><p class="set"><span class="n">?</span>Lucia<small>Madrelingua</small></p><ol><li>Perché Lucia ha dovuto lasciare la Svizzera a tre mesi?<br><b>soluzione</b></li><li>Con chi ha vissuto in Italia?<br><b>soluzione</b></li><li>Perché è tornata a Zurigo?<br><b>soluzione</b></li><li>Dove l'hanno portata i genitori dopo la scoperta?<br><b>soluzione</b></li></ol></article></div><figcaption><span lang="it">Le domande: per la fine</span><span lang="de">Die Fragen: für den Schluss</span></figcaption></figure></div>
+    <div class="mini-carte" data-l="d" lang="de-CH"><figure><div class="scala"><div class="mazzetto"><article class="k"><p class="set"><span class="n">1</span>Lucia<small>Nur Deutsch</small></p><h3>Zürich, April 1968</h3><p class="t">Ich komme in Zürich zur Welt. Papa ist <i>Maurer</i> und schläft mit elf anderen Männern in einer <i>Baracke</i>. Mama arbeitet in einer Fabrik und teilt ein Zimmer mit drei Frauen. Beide sind <i>Saisonniers</i>. Ich schlafe bei Mama im Bett.</p><footer><p class="gl">Maurer = <span lang="it-CH">muratore</span> · Baracke = <span lang="it-CH">baracca</span> · Saisonniers = <span lang="it-CH">stagionali</span></p></footer></article></div></div><figcaption><span lang="it">Le storie: 5 carte per Lucia, 5 per Antonio, 5 per Rosa, ecc.</span><span lang="de">Die Geschichten: 5 Karten für Lucia, 5 für Antonio, 5 für Rosa usw.</span></figcaption></figure>
+    <figure><div class="scala"><article class="k f"><h3>Der Saisonnier</h3><p class="t">Ein Saisonnier hat einen <i>Vertrag</i> für neun Monate. Dann muss er in sein Land zurück. Er darf die Stelle nicht wechseln. Dieses <i>Gesetz</i> gilt ab 1934. Erst 2002 wird es abgeschafft.</p><p class="q"><b>Spiel sie bei diesen Themen:</b> Vertrag, Arbeit oder Rückkehr nach Italien.</p><footer><p class="gl">Vertrag = <span lang="it-CH">contratto</span> · Gesetz = <span lang="it-CH">legge</span></p><p class="chi"><span>Ricciardi 2022, p. 65-66, 71</span><span>Nur Deutsch</span></p></footer></article></div><figcaption><span lang="it">I fatti: 8 carte per una persona che fa lo storico/la storica</span><span lang="de">Die Fakten: 8 Karten für eine Person, die Historiker/in ist</span></figcaption></figure>
+    <figure><div class="scala"><article class="k d"><p class="set"><span class="n">?</span>Lucia<small>Nur Deutsch</small></p><ol><li>Warum musste Lucia nach drei Monaten weg?<br><b>Lösung</b></li><li>Bei wem hat sie in Italien gewohnt?<br><b>Lösung</b></li><li>Warum ist sie nach Zürich zurückgekommen?<br><b>Lösung</b></li><li>Wohin haben die Eltern sie danach gebracht?<br><b>Lösung</b></li></ol></article></div><figcaption><span lang="it">Le domande: per la fine</span><span lang="de">Die Fragen: für den Schluss</span></figcaption></figure></div>
+    <div lang="it"><div data-l="a"><ol class="passi">
+      <li><span>Una persona <i class="g" data-t="ist Historiker/in">fa lo/a storico/a</i> e <i class="g" data-t="nimmt">prende</i> le 8 carte «<i class="g" data-t="Fakten">fatti</i>».</span></li>
+      <li><span><i class="g" data-t="die anderen">Gli altri</i> <i class="g" data-t="ziehen">pescano</i> una storia <i class="g" data-t="pro Person">a testa</i>: 5 carte, <i class="g" data-t="von 1 bis 5">dalla 1 alla 5</i>.</span></li>
+      <li><span><i class="g" data-t="lerne">Studia</i> le tue carte <i class="g" data-t="still">in silenzio</i>. <i class="g" data-t="zeig sie nicht">Non mostrarle</i>. Hai 15 minuti.</span></li>
+      <li><span><i class="g" data-t="der Reihe nach">A turno</i>: racconta <b>una</b> carta <i class="g" data-t="in der Vergangenheit">al passato</i> e <i class="g" data-t="in eigenen Worten">con parole tue</i>. <i class="g" data-t="wenn du fertig bist">Quando hai finito</i>, <i class="g" data-t="leg">metti</i> la carta sul <i class="g" data-t="Tisch">tavolo</i>.</span></li>
+      <li><span>Lo/a storico/a: <i class="g" data-t="nach">dopo</i> ogni carta raccontata da un'altra persona <i class="g" data-t="kannst du spielen">puoi giocare</i> <b>un</b> fatto. <i class="g" data-t="erkläre">Spiega</i> <i class="g" data-t="was er zu tun hat mit">che cosa c'entra con</i> la storia.</span></li>
+    </ol>
+    <h3><i class="g" data-t="wer gewinnt">Chi vince</i>?</h3><p>Giocate <i class="g" data-t="zusammen">insieme</i> <i class="g" data-t="gegen">contro</i> gli altri gruppi: vince il gruppo con <i class="g" data-t="am meisten Punkte">più punti</i>.</p>
+    <ol class="passi" style="counter-reset:p 5">
+      <li><span>Avete raccontato <i class="g" data-t="alles">tutto</i>? <i class="g" data-t="dreht um">Girate</i> le carte: <i class="g" data-t="niemand darf sie mehr lesen">nessuno può più leggerle</i>.</span></li>
+      <li><span>Lo/a storico/a <i class="g" data-t="liest vor">legge</i> le carte «<i class="g" data-t="Fragen">domande</i>» delle <i class="g" data-t="eure">vostre</i> storie. Il gruppo <i class="g" data-t="gibt">dà</i> <b>una</b> <i class="g" data-t="Antwort">risposta</i>. Chi ha raccontato quella storia non può <i class="g" data-t="helfen">aiutare</i>. <i class="g" data-t="seid ihr zu fünft">Siete in 5</i>? <i class="g" data-t="lasst aus">Saltate</i> <i class="g" data-t="immer">sempre</i> la domanda 4. <i class="g" data-t="seid ihr zu sechst">Siete in 6</i>? Lo/a storico/a <i class="g" data-t="wählt">sceglie</i> 12 domande <i class="g" data-t="insgesamt">in tutto</i>.</span></li>
+      <li><span>Lo/a storico/a <i class="g" data-t="prüft">controlla</i> la <i class="g" data-t="Lösung">soluzione</i> sulla carta e <i class="g" data-t="notiert">segna</i> <b>un punto per il gruppo</b> per ogni risposta <i class="g" data-t="richtig">corretta</i>.</span></li>
+      <li><span><i class="g" data-t="am Schluss">Alla fine</i> ogni gruppo <i class="g" data-t="sagt">dice</i> alla classe <i class="g" data-t="wie viele">quanti</i> punti ha.</span></li>
+    </ol>
+    <h4>Chunk utili <i class="g" data-t="zwischen den Geschichten">tra un racconto e l'altro</i>:</h4><ul class="chunks"><li>E tu, <i class="g" data-t="wo hast du gelebt">dove vivevi</i> <i class="g" data-t="damals">in quegli anni</i>?</li><li><i class="g" data-t="mir ist das auch passiert">Anche a me è successo</i> …</li><li><i class="g" data-t="bei mir dagegen">A me, invece</i>, …</li><li><i class="g" data-t="wie hast du dich gefühlt">Come ti sei sentito/a</i> quando …?</li><li>Adesso <i class="g" data-t="bist du dran">tocca a te</i>!</li></ul></div>
+    <div data-l="bm"><ol class="passi">
+      <li><span>Una persona fa lo/a storico/a e prende le 8 carte «fatti».</span></li>
+      <li><span>Gli altri pescano una storia a testa: 5 carte, dalla 1 alla 5.</span></li>
+      <li><span><span data-l="b">Studia le tue carte in silenzio.</span><span data-l="m">Le tue carte sono in tedesco: traducile in italiano semplice.</span> Non mostrarle. Hai 15 minuti.</span></li>
+      <li><span>A turno: racconta <b>una</b> carta <span data-l="m">in italiano, </span>al passato e con parole tue. Quando hai finito, metti la carta sul tavolo.</span></li>
+      <li><span>Lo/a storico/a: dopo ogni carta raccontata da un'altra persona puoi giocare <b>un</b> fatto. Spiega che cosa c'entra con la storia.</span></li>
+    </ol>
+    <h3>Chi vince?</h3><p>Giocate insieme contro gli altri gruppi: vince il gruppo con più punti.</p>
+    <ol class="passi" style="counter-reset:p 5">
+      <li><span>Avete raccontato tutto? Girate le carte: nessuno può più leggerle.</span></li>
+      <li><span>Lo/a storico/a legge le carte «domande» delle vostre storie. Il gruppo dà <b>una</b> risposta. Chi ha raccontato quella storia non può aiutare. Siete in 5? Saltate sempre la domanda 4. Siete in 6? Lo/a storico/a sceglie 12 domande in tutto.</span></li>
+      <li><span>Lo/a storico/a controlla la soluzione sulla carta e segna <b>un punto per il gruppo</b> per ogni risposta corretta.</span></li>
+      <li><span>Alla fine ogni gruppo dice alla classe quanti punti ha.</span></li>
+    </ol>
+    <h4>Chunk utili tra un racconto e l'altro:</h4><ul class="chunks"><li>E tu, dove vivevi in quegli anni?</li><li>Anche a me è successo …</li><li>A me, invece, …</li><li>Come ti sei sentito/a quando …?</li><li>Adesso tocca a te!</li></ul></div></div>
+    <div lang="de"><ol class="passi">
+      <li><span>Eine Person ist Historiker/in und nimmt die 8 Karten «Fakten».</span></li>
+      <li><span>Die anderen ziehen je eine Geschichte: 5 Karten, von 1 bis 5.</span></li>
+      <li><span><span data-l="abd">Lerne deine Karten still.</span><span data-l="m">Deine Karten sind auf Deutsch: Übersetze sie in einfaches Italienisch.</span> Zeig sie niemandem. Du hast 15 Minuten.</span></li>
+      <li><span>Der Reihe nach: Erzähl <b>eine</b> Karte <span data-l="abm">auf Italienisch, </span><span data-l="d">auf Deutsch, </span>in der Vergangenheit und in eigenen Worten. Leg die Karte danach auf den Tisch.</span></li>
+      <li><span>Historiker/in: Nach jeder Karte, die jemand erzählt hat, darfst du <b>einen</b> Fakt spielen. Erkläre, was er mit der Geschichte zu tun hat.</span></li>
+    </ol>
+    <h3>Wer gewinnt?</h3><p>Ihr spielt zusammen gegen die anderen Gruppen: Die Gruppe mit den meisten Punkten gewinnt.</p>
+    <ol class="passi" style="counter-reset:p 5">
+      <li><span>Habt ihr alles erzählt? Dreht die Karten um: Niemand darf sie mehr lesen.</span></li>
+      <li><span>Der/die Historiker/in liest die Karten «Fragen» zu euren Geschichten vor. Die Gruppe gibt <b>eine</b> Antwort. Wer diese Geschichte erzählt hat, darf nicht helfen. Seid ihr zu fünft? Lasst immer Frage 4 weg. Seid ihr zu sechst? Der/die Historiker/in wählt insgesamt 12 Fragen.</span></li>
+      <li><span>Der/die Historiker/in prüft die Lösung auf der Karte und notiert <b>einen Punkt für die Gruppe</b> pro richtige Antwort.</span></li>
+      <li><span>Am Schluss sagt jede Gruppe der Klasse, wie viele Punkte sie hat.</span></li>
+    </ol>
+    <h4>Nützlich zwischen den Geschichten:</h4><ul class="chunks"><li>Und du, wo hast du damals gelebt?</li><li>Mir ist das auch passiert …</li><li>Bei mir war es anders: …</li><li>Wie hast du dich gefühlt, als …?</li><li>Jetzt bist du dran!</li></ul></div>
+  </div>
+  <div class="parte">
+    <p class="do"><span lang="it">Stampate le carte e tagliatele.</span><span lang="de">Druckt die Karten aus und schneidet sie zu.</span></p>
+    <div class="go" style="margin-top:20px"><a class="btn" href="gioco.html#a"><span lang="it">Carte A1/A2</span><span lang="de">Karten A1/A2</span></a><a class="btn" href="gioco.html#b"><span lang="it">Carte B1</span><span lang="de">Karten B1</span></a><a class="btn" href="gioco.html#m"><span lang="it">Carte madrelingua</span><span lang="de">Karten Muttersprache Italienisch</span></a><a class="btn" href="gioco.html#d"><span lang="it">Carte nur Deutsch</span><span lang="de">Karten nur Deutsch</span></a></div>
+    <p class="fonte" lang="it">Le biografie sono inventate, ma quello che succede è compatibile con la ricerca storica. Fonte: Toni Ricciardi, «Infanzia e genitorialità negata nella Svizzera del miracolo economico», in «Più svizzeri, sempre italiani», Carocci, Roma 2022, pp. 61-78.</p><p class="fonte" lang="de">Die Biografien sind erfunden, aber was passiert, passt zur historischen Forschung. Quelle: Toni Ricciardi, «Infanzia e genitorialità negata nella Svizzera del miracolo economico», in «Più svizzeri, sempre italiani», Carocci, Rom 2022, S. 61-78.</p>
+  </div>
+  <details class="ins"><summary><span lang="it">Per insegnanti</span><span lang="de">Für Lehrpersonen</span></summary>
+    <div lang="it"><p>Le storie, i numeri e i fatti sono uguali nelle quattro versioni: in un gruppo si possono mescolare i livelli. Chi è di madrelingua italiana riceve le carte in tedesco e le traduce in italiano semplice. Chi non sa l’italiano le racconta in tedesco.</p>
+    <p>Bastano tre storie qualsiasi per giocare tutti gli 8 fatti.</p>
+    <p>Nomi, date e scene sono inventati. Tra parentesi c’è la pagina dello <a href="https://archive-ouverte.unige.ch/unige:161465" target="_blank" rel="noopener">studio di Toni Ricciardi</a> (2022).</p></div>
+    <div lang="de"><p>Geschichten, Zahlen und Fakten sind in den vier Versionen gleich: In einer Gruppe lassen sich die Niveaus mischen. Wer Italienisch als Muttersprache hat, bekommt die Karten auf Deutsch und übersetzt sie in einfaches Italienisch. Wer kein Italienisch kann, erzählt sie auf Deutsch.</p>
+    <p>Drei beliebige Geschichten genügen, um alle 8 Fakten zu spielen.</p>
+    <p>Namen, Daten und Szenen sind erfunden. In Klammern steht die Seite in der <a href="https://archive-ouverte.unige.ch/unige:161465" target="_blank" rel="noopener">Studie von Toni Ricciardi</a> (2022).</p></div>
+    <table class="tab" lang="it"><thead><tr><th>Carta</th><th>Dallo studio</th><th>Inventato</th><th>Fatti che si possono giocare</th></tr></thead><tbody>
+      <tr><td>Lucia 1</td><td data-t="Dallo studio">coniugi separati (65), baracca in 12 (67), camera in 4 (68)</td><td data-t="Inventato">nome, lavori, letto della mamma</td><td data-t="Fatti">Lo stagionale, Le baracche</td></tr>
+      <tr><td>Lucia 2</td><td data-t="Dallo studio">limite dei tre mesi (73), ordine di partenza ed espulsione dei genitori (74)</td><td data-t="Inventato">la scena</td><td data-t="Fatti">Nati in Svizzera, Famiglia vietata</td></tr>
+      <tr><td>Lucia 3</td><td data-t="Dallo studio">provincia di Avellino (67), tre mesi a casa (71), nonni (73)</td><td data-t="Inventato">la scena</td><td data-t="Fatti">Lo stagionale, Famiglia vietata</td></tr>
+      <tr><td>Lucia 4</td><td data-t="Dallo studio">nonna che non può badare al nipote (74), permesso turistico e clandestinità (73), divieti (73)</td><td data-t="Inventato">la malattia, la stanza</td><td data-t="Fatti">I bambini nascosti, Famiglia vietata</td></tr>
+      <tr><td>Lucia 5</td><td data-t="Dallo studio">istituti a Como (74), gestiti da religiosi (73)</td><td data-t="Inventato">la scoperta, il pianto</td><td data-t="Fatti">Gli istituti, La scuola, I bambini nascosti</td></tr>
+      <tr><td>Antonio 1</td><td data-t="Dallo studio">provincia di Lecce (67), nove mesi e divieto (65-66), nonni (73)</td><td data-t="Inventato">l’autobus</td><td data-t="Fatti">Lo stagionale, Famiglia vietata</td></tr>
+      <tr><td>Antonio 2</td><td data-t="Dallo studio">baracca (67), risparmio per far studiare i figli (69), cinque anni di fila (66)</td><td data-t="Inventato">la lettera</td><td data-t="Fatti">Le baracche, Il permesso annuale</td></tr>
+      <tr><td>Antonio 3</td><td data-t="Dallo studio">permesso turistico, clandestinità, timore di essere scoperti (73)</td><td data-t="Inventato">la stanza, la chiave</td><td data-t="Fatti">I bambini nascosti, Famiglia vietata</td></tr>
+      <tr><td>Antonio 4</td><td data-t="Dallo studio">divieti e timore di essere scoperti (73), espulsione dei genitori (74), molti bambini nascosti non vanno a scuola (70)</td><td data-t="Inventato">la tenda</td><td data-t="Fatti">La scuola, I bambini nascosti</td></tr>
+      <tr><td>Antonio 5</td><td data-t="Dallo studio">passaggio ad annuale, poi ricongiungimento (66)</td><td data-t="Inventato">la voce bassa</td><td data-t="Fatti">Il permesso annuale, La scuola</td></tr>
+      <tr><td>Rosa 1</td><td data-t="Dallo studio">coniugi separati (65), Sicilia (67), parenti in Italia (73)</td><td data-t="Inventato">albergo, cantiere</td><td data-t="Fatti">Lo stagionale, Le baracche, Famiglia vietata</td></tr>
+      <tr><td>Rosa 2</td><td data-t="Dallo studio">tre mesi (73), data scritta nel libretto (74)</td><td data-t="Inventato">la settimana</td><td data-t="Fatti">Nati in Svizzera, Famiglia vietata</td></tr>
+      <tr><td>Rosa 3</td><td data-t="Dallo studio">da 3 a 6 mesi in clandestinità, timore di essere scoperti (73)</td><td data-t="Inventato">tende, scarpe</td><td data-t="Fatti">I bambini nascosti, Famiglia vietata</td></tr>
+      <tr><td>Rosa 4</td><td data-t="Dallo studio">Regina Margherita, permesso speciale per la scuola (75)</td><td data-t="Inventato">l’arrivo di Rosa</td><td data-t="Fatti">La scuola, Gli istituti, I bambini nascosti</td></tr>
+      <tr><td>Rosa 5</td><td data-t="Dallo studio">visibili solo a scuola (75), conto da capo (66)</td><td data-t="Inventato">aerei, lettere</td><td data-t="Fatti">Gli istituti, Il permesso annuale</td></tr>
+      <tr><td>Vito 1</td><td data-t="Dallo studio">nove mesi (65), tre mesi a casa (71), baracca (65, 67)</td><td data-t="Inventato">luogo, lavori</td><td data-t="Fatti">Lo stagionale, Le baracche</td></tr>
+      <tr><td>Vito 2</td><td data-t="Dallo studio">clandestinità dopo il terzo mese (73)</td><td data-t="Inventato">la radio</td><td data-t="Fatti">Nati in Svizzera, I bambini nascosti</td></tr>
+      <tr><td>Vito 3</td><td data-t="Dallo studio">espulsione dei genitori (74), nonni (73), provincia di Bari (67)</td><td data-t="Inventato">il nome «mamma»</td><td data-t="Fatti">Famiglia vietata, Nati in Svizzera</td></tr>
+      <tr><td>Vito 4</td><td data-t="Dallo studio">Casa del fanciullo, solo maschi (75)</td><td data-t="Inventato">l’arrivo di Vito. La scuola a Domodossola è nel Dizionario storico della Svizzera, non nello studio</td><td data-t="Fatti">Gli istituti, La scuola</td></tr>
+      <tr><td>Vito 5</td><td data-t="Dallo studio">permessi non rinnovati nella crisi (72), conto delle stagioni (66)</td><td data-t="Inventato">la montagna</td><td data-t="Fatti">Il permesso annuale, Gli istituti, Lo stagionale</td></tr>
+      <tr><td>Elena 1</td><td data-t="Dallo studio">coniugi separati (65), provincia di Brescia (67), baracca dell’impresa (68)</td><td data-t="Inventato">ristorante, cassetto</td><td data-t="Fatti">Lo stagionale, Le baracche</td></tr>
+      <tr><td>Elena 2</td><td data-t="Dallo studio">tre mesi, parenti in Italia (73), ordine di partenza (74)</td><td data-t="Inventato">i due giorni</td><td data-t="Fatti">Nati in Svizzera, Famiglia vietata</td></tr>
+      <tr><td>Elena 3</td><td data-t="Dallo studio">clandestinità, silenzio (73)</td><td data-t="Inventato">bottoni</td><td data-t="Fatti">I bambini nascosti, Famiglia vietata</td></tr>
+      <tr><td>Elena 4</td><td data-t="Dallo studio">collocamenti coatti (73-74), le autorità decidono, istituto a Bellinzona (76)</td><td data-t="Inventato">la distanza, il divieto di tornare</td><td data-t="Fatti">Gli istituti, I bambini nascosti</td></tr>
+      <tr><td>Elena 5</td><td data-t="Dallo studio">crisi (72), cinque anni di fila (66)</td><td data-t="Inventato">il ritorno</td><td data-t="Fatti">Il permesso annuale, Gli istituti, Lo stagionale</td></tr>
+    </tbody></table>
+    <table class="tab" lang="de"><thead><tr><th>Karte</th><th>Aus der Studie</th><th>Erfunden</th><th>Fakten, die passen</th></tr></thead><tbody>
+      <tr><td>Lucia 1</td><td data-t="Aus der Studie">Ehepaare getrennt (65), Baracke zu zwölft (67), Zimmer zu viert (68)</td><td data-t="Erfunden">Name, Berufe, Bett der Mutter</td><td data-t="Fakten">Der Saisonnier, Die Baracken</td></tr>
+      <tr><td>Lucia 2</td><td data-t="Aus der Studie">Grenze von drei Monaten (73), Befehl zur Ausreise und Ausweisung der Eltern (74)</td><td data-t="Erfunden">die Szene</td><td data-t="Fakten">In der Schweiz geboren, Familie verboten</td></tr>
+      <tr><td>Lucia 3</td><td data-t="Aus der Studie">Provinz Avellino (67), drei Monate zu Hause (71), Grosseltern (73)</td><td data-t="Erfunden">die Szene</td><td data-t="Fakten">Der Saisonnier, Familie verboten</td></tr>
+      <tr><td>Lucia 4</td><td data-t="Aus der Studie">Grossmutter, die nicht für das Enkelkind sorgen kann (74), Touristenbewilligung und Leben im Versteck (73), Verbote (73)</td><td data-t="Erfunden">die Krankheit, das Zimmer</td><td data-t="Fakten">Die versteckten Kinder, Familie verboten</td></tr>
+      <tr><td>Lucia 5</td><td data-t="Aus der Studie">Heime in Como (74), von Ordensleuten geführt (73)</td><td data-t="Erfunden">die Entdeckung, das Weinen</td><td data-t="Fakten">Die Heime, Die Schule, Die versteckten Kinder</td></tr>
+      <tr><td>Antonio 1</td><td data-t="Aus der Studie">Provinz Lecce (67), neun Monate und Verbot (65-66), Grosseltern (73)</td><td data-t="Erfunden">der Bus</td><td data-t="Fakten">Der Saisonnier, Familie verboten</td></tr>
+      <tr><td>Antonio 2</td><td data-t="Aus der Studie">Baracke (67), Sparen für die Ausbildung der Kinder (69), fünf Jahre nacheinander (66)</td><td data-t="Erfunden">der Brief</td><td data-t="Fakten">Die Baracken, Die Jahresbewilligung</td></tr>
+      <tr><td>Antonio 3</td><td data-t="Aus der Studie">Touristenbewilligung, Leben im Versteck, Angst vor Entdeckung (73)</td><td data-t="Erfunden">das Zimmer, der Schlüssel</td><td data-t="Fakten">Die versteckten Kinder, Familie verboten</td></tr>
+      <tr><td>Antonio 4</td><td data-t="Aus der Studie">Verbote und Angst vor Entdeckung (73), Ausweisung der Eltern (74), viele versteckte Kinder gehen nicht zur Schule (70)</td><td data-t="Erfunden">der Vorhang</td><td data-t="Fakten">Die Schule, Die versteckten Kinder</td></tr>
+      <tr><td>Antonio 5</td><td data-t="Aus der Studie">Wechsel zur Jahresbewilligung, danach Familiennachzug (66)</td><td data-t="Erfunden">die leise Stimme</td><td data-t="Fakten">Die Jahresbewilligung, Die Schule</td></tr>
+      <tr><td>Rosa 1</td><td data-t="Aus der Studie">Ehepaare getrennt (65), Sizilien (67), Verwandte in Italien (73)</td><td data-t="Erfunden">Hotel, Baustelle</td><td data-t="Fakten">Der Saisonnier, Die Baracken, Familie verboten</td></tr>
+      <tr><td>Rosa 2</td><td data-t="Aus der Studie">drei Monate (73), Datum im Ausländerausweis (74)</td><td data-t="Erfunden">die Woche</td><td data-t="Fakten">In der Schweiz geboren, Familie verboten</td></tr>
+      <tr><td>Rosa 3</td><td data-t="Aus der Studie">3 bis 6 Monate im Versteck, Angst vor Entdeckung (73)</td><td data-t="Erfunden">Vorhänge, Schuhe</td><td data-t="Fakten">Die versteckten Kinder, Familie verboten</td></tr>
+      <tr><td>Rosa 4</td><td data-t="Aus der Studie">Regina Margherita, spezielle Bewilligung für die Schule (75)</td><td data-t="Erfunden">Rosas Ankunft</td><td data-t="Fakten">Die Schule, Die Heime, Die versteckten Kinder</td></tr>
+      <tr><td>Rosa 5</td><td data-t="Aus der Studie">nur in der Schule sichtbar (75), Zählung beginnt von vorn (66)</td><td data-t="Erfunden">Flugzeuge, Briefe</td><td data-t="Fakten">Die Heime, Die Jahresbewilligung</td></tr>
+      <tr><td>Vito 1</td><td data-t="Aus der Studie">neun Monate (65), drei Monate zu Hause (71), Baracke (65, 67)</td><td data-t="Erfunden">Ort, Berufe</td><td data-t="Fakten">Der Saisonnier, Die Baracken</td></tr>
+      <tr><td>Vito 2</td><td data-t="Aus der Studie">Leben im Versteck nach dem dritten Monat (73)</td><td data-t="Erfunden">das Radio</td><td data-t="Fakten">In der Schweiz geboren, Die versteckten Kinder</td></tr>
+      <tr><td>Vito 3</td><td data-t="Aus der Studie">Ausweisung der Eltern (74), Grosseltern (73), Provinz Bari (67)</td><td data-t="Erfunden">das Wort «Mama»</td><td data-t="Fakten">Familie verboten, In der Schweiz geboren</td></tr>
+      <tr><td>Vito 4</td><td data-t="Aus der Studie">Casa del fanciullo, nur für Knaben (75)</td><td data-t="Erfunden">Vitos Ankunft. Die Schule in Domodossola steht im Historischen Lexikon der Schweiz, nicht in der Studie</td><td data-t="Fakten">Die Heime, Die Schule</td></tr>
+      <tr><td>Vito 5</td><td data-t="Aus der Studie">nicht erneuerte Bewilligungen in der Krise (72), Zählung der Saisons (66)</td><td data-t="Erfunden">der Berg</td><td data-t="Fakten">Die Jahresbewilligung, Die Heime, Der Saisonnier</td></tr>
+      <tr><td>Elena 1</td><td data-t="Aus der Studie">Ehepaare getrennt (65), Provinz Brescia (67), Baracke der Firma (68)</td><td data-t="Erfunden">Restaurant, Schublade</td><td data-t="Fakten">Der Saisonnier, Die Baracken</td></tr>
+      <tr><td>Elena 2</td><td data-t="Aus der Studie">drei Monate, Verwandte in Italien (73), Befehl zur Ausreise (74)</td><td data-t="Erfunden">die zwei Tage</td><td data-t="Fakten">In der Schweiz geboren, Familie verboten</td></tr>
+      <tr><td>Elena 3</td><td data-t="Aus der Studie">Leben im Versteck, Stille (73)</td><td data-t="Erfunden">Knöpfe</td><td data-t="Fakten">Die versteckten Kinder, Familie verboten</td></tr>
+      <tr><td>Elena 4</td><td data-t="Aus der Studie">Zwangsplatzierungen (73-74), die Behörden entscheiden, Heim in Bellinzona (76)</td><td data-t="Erfunden">die Entfernung, das Verbot zurückzukehren</td><td data-t="Fakten">Die Heime, Die versteckten Kinder</td></tr>
+      <tr><td>Elena 5</td><td data-t="Aus der Studie">Krise (72), fünf Jahre nacheinander (66)</td><td data-t="Erfunden">die Rückkehr</td><td data-t="Fakten">Die Jahresbewilligung, Die Heime, Der Saisonnier</td></tr>
+    </tbody></table>
+  </details>
+  <div class="go"><button class="btn w" data-go="2"><span lang="it">Indietro</span><span lang="de">Zurück</span></button></div>
+  <details class="ob"><summary><span lang="it">Obiettivi: che cosa sai fare adesso?</span><span lang="de">Ziele: Was kannst du jetzt?</span></summary>
+    <p class="do" lang="it">Segna con una x.</p><p class="do" lang="de">Kreuze an.</p>
+    <label><input type="checkbox" id="ob2-5"><span lang="it">So spiegare perché molte famiglie di stagionali vivevano separate.</span><span lang="de">Ich kann erklären, warum viele Saisonnier-Familien getrennt lebten.</span></label>
+    <label><input type="checkbox" id="ob2-1"><span lang="it">So spiegare il concetto di «bambini nascosti» a chi non lo conosce.</span><span lang="de">Ich kann den Begriff «versteckte Kinder» jemandem erklären, der ihn nicht kennt.</span></label>
+    <label><input type="checkbox" id="ob2-2"><span lang="it">So dire perché questi bambini hanno tanti nomi.</span><span lang="de">Ich kann sagen, warum diese Kinder so viele Namen haben.</span></label>
+    <label><input type="checkbox" id="ob2-3"><span lang="it">So raccontare al passato la vita di un bambino separato dai genitori.</span><span lang="de">Ich kann das Leben eines Kindes, das von den Eltern getrennt ist, in der Vergangenheit erzählen.</span></label>
+    <label><input type="checkbox" id="ob2-4"><span lang="it">So collegare una vita a un fatto storico.</span><span lang="de">Ich kann ein Leben mit einer historischen Tatsache verbinden.</span></label>
+  </details>
+</section>
+</main>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const get=k=>{try{return localStorage.getItem('nds-'+k)||''}catch{return ''}},put=(k,v)=>{try{localStorage.setItem('nds-'+k,v)}catch{}};
+const T=(it,de)=>`<span lang="it">${it}</span><span lang="de">${de}</span>`;
+// Nei testi qui sotto [parola|traduzione] diventa una parola con aiuto
+const g=x=>x.replace(/\[([^|\]]+)\|([^\]]+)\]/g,'<i class="g" data-t="$2">$1</i>'),liscio=x=>x.replace(/\[([^|\]]+)\|[^\]]+\]/g,'$1');
+
+// Un nome: n nome italiano, t nome tedesco, a/b/m il perché secondo il livello, d il perché in tedesco, f e fd la fonte
+const OMB='https://www.ilgiornale.it/news/spettacoli/quei-bambini-ombra-nascosti-nella-svizzera-degli-anni-1534645.html',RIC='https://archive-ouverte.unige.ch/unige:161465',TVS='https://www.tvsvizzera.it/tvs/bambini--clandestini-_i-figli-nascosti-degli-stagionali-italiani/44543724',
+ SWI='https://www.swissinfo.ch/ger/wirtschaft/schweiz-saisonniers-auslaendische-arbeitskraefte-kein-kindernachzug-versteckte-kinder-gerechtigkeit/47121192',SRF='https://www.srf.ch/news/schweiz/schrankkinder-der-saisonniers-die-vergessenen-kinder-des-schweizer-wirtschaftswunders';
+const N=[
+ {n:'bambini nascosti',t:'versteckte Kinder',
+  a:'I [vicini|Nachbarn] non devono sapere che ci sono.',b:'I genitori non li fanno vedere a nessuno: hanno paura che i vicini chiamino la polizia.',m:'I genitori li tengono lontani da occhi indiscreti: basta la denuncia di un vicino per essere scoperti.',
+  d:'Die Eltern zeigen sie niemandem: Sie haben Angst, dass die Nachbarn die Polizei rufen.',f:['La Stampa, 1968, in uno studio di Toni Ricciardi',RIC],fd:['Swissinfo, 2021',SWI]},
+ {n:'bambini armadio',t:'Schrankkinder',
+  a:'[Suonano alla porta|Es klingelt an der Tür]: loro entrano in un [mobile|Möbelstück].',b:'Quando qualcuno suona alla porta, si chiudono dentro un mobile.',m:'Il nome viene dal mobile in cui dovevano infilarsi appena qualcuno suonava alla porta.',
+  d:'Wenn es an der Tür klingelt, verschwinden sie in einem Möbelstück.',f:['RSI, 2025','https://www.rsi.ch/cultura/Un-documentario-riapre-il-capitolo-dell%E2%80%99emigrazione-italiana-in-Svizzera--3203559.html'],fd:['SRF, 2020',SRF]},
+ {n:'bambini clandestini',t:'illegale Kinder',
+  a:'Non hanno un [permesso di soggiorno|Aufenthaltsbewilligung].',b:'Vivono in Svizzera senza permesso di soggiorno.',m:'Agli occhi dello Stato sono irregolari: restano nel Paese senza un permesso di soggiorno valido.',
+  d:'Sie leben ohne Aufenthalts&shy;bewilligung in der Schweiz.',f:['titolo di un testo di Toni Ricciardi, 2010',RIC],fd:['Swissinfo, 2021',SWI]},
+ {n:'bambini proibiti',t:'verbotene Kinder',
+  a:'La [legge|Gesetz] dice agli [stagionali|Saisonniers]: «Niente famiglia!»',b:'La legge vieta agli stagionali di portare con sé la famiglia.',m:'Lo statuto dello stagionale nega ai genitori il ricongiungimento familiare.',
+  d:'Das Gesetz untersagt den Saisonniers, ihre Familie mitzubringen.',f:['libro di Marina Frigerio, 2012',TVS],fd:['Buch von Marina Frigerio','https://www.amnesty.ch/de/ueber-amnesty/publikationen/magazin-amnesty/2014-2/buch-verbotene-kinder']},
+ {n:'bambini ombra',w:'Schattenkinder',d:'Sie sind wie eine dunkle Gestalt ohne Stimme: Sie sind da, aber niemand bemerkt sie.',
+  a:'Sono come una [figura|Gestalt] scura, senza [voce|Stimme].',b:'Sono come una figura scura e senza voce: ci sono, ma nessuno li nota.',m:'Come una sagoma scura e muta, seguono gli altri senza che nessuno si accorga di loro.',
+  f:['Il Giornale, 2018, in un articolo su «Chiamami sottovoce», romanzo di Nicoletta Bortolotti, una svizzera che abita in Italia',OMB],fd:['Il Giornale, 2018, in einem Artikel über «Chiamami sottovoce», einen Roman von Nicoletta Bortolotti, einer Schweizerin, die in Italien lebt',OMB]},
+ {t:'vergessene Kinder',a:'Per molti anni [quasi nessuno|fast niemand] parla di loro.',b:'Per molti anni quasi nessuno ha parlato o scritto di loro.',m:'Per decenni quasi nessuno ne ha parlato né scritto.',
+  d:'Lange hat fast niemand über sie gesprochen oder geschrieben.',fd:['SRF, 2020',SRF]},
+ {n:'orfani di frontiera',t:'Grenz-Waisen',
+  a:'I genitori lavorano in Svizzera. Loro vivono in un [istituto|Heim] in Italia, vicino al [confine|Grenze].',b:'Hanno i genitori, ma vivono senza di loro in un istituto in Italia, vicino al confine.',m:'I genitori sono vivi, ma lavorano in Svizzera: loro crescono in un istituto italiano, a pochi chilometri dal confine.',
+  d:'Sie haben Eltern, leben aber ohne sie in einem Heim in Italien, nahe an der Schweiz.',f:['Dizionario storico della Svizzera','https://hls-dhs-dss.ch/it/articles/062287/2026-04-09/'],fd:['Historisches Lexikon der Schweiz','https://hls-dhs-dss.ch/de/articles/062287/2026-04-09/']},
+ {n:'bambino lucertola',t:'Eidechsenkind',
+  a:'È in un [romanzo|Roman] di uno scrittore di [origine italiana|italienischer Herkunft] che vive in Svizzera. Il bambino [striscia|kriecht] e poi [resta immobile|bleibt regungslos].',b:'In un romanzo scritto da un autore di origine italiana che vive in Svizzera, un bambino striscia per terra, poi resta immobile.',m:'Nel romanzo di uno scrittore di origine italiana che vive in Svizzera, un bambino striscia, si appiattisce e trattiene il respiro come un animale.',
+  d:'Im Roman eines Autors italienischer Herkunft, der in der Schweiz lebt, kriecht ein Kind am Boden und erstarrt dann.',f:['«Il bambino lucertola», romanzo di Vincenzo Todisco, 2020','https://editore.ch/images/pdf/Armando_Dado_editore_novit_settembre_2020.pdf'],fd:['«Das Eidechsenkind», Roman von Vincenzo Todisco, 2018','https://www.srf.ch/kultur/literatur/schweizer-migrationsgeschichte-im-schrank-versteckt-ein-roman-ueber-die-kinder-von-gastarbeitern']},
+ {n:'infanzia negata',t:'verweigerte Kindheit',
+  a:'Un [concetto|Begriff] che [riassume|zusammenfasst] tutto: bambini che [non hanno potuto essere|nicht sein durften] bambini.',b:'Un concetto che riassume tutto: bambini che non hanno potuto essere bambini.',m:'Un concetto che riassume tutto: bambini che non hanno potuto essere bambini.',
+  d:'Ein Begriff, der alles zusammenfasst: Kinder, die nicht Kinder sein durften.',f:['Toni Ricciardi, 2022',RIC],fd:['Toni Ricciardi, 2022, auf Italienisch: «infanzia negata»',RIC]}];
+
+const F=[
+ {id:'a',n:'A1/A2',c:['Io uso …','Per me il nome … è [giusto|richtig], perché …','Il nome … è [troppo duro|zu hart].','E tu?'],s:'[Individualmente|Einzelarbeit]: chi erano i bambini nascosti? [Spiega|Erkläre es] a una persona che non lo sa. Usa tre nomi.'},
+ {id:'b',n:'B1',c:['Io userei …, perché …','Secondo me il nome … è troppo …','Questo nome [mette in evidenza|hebt hervor] …','Invece il nome … non dice che …'],s:'Individualmente: chi erano i bambini nascosti? Spiega a una persona che non lo sa. Usa almeno tre nomi.'},
+ {id:'m',n:T('Madrelingua','Muttersprache Italienisch'),c:[],s:'Individualmente: chi erano i bambini nascosti? Spiega a una persona che non lo sa. Usa almeno quattro nomi e di’ quale punto di vista c’è dietro ognuno.'},
+ {id:'d',n:'Nur Deutsch',c:[],s:''}];
+const SD={a:'Einzelarbeit: Wer waren die versteckten Kinder? Erkläre es auf Italienisch jemandem, der es nicht weiss. Verwende drei Namen.',b:'Einzelarbeit: Wer waren die versteckten Kinder? Erkläre es auf Italienisch jemandem, der es nicht weiss. Verwende mindestens drei Namen.',m:'Einzelarbeit: Wer waren die versteckten Kinder? Erkläre es auf Italienisch jemandem, der es nicht weiss. Verwende mindestens vier Namen und sag, welche Sichtweise dahintersteckt.',d:'Einzelarbeit: Wer waren die versteckten Kinder? Erkläre es jemandem, der es nicht weiss. Verwende mindestens drei Namen.'};
+// La stessa scelta sta in tutti e tre i passi
+const scelte=[...document.querySelectorAll('.livelli')];
+scelte.forEach((s,k)=>s.innerHTML=F.map(f=>`<label><input type="radio" name="liv${k}" value="${f.id}"><span>${f.n}</span></label>`).join(''));
+$('aiuti').innerHTML=F.filter(f=>f.c.length).map(f=>`<div data-l="${f.id}" style="margin-top:22px"><h4>${T('Chunk utili:','Nützliche Chunks:')}</h4><ul class="chunks">${f.c.map(x=>`<li>${g(x)}</li>`).join('')}</ul></div>`).join('');
+// Anteprima del dossier: copertina, pagina con titolo e numero, matita
+const dossier=(titolo,n)=>{const riga=y=>`<path d="M176 ${y}H376" stroke="#b9b2a8" stroke-width="1.5"/>`,mano=(y,k)=>`<path d="M178 ${y}q5 -12 9 -1${'t9 -1t9 1'.repeat(k)}" fill="none" stroke="#1f1c1a" stroke-width="1.8" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 440 320" aria-hidden="true"><g transform="rotate(-7 130 170)"><path d="M24 40H236V296H24Z" fill="#92784a"/><path d="M18 34H230V290H18Z" fill="#c9ad7c" stroke="#1f1c1a" stroke-width="2"/><path d="M34 34V290" stroke="#1f1c1a" stroke-width="2"/><text x="46" y="80" font-size="20" style="fill:#b01e28">DOSSIER</text></g>
+  <g transform="rotate(3 276 160)"><path d="M156 18H396V292H156Z" fill="#fff" stroke="#1f1c1a" stroke-width="2"/><text x="176" y="54" font-size="20">${titolo}</text>${[92,116,140,164,188,212,236].map(riga).join('')}${mano(84,9)+mano(108,8)+mano(132,3)}<circle cx="366" cy="268" r="15" fill="none" stroke="#b01e28" stroke-width="3"/><text x="366" y="275" font-size="19" text-anchor="middle">${n}</text></g>
+  <g transform="translate(247 136) rotate(-27)"><path d="M0 0L22 -8V8Z" fill="#e8d3ac" stroke="#1f1c1a" stroke-width="2" stroke-linejoin="round"/><path d="M0 0L8 -3V3Z" fill="#1f1c1a"/><path d="M22 -8H128V8H22Z" fill="#b01e28" stroke="#1f1c1a" stroke-width="2"/><path d="M22 0H128" stroke="#1f1c1a"/><path d="M128 -8H142V8H128Z" fill="#c9c4bd" stroke="#1f1c1a" stroke-width="2"/></g></svg>`};
+$('fogli').innerHTML=F.map(f=>`<div class="scrivi" data-l="${f.id}"><p class="do">${T(g(f.s),SD[f.id])}</p><div class="dossier">${dossier(f.id==='d'?'Wer waren sie?':'Chi erano?',4)}<p>${T('Scrivi il tuo testo nel <b>dossier</b>.','Schreib deinen Text ins <b>Dossier</b>.')}</p></div></div>`).join('');
+
+// Primo passo: quattro scene, una alla volta. In ogni testo: italiano (i puntini solo per A1/A2), poi tedesco.
+const PE=(it,de,c='do')=>`<p class="${c}" lang="it"><span data-l="a">${g(it)}</span><span data-l="bmd">${liscio(it)}</span></p><p class="${c}" lang="de">${de}</p>`;
+const fumetti=c=>Object.entries(c).map(([l,x])=>`<div data-l="${l}"><h4>${T('Chunk utili:','Nützliche Chunks:')}</h4><ul class="chunks">${x.map(y=>`<li>${g(y)}</li>`).join('')}</ul></div>`).join('');
+// Carta da girare: [davanti it, davanti de, dietro it, dietro de]
+const carte=l=>`<div class="gira">${l.map(([a,b,c,d])=>`<button type="button" aria-expanded="false"><span lang="it"><span data-l="a">${g(a)}</span><span data-l="bmd">${liscio(a)}</span></span><span lang="de">${b}</span><span class="retro" hidden><span lang="it"><span data-l="a">${g(c)}</span><span data-l="bmd">${liscio(c)}</span></span><span lang="de">${d}</span></span></button>`).join('')}</div>`;
+const testoVideo=(t,x)=>`<details class="copione"><summary>${t}</summary>${x.map(([i,d])=>`<p lang="it"><span data-l="ab">${g(i)}</span><span data-l="md">${liscio(i)}</span></p><p lang="de">${d}</p>`).join('')}</details>`;
+const filmato=(f,it,de,foto=f)=>`<figure class="filmato"><video controls playsinline preload="metadata" poster="video/${foto}.jpg" src="video/${f}.mp4"></video><figcaption>${T(it,de)}</figcaption></figure>`;
+const RSI='<a href="https://www.rsi.ch/play/tv/falo/video/figli-proibiti-versione-integrale?urn=urn:rsi:video:2169364" target="_blank" rel="noopener">«Figli proibiti»</a>',FI='Dal documentario '+RSI+' di Mariano Snider, RSI Falò',FD='Aus dem Dokumentarfilm '+RSI+' von Mariano Snider, RSI Falò';
+const SCENE=[
+ {f:'sportello',n:['Allo sportello','Am Schalter'],h:
+  PE('In due. [Guardate|Schaut an] la foto: chi sono queste persone? Dove sono? [Che cosa aspettano|Worauf warten sie]?','Zu zweit. Schaut das Foto an: Wer sind diese Leute? Wo sind sie? Worauf warten sie?')
+  +`<img class="foto" src="video/sportello.jpg" width="716" height="480" alt="">`
+  +fumetti({a:['[Secondo me|Meiner Meinung nach] sono …','[Forse|Vielleicht] sono in …','Aspettano …','La donna è [stanca|müde] / [preoccupata|besorgt] / …'],b:['Secondo me sono …','Può darsi che …','Si vede che …','Dalla faccia della donna direi che …']})
+  +`<div class="parte">`+PE('Guardate il video. L’[impiegato|der Beamte] fa molte domande alla [coppia|Paar]. Quale domanda fa [due volte|zweimal]?','Schaut das Video an. Der Beamte stellt dem Paar viele Fragen. Welche Frage stellt er zweimal?')
+  +filmato('sportello','Forse da «Siamo italiani», film di Alexander J. Seiler, 1964 (da confermare). Sottotitoli in inglese','Vermutlich aus «Siamo italiani», Film von Alexander J. Seiler, 1964 (noch zu bestätigen). Englische Untertitel','uomo')
+  +testoVideo(T('Leggi il dialogo','Lies den Dialog'),[
+   ['<b>Un uomo solo</b>','<b>Ein Mann allein</b>'],
+   ['– Perché a maggio la Sua [ditta|Firma] ci ha detto che era partito?<br>– A maggio ero in Italia.<br>– Per quanto tempo?<br>– Due settimane.<br>– Due settimane? Lei è [stagionale|Saisonnier]?<br>– Sì.<br>– Fino al 28 agosto? Poi deve [lasciare|verlassen] la Svizzera per tre mesi.','– Warum hat uns Ihre Firma im Mai gesagt, Sie seien abgereist?<br>– Im Mai war ich in Italien.<br>– Wie lange?<br>– Zwei Wochen.<br>– Zwei Wochen? Sind Sie Saisonnier?<br>– Ja.<br>– Bis am 28. August? Dann müssen Sie die Schweiz für drei Monate verlassen.'],
+   ['<b>La coppia</b>','<b>Das Paar</b>'],
+   ['– Sono già venuto due volte.<br>– E il bambino?<br>– Il bambino è in Italia.<br>– Quando siete [entrati|eingereist]?<br>– Mia moglie [l’altro ieri|vorgestern] …<br>– E Lei? Quanto tempo è stato in Italia?<br>– Due settimane, no, tre.<br>– Questo è per Lei.<br>– Le [serve|brauchen Sie] questo?<br>– Non ancora. Il bambino è in Italia?<br>– In Italia. [Certo|natürlich].','– Ich war schon zweimal hier.<br>– Und das Kind?<br>– Das Kind ist in Italien.<br>– Wann sind Sie eingereist?<br>– Meine Frau vorgestern …<br>– Und Sie? Wie lange waren Sie in Italien?<br>– Zwei Wochen, nein, drei.<br>– Das ist für Sie.<br>– Brauchen Sie das?<br>– Noch nicht. Ist das Kind in Italien?<br>– In Italien. Natürlich.']])
+  +carte([['Quale domanda fa due volte?','Welche Frage stellt er zweimal?','«E il bambino?» Vuole sapere se è in Italia.','«Und das Kind?» Er will wissen, ob es in Italien ist.']])
+  +PE('Discutete: perché [gli interessa|interessiert ihn] il bambino? L’impiegato [crede|glaubt] ai genitori?','Diskutiert: Warum interessiert ihn das Kind? Glaubt der Beamte den Eltern?')+`</div>`},
+ {f:'permesso',n:['La regola','Die Regel'],h:
+  PE('Individualmente: guarda il video. Quando può [venire|kommen] in Svizzera la famiglia di uno [stagionale|Saisonnier]?','Einzelarbeit: Schau das Video an. Wann darf die Familie eines Saisonniers in die Schweiz kommen?')
+  +filmato('permesso',FI,FD)
+  +testoVideo(T('Leggi il testo','Lies den Text'),[['Dovevano [passare|vergehen] 5 anni prima di poter [ottenere|erhalten] un [permesso annuale|Jahresbewilligung] che permetteva il [ricongiungimento familiare|Familiennachzug]. Diventati 4 dal 1970, ma sempre a [strette condizioni|strenge Bedingungen], cioè che fossero [consecutivi|aufeinanderfolgend] e senza aver mai cambiato [datore di lavoro|Arbeitgeber] o [luogo di residenza|Wohnort], [pena|sonst drohte] la [perdita|Verlust] nel calcolo degli anni già [trascorsi|vergangen].','Fünf Jahre mussten vergehen, bevor man eine Jahresbewilligung erhalten konnte, die den Familiennachzug erlaubte. Ab 1970 waren es vier, aber immer unter strengen Bedingungen: Die Jahre mussten aufeinanderfolgen, und man durfte weder den Arbeitgeber noch den Wohnort je gewechselt haben. Sonst zählten die vergangenen Jahre nicht mehr.']])
+  +`<div class="parte">`+PE('In due. Chi può [far venire|kommen lassen] la famiglia? Decidete, poi [girate|dreht um] la carta.','Zu zweit. Wer darf die Familie kommen lassen? Entscheidet und dreht dann die Karte um.')
+  +carte([
+   ['Maria lavora in un [albergo|Hotel] a Davos dal 1962 al 1966: cinque stagioni [di fila|hintereinander].','Maria arbeitet von 1962 bis 1966 in einem Hotel in Davos: fünf Saisons hintereinander.','<b>Sì.</b> Cinque anni di fila, [stesso|gleich] lavoro, stesso posto.','<b>Ja.</b> Fünf Jahre hintereinander, gleiche Stelle, gleicher Ort.'],
+   ['Pietro lavora tre stagioni in un [cantiere|Baustelle] a Berna. Il capo lo [tratta male|behandelt ihn schlecht]. Pietro cambia ditta e lavora altre due stagioni.','Pietro arbeitet drei Saisons auf einer Baustelle in Bern. Der Chef behandelt ihn schlecht. Pietro wechselt die Firma und arbeitet noch zwei Saisons.','<b>No.</b> Ha cambiato [datore di lavoro|Arbeitgeber]: [ricomincia|beginnt wieder] da zero.','<b>Nein.</b> Er hat den Arbeitgeber gewechselt: Er beginnt wieder bei null.'],
+   ['Salvatore lavora tre stagioni a Zurigo. Poi sua madre [si ammala|wird krank] e lui resta un anno in Italia. Dopo torna per due stagioni.','Salvatore arbeitet drei Saisons in Zürich. Dann wird seine Mutter krank und er bleibt ein Jahr in Italien. Danach kommt er für zwei Saisons zurück.','<b>No.</b> Gli anni non sono [consecutivi|aufeinanderfolgend]: ricomincia da zero.','<b>Nein.</b> Die Jahre folgen nicht aufeinander: Er beginnt wieder bei null.'],
+   ['Assunta lavora in una fabbrica a Olten dal 1971 al 1974: quattro stagioni di fila.','Assunta arbeitet von 1971 bis 1974 in einer Fabrik in Olten: vier Saisons hintereinander.','<b>Sì.</b> Dal 1970 [bastano|genügen] quattro anni.','<b>Ja.</b> Ab 1970 genügen vier Jahre.']])
+  +PE('Discutete: siete al posto di Pietro. [Cambiate|Wechselt ihr] lavoro o [restate|bleibt ihr]?','Diskutiert: Ihr seid an Pietros Stelle. Wechselt ihr die Stelle oder bleibt ihr?')
+  +fumetti({a:['Io resto, perché …','Io cambio lavoro, perché …','La mia famiglia è [più importante|wichtiger] di …','Due anni [sono lunghi|sind lang]!'],b:['Al suo posto io …','È vero, però …','Non vale la pena di …','Se resto, almeno …']})+`</div>`},
+ {f:'collegio',n:['Il collegio','Das Heim'],h:
+  PE('In due. Siete i genitori: il bambino non può stare con voi. Dove lo [lasciate|lasst ihr]?','Zu zweit. Ihr seid die Eltern: Das Kind darf nicht bei euch sein. Wo lasst ihr es?')
+  +fumetti({a:['Lo lasciamo da …','Lo portiamo con noi e …','Così può …','E chi [paga|bezahlt]?'],b:['Potremmo lasciarlo da …','Così almeno …','E se invece lo portiamo con noi e …?','Non me la sento di …']})
+  +`<div class="parte">`+PE('Guardate il video. Dove vivono questi bambini? Perché [proprio|gerade] lì, secondo voi?','Schaut das Video an. Wo leben diese Kinder? Warum gerade dort, was meint ihr?')
+  +filmato('collegio',FI+' (tre passaggi)',FD+' (drei Ausschnitte)')
+  +testoVideo(T('Leggi il testo','Lies den Text'),[
+   ['Varia era la [provenienza|Herkunft] degli stagionali che arrivava in Svizzera a lavorare: spagnoli, portoghesi, della ex Jugoslavia. Ma per il 90% erano di italiani. Per questo motivo ho [preso appuntamento|einen Termin vereinbart] con Giovanni, anche lui figlio di stagionali e presidente dell’Associazione degli [ex allievi|ehemalige Schüler] di uno dei [collegi|Heime] italiani più vicini al nostro [confine|Grenze].','Die Saisonniers, die zum Arbeiten in die Schweiz kamen, hatten verschiedene Herkunft: Spanien, Portugal, das ehemalige Jugoslawien. Aber 90 % kamen aus Italien. Deshalb habe ich mich mit Giovanni verabredet. Auch er ist ein Kind von Saisonniers. Er ist Präsident des Vereins der ehemaligen Schüler eines der italienischen Heime, die am nächsten an unserer Grenze liegen.'],
+   ['– Il [libro mastro|Hauptbuch] dove sono indicati i nomi degli ex allievi.','– Das Hauptbuch, in dem die Namen der ehemaligen Schüler stehen.'],
+   ['Per la maggior parte sicuramente figli di stagionali. Un triste [fenomeno|Phänomen] a lungo [sottostimato|unterschätzt], che solo da poco, grazie al [Fondo nazionale di ricerca|Nationalfonds], gli esperti hanno iniziato a studiare [in modo approfondito|gründlich].','Die meisten sicher Kinder von Saisonniers. Ein trauriges Phänomen, das lange unterschätzt wurde. Erst seit Kurzem untersuchen es Fachleute dank dem Nationalfonds gründlich.']])
+  +PE('[Fermate|Haltet an] il video sul registro (0:38). Un bambino non viene dall’Italia: [trovatelo|findet es]!','Haltet das Video beim Register an (0:38). Ein Kind kommt nicht aus Italien: Findet es!')
+  +carte([['Da dove viene?','Woher kommt es?','Da Lachen, in Svizzera: 9 febbraio 1962.','Aus Lachen, in der Schweiz: 9. Februar 1962.']])
+  +PE('Discutete: che cosa è [successo|passiert] a questo bambino? Raccontate la sua storia.','Diskutiert: Was ist diesem Kind passiert? Erzählt seine Geschichte.')+`</div>`},
+ {f:'numeri',n:['I numeri','Die Zahlen'],h:
+  PE('In due. [Quanti|Wie viele] sono questi bambini, fino al 1975? Dite un numero, poi guardate il video e girate le carte.','Zu zweit. Wie viele Kinder sind es, bis 1975? Nennt eine Zahl, schaut dann das Video an und dreht die Karten um.')
+  +carte([['Bambini italiani [nascosti|versteckt] in Svizzera','Italienische Kinder, die in der Schweiz versteckt sind','<b>da 48 000 a 70 000</b>','<b>48 000 bis 70 000</b>'],['Con i bambini lasciati [fuori dalla|ausserhalb der] Svizzera','Mit den Kindern, die ausserhalb der Schweiz bleiben','<b>circa 500 000</b>','<b>etwa 500 000</b>']])
+  +filmato('numeri',FI+'. Parla lo storico Toni Ricciardi',FD+'. Es spricht der Historiker Toni Ricciardi')
+  +testoVideo(T('Leggi il testo','Lies den Text'),[['Abbiamo [calcolato|berechnet] che dal 1949 al 1975 hanno vissuto in questo paese, solo per quanto riguarda la migrazione italiana, tra i 48-49’000 ai 70’000 bambini o bambine [clandestine|illegal]. L’[infanzia|Kindheit] è stata [negata|verweigert] a circa mezzo milione di bambine e bambini.','Wir haben berechnet, dass von 1949 bis 1975 allein aus der italienischen Migration zwischen 48 000 oder 49 000 und 70 000 Kinder illegal in diesem Land gelebt haben. Etwa einer halben Million Kindern wurde die Kindheit verweigert.']])
+  +PE('Quanti [studenti|Schülerinnen und Schüler] ha la vostra scuola? Quante scuole [riempiono|füllen] i bambini nascosti?','Wie viele Schülerinnen und Schüler hat eure Schule? Wie viele Schulen füllen die versteckten Kinder?')
+  +`<div class="parte">`+PE('Individualmente: torna alla donna [allo sportello|am Schalter]. Adesso [sai di più|weisst du mehr]. A che cosa pensa? Scrivi i suoi [pensieri|Gedanken].','Einzelarbeit: Kehr zur Frau am Schalter zurück. Jetzt weisst du mehr. Woran denkt sie? Schreib ihre Gedanken auf<span data-l="abm">, auf Italienisch</span>.')
+  +`<div class="dossier">${T(dossier('Che cosa pensa?',3),dossier('Was denkt sie?',3))}<p>${T('Scrivi i pensieri nel <b>dossier</b>.','Schreib die Gedanken ins <b>Dossier</b>.')}</p></div></div>`}];
+$('pellicola').innerHTML=SCENE.map((s,i)=>`<button type="button" data-s="${i}"><img src="video/${s.f}.jpg" alt=""><span><b>${i+1}</b> ${T(...s.n)}</span></button>`).join('');
+$('scene').innerHTML=SCENE.map((s,i)=>`<div class="scena" id="scena-${i+1}" tabindex="-1"><h3>${T(...s.n)}</h3>${s.h}<div class="go">${i<3?`<button class="btn" type="button" data-s="${i+1}">${T('Prossimo video','Nächstes Video')}</button>`:`<button class="btn" type="button" data-go="2">${T('Avanti','Weiter')}</button>`}${i?`<button class="btn w" type="button" data-s="${i-1}">${T('Indietro','Zurück')}</button>`:''}</div></div>`).join('');
+const ferma=()=>document.querySelectorAll('video').forEach(v=>v.pause());
+const scena=n=>{ferma();document.querySelectorAll('.scena').forEach((s,i)=>s.hidden=i!==n);$('pellicola').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===n))};
+$('passo-1').addEventListener('click',e=>{const s=e.target.closest('[data-s]'),c=e.target.closest('.gira button');
+  if(s){scena(+s.dataset.s);if(s.closest('.go')){$('pellicola').scrollIntoView();$('scena-'+(+s.dataset.s+1)).focus({preventScroll:true})}}
+  if(c){const r=c.querySelector('.retro');r.hidden=!r.hidden;c.setAttribute('aria-expanded',!r.hidden)}});
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(w=>w!==v&&w.pause())));
+scena(0);
+
+// Il livello scelto si ricorda per ogni lingua
+let lingua=get('lingua')==='de'?'de':'it';
+const scelto={it:['a','b','m'].includes(get('liv'))?get('liv'):'b',de:['a','b','m','d'].includes(get('liv-de'))?get('liv-de'):'d'};
+const foglio=()=>scelto[lingua];
+
+// Abbinamento: si tocca un nome e un perché, in qualsiasi ordine. Le coppie giuste scendono nell'elenco con la fonte.
+// L'ordine dei perché è fisso e mescolato, così due studenti vicini vedono la stessa cosa.
+const MESCOLA=[6,3,8,0,7,5,2,4,1];
+let fatti=[],nome=null,perche=null;
+const tedesco=()=>foglio()==='d';
+// Prima il nome nella lingua del foglio, sotto l'altro. Due nomi esistono in una lingua sola.
+const nomi=i=>{// it-CH e de-CH: così la levetta non nasconde i nomi nell'altra lingua
+  const it=N[i].n&&[N[i].n,'it-CH'],de=N[i].t?[N[i].t,'de-CH']:tedesco()&&['wörtlich: '+N[i].w,'de-CH'];return (tedesco()&&N[i].t?[de,it]:[it,de]).filter(Boolean)};
+const testo=i=>N[i][foglio()];
+const disegna=()=>{const vivi=N.map((x,i)=>i).filter(i=>!fatti.includes(i)),de=tedesco();
+  $('giochi').innerHTML=vivi.length?`<div class="abbina"><div class="nomi">${vivi.map(i=>`<button type="button" data-n="${i}" aria-pressed="false">${nomi(i).map(([x,l],k)=>k?`<small lang="${l}">${x}</small>`:`<span lang="${l}">${x}</span>`).join('')}</button>`).join('')}</div><div class="motivi">${MESCOLA.filter(i=>vivi.includes(i)).map(i=>`<button type="button" data-p="${i}" aria-pressed="false">${foglio()==='a'?g(testo(i)):testo(i)}</button>`).join('')}</div></div>`:'';
+  $('trovati').innerHTML=fatti.map(i=>{const x=N[i],f=(de?x.fd:x.f)||x.f||x.fd;return `<li><b>${nomi(i)[0][0]}</b>${nomi(i)[1]?`${N[i].t?' = ':', '}${nomi(i)[1][0]}`:''}<br>${liscio(testo(i))}<small>${de?'Quelle':T('Fonte','Quelle')}: <a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a></small></li>`}).join('');
+  aiuti($('giochi'))};
+const segnaScelta=()=>$('giochi').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n!==undefined?+b.dataset.n===nome:+b.dataset.p===perche));
+const esito=(it,de)=>$('esito').innerHTML=it?T(it,de):'';
+$('giochi').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const sulNome=b.dataset.n!==undefined,i=+(sulNome?b.dataset.n:b.dataset.p);
+  if(sulNome)nome=nome===i?null:i;else perche=perche===i?null:i;
+  esito('');const giusta=nome!==null&&nome===perche;
+  if(nome!==null&&perche!==null){
+    if(giusta){fatti.unshift(nome);fatti.length===N.length?esito('Avete trovato tutti i nomi!','Ihr habt alle Namen gefunden!'):esito('Giusto!','Richtig!')}
+    else esito('Non ancora. Riprovate.','Noch nicht. Versucht es nochmals.');
+    nome=perche=null}
+  if(giusta){via();disegna();const q=$('giochi').querySelector('button');if(q)q.focus({preventScroll:true})}else segnaScelta()});
+const vista=()=>{document.documentElement.lang=lingua;$('leva').setAttribute('aria-checked',lingua==='de');document.querySelectorAll('.livelli input').forEach(x=>x.checked=x.value===foglio());
+  document.querySelectorAll('[data-l]').forEach(e=>e.hidden=!e.dataset.l.includes(foglio()));via();
+  nome=perche=null;esito('');disegna()};
+scelte.forEach(s=>s.addEventListener('change',e=>{const l=e.target.value;if(l==='d'&&lingua==='it'){lingua='de';put('lingua','de')} // Chi non sa l'italiano passa alla pagina in tedesco
+  scelto[lingua]=l;put(lingua==='de'?'liv-de':'liv',e.target.value);vista()}));
+$('leva').addEventListener('click',()=>{lingua=lingua==='de'?'it':'de';put('lingua',lingua);vista()});
+
+document.querySelectorAll('.ob input').forEach(c=>{c.checked=get(c.id)==='1';c.addEventListener('change',()=>put(c.id,c.checked?'1':''))});
+
+// Traduzione sulle parole con i puntini: passaggio del mouse, tocco o tastiera
+const tip=$('tip');let su=null;
+function via(){tip.hidden=true;su=null}
+const mostra=e=>{su=e;tip.textContent=e.dataset.t;tip.hidden=false;const r=e.getClientRects()[0],w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,document.documentElement.clientWidth-w-8))+'px';
+  tip.style.top=(r.top-h-6<4?r.bottom+6:r.top-h-6)+'px'};
+const aiuti=dove=>dove.querySelectorAll('.g').forEach(e=>{if(!e.closest('button')){e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label',e.textContent+', '+e.dataset.t)}
+  e.addEventListener('mouseenter',()=>mostra(e));e.addEventListener('mouseleave',via);e.addEventListener('focus',()=>mostra(e));e.addEventListener('blur',via);e.addEventListener('click',()=>mostra(e))});
+aiuti(document);
+addEventListener('scroll',via,{passive:true});addEventListener('keydown',e=>{if(e.key==='Escape')via()});
+
+// Un passo alla volta
+const tabs=[1,2,3].map(n=>$('tab-'+n)),passi=[1,2,3].map(n=>$('passo-'+n));
+const segna=n=>{via();tabs.forEach((t,i)=>{const s=i+1===n;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1;passi[i].hidden=!s})};
+const go=n=>{ferma();segna(n);scrollTo(0,0);try{history.replaceState(null,'','#passo-'+n)}catch{}};
+const daIndirizzo=()=>+(location.hash.match(/^#passo-([123])$/)||[0,1])[1];
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>go(i+1));
+  t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:2}[e.key];if(d){const k=(i+d)%3;go(k+1);tabs[k].focus({preventScroll:true})}})});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+addEventListener('hashchange',()=>segna(daIndirizzo()));segna(daIndirizzo());vista();
+
+}
+</script>
+</body>
+</html>
