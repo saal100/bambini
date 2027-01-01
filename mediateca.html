@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Mediateca</title>
+<meta name="description" content="Mediateca di un sito didattico bilingue, italiano e tedesco, sui bambini nascosti e sugli stagionali in Svizzera. Libri, articoli, radio, TV, film, teatro ed esposizioni in due viste: un asse del tempo con un’icona per titolo e tutte le schede di catalogo. Gli stessi filtri per lingua, tema e media valgono per tutte e due. Testo da macchina da scrivere.">
+<meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stile.css">
+<style>
+/* Solo per la mediateca: una raccolta, due viste (asse del tempo e schede), un solo menu */
+.in{max-width:1240px}
+.tabs{grid-template-columns:repeat(2,minmax(0,280px))}
+.tabs button{flex-direction:row;align-items:center;gap:12px}
+.tabs svg{flex:none;width:26px;height:26px}
+.gruppo{margin-top:36px;padding-top:24px;border-top:2px dashed var(--ink)}
+.gruppo h3{display:flex;align-items:center;gap:12px;font-size:26px}
+.gruppo h3 svg{flex:none;width:32px;height:32px}
+.schede{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.schede .scheda{position:relative;padding-top:26px}
+.schede .scheda::before{content:"";position:absolute;inset:0 0 auto;height:12px;border-bottom:2px solid var(--ink);background:#efe4cd}
+.schede .scheda.n::before{background:var(--red);border-color:var(--red)}
+.schede .scheda .piede{margin-top:auto;padding-top:8px}
+[hidden]{display:none!important}
+.sheet .do{margin-top:0}
+.scheda{display:flex;flex-direction:column;gap:8px;padding:18px 20px 16px;border:2px solid var(--ink);background:#efe4cd;font-size:16px;line-height:1.45}
+.scheda h4{padding-bottom:10px;border-bottom:2px solid var(--red);font-size:21px;line-height:1.25;overflow-wrap:break-word}
+.scheda p{margin:0}
+.scheda .chi{font-weight:700}
+.scheda .piede p{flex:1 0 100%;font-weight:700}
+.scheda .piede{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px}
+.scheda a{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font:400 19px/1.2 "Special Elite","Courier Prime",monospace;text-underline-offset:4px}
+.tipi{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+#tipi{gap:4px 26px}
+#tipi svg{width:26px;height:26px;margin-right:-2px}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#temi label{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 9px;border:2px solid var(--ink);background:#efe4cd;font-size:16px;line-height:1.2;cursor:pointer}
+#temi .n{background:var(--red);border-color:var(--red);color:#fff}
+#temi input{flex:none;appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;font:700 24px/1 "Special Elite",monospace;color:var(--red);cursor:pointer}
+#temi input:checked::after{content:"x"}
+#temi label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.vuoto{margin-top:24px}
+#tipi{margin-top:16px}
+/* Asse verticale: a sinistra gli anni con le icone, a destra il posto della piastrella, che segue lo scorrimento */
+.linea{display:grid;grid-template-columns:minmax(0,570px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:32px}
+.anno{display:grid;grid-template-columns:72px minmax(0,1fr)}
+.anno h3{position:relative;grid-row:1;border-right:4px solid var(--ink);padding:14px 10px 6px 0;font-size:18px;line-height:1.2}
+.anno.senza h3{border-right-style:dashed;font-size:14px}
+.anno.salto h3::before{content:"";position:absolute;right:-4px;top:0;height:14px;border-right:4px dotted #fff}
+.anno ul{list-style:none;margin:0;padding:5px 0 5px 14px;display:flex;flex-wrap:wrap;gap:8px}
+.lato{position:sticky;top:16px}
+.lato .aiuto{margin:0;padding:18px 20px;border:2px dashed var(--ink)}
+.lato:has(#piastrella) .aiuto{display:none}
+.ico{display:grid;place-items:center;width:44px;height:44px;padding:0;border:2px solid var(--ink);background:#efe4cd;color:var(--ink);cursor:pointer}
+.ico svg{width:26px;height:26px}
+.ico.n{background:var(--red);border-color:var(--red);color:#fff}
+.ico[aria-expanded=true]{outline:3px solid var(--ink);outline-offset:2px}
+li:has(>.via){display:none}
+#piastrella{position:relative;z-index:5;max-height:calc(100vh - 32px);overflow:auto}
+#chiudi{display:none}
+@media(max-width:1000px){
+.linea{display:flex;flex-direction:column-reverse;align-items:stretch;gap:20px;margin-top:24px}
+.lato{position:static}.lato .aiuto{padding:0;border:0}.lato:has(#piastrella) .aiuto{display:block}
+#piastrella{position:fixed;z-index:5;left:0;right:0;top:auto;bottom:0;width:auto;max-height:60vh;box-shadow:0 -6px 0 rgba(0,0,0,.28)}
+#piastrella.alto{top:0;bottom:auto;max-height:48vh;box-shadow:0 6px 0 rgba(0,0,0,.28)}
+#chiudi{display:block;align-self:flex-end;min-height:44px;margin:-10px -8px -8px 0;padding:0 8px;border:0;background:none;color:var(--ink);font:400 16px "Courier Prime",monospace;text-decoration:underline;cursor:pointer}
+}
+</style>
+</head>
+<body>
+<div class="in">
+<a class="su" href="index.html">Home</a>
+<header>
+  <h1><span lang="it">Mediateca</span><span lang="de">Mediathek</span></h1>
+  <button class="leva" id="leva" type="button" role="switch" aria-checked="false" aria-label="Deutsch"><span>Italiano</span><i></i><span>Deutsch</span></button>
+</header>
+<p class="sottotitolo"><span lang="it">Libri, trasmissioni, film, teatro ed esposizioni sui bambini nascosti e sugli stagionali in Svizzera</span><span lang="de">Bücher, Sendungen, Filme, Theater und Ausstellungen über die versteckten Kinder und die Saisonniers in der Schweiz</span></p>
+<nav class="tabs" role="tablist" aria-label="Mediateca / Mediathek" id="viste"></nav>
+<main class="sheet" id="foglio" role="tabpanel">
+  <fieldset style="margin:0"><legend class="do"><span lang="it">Che cosa cerchi?</span><span lang="de">Was suchst du?</span></legend><div class="lev" id="lingue"></div><div class="tipi" id="temi"></div><div class="tipi lev" id="tipi"></div></fieldset>
+  <p class="vuoto" id="vuoto" hidden><span lang="it">Qui non c’è niente. Metti una crocetta o cambia scelta.</span><span lang="de">Hier gibt es nichts. Setze ein Kreuz oder wähle etwas anderes.</span></p>
+  <div class="linea" id="vista-asse">
+    <div class="asse" id="asse"></div>
+    <div class="lato" id="lato" aria-live="polite"><p class="aiuto"><span lang="it">Passa sopra un’icona o toccala: compare la scheda. Con un clic resta aperta.</span><span lang="de">Fahr über ein Symbol oder tippe es an: Die Karte erscheint. Mit einem Klick bleibt sie offen.</span></p></div>
+  </div>
+  <div id="vista-schede" hidden></div>
+  <details class="ins" style="margin-top:32px"><summary><span lang="it">Per insegnanti</span><span lang="de">Für Lehrpersonen</span></summary>
+    <div lang="it">
+      <p>Ogni titolo è stato controllato su una fonte: un editore, una libreria, un archivio, una redazione o la bibliografia di uno studio. Stato: 1° gennaio 2027. L’elenco non è completo.</p>
+      <p>L’età compare solo se la indica una fonte.</p>
+      <p>Materiale didattico: <a href="https://2023.fifdh.org/fileadmin/user_upload/Documents/Ecoles/Projections_scolaires_2023/fiches_pedagogiques_2023/LETTRES_OUVERTES_Fiche_Films_FIFDH_2023.pdf" target="_blank" rel="noopener">dossier in francese sul film «Lettres ouvertes»</a> (FIFDH 2023).</p></div>
+    <div lang="de">
+      <p>Jeder Titel wurde an einer Quelle überprüft: Verlag, Buchhandlung, Archiv, Redaktion oder Bibliografie einer Studie. Stand: 1. Januar 2027. Die Liste ist nicht vollständig.</p>
+      <p>Ein Alter steht nur da, wenn eine Quelle es angibt.</p>
+      <p>Unterrichtsmaterial: <a href="https://2023.fifdh.org/fileadmin/user_upload/Documents/Ecoles/Projections_scolaires_2023/fiches_pedagogiques_2023/LETTRES_OUVERTES_Fiche_Films_FIFDH_2023.pdf" target="_blank" rel="noopener">französisches Dossier zum Film «Lettres ouvertes»</a> (FIFDH 2023).</p></div>
+  </details>
+</main>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),T=(it,de)=>`<span lang="it">${it}</span><span lang="de">${de}</span>`;
+const VERBI={x:['Compra su Cinefile','Auf Cinefile kaufen'],c:['Vai alla casa editrice','Zum Verlag'],z:['Leggi un estratto qui su Edizioni Lapis','Auszug bei Edizioni Lapis lesen'],f:['Ascolta la presentazione dello spettacolo su Facebook','Vorstellung des Stücks auf Facebook hören'],o:['Ascolta un estratto della pièce su RTS','Ausschnitt aus dem Stück auf RTS hören'],lt:['Leggi il testo','Text lesen'],p:['Guarda un estratto della pièce su luzernertheater.ch','Ausschnitt aus dem Stück auf luzernertheater.ch schauen'],v:['Guarda il trailer su Vimeo','Trailer auf Vimeo schauen'],r:['Guarda su RaiPlay (p. es. con NordVPN)','Auf RaiPlay schauen (z. B. mit NordVPN)'],g:['Guarda','Schauen'],t:['Guarda il trailer su filmo.ch','Trailer auf filmo.ch schauen'],e:['Guarda un estratto su Vimeo','Ausschnitt auf Vimeo schauen'],a:['Ascolta','Hören'],l:['Leggi','Lesen'],s:['Scopri di più','Mehr erfahren']};
+// «Guarda» e «Ascolta» dicono anche su quale sito
+const SITI=[['youtube.com','YouTube'],['playsuisse.ch','Play Suisse'],['rsi.ch','RSI'],['srf.ch/play','Play SRF'],['srf.ch','srf.ch'],['rts.ch/play','Play RTS'],['br.de','br.de'],['albinfo.ch','albinfo.ch']];
+const verbo=s=>{const [it,de]=VERBI[s.v],n='ga'.includes(s.v)&&SITI.find(x=>s.u.includes(x[0]));return n?T(`${it} su ${n[1]}`,`Auf ${n[1]} ${de.toLowerCase()}`):T(it,de)};
+const LINGUE={it:['italiano','Italienisch'],de:['tedesco','Deutsch'],fr:['francese','Französisch']};
+/* Una scheda per titolo:
+   r gruppo (0 romanzi, 1 storia e stampa, 2 radio e TV, 3 film, 4 teatro e radiodramma, 5 esposizioni), e:1 se parla dell'epoca e non dei bambini nascosti, e:2 per la rassegna stampa, t titolo, c autrice o autore, d editore e anno (una stringa o [it, de]),
+   y anno per l'asse del tempo se non è il primo anno in d, w link per comprare il libro in ogni lingua (al posto di v e u), l lingue, eta da quanti anni (solo se c'è una fonte), i testo italiano, k testo tedesco, v verbo del link, u link */
+const SCHEDE=[
+// Romanzi e fumetti: prima i libri per ragazzi
+{r:0,t:'Celeste. Bambina nascosta',c:'Pierdomenico Bortune, Cecilia Bozzoli',d:['fumetto, Seismo e Antipodes, prima edizione 2021, 60 pagine (in francese 56)','Comic, Seismo und Antipodes, Erstausgabe 2021, 60 Seiten (auf Französisch 56)'],l:'it fr de',eta:12,i:'Per un compito, Léane parla con la sua vicina Celeste. Da bambina, Celeste viveva nascosta.',k:'Für eine Hausaufgabe spricht Léane mit ihrer Nachbarin Celeste. Als Kind lebte Celeste versteckt.',w:{it:'https://seismoverlag.ch/de/daten/celeste/',fr:'https://www.antipodes.ch/produit/celeste-lenfant-du-placard/',de:'https://seismoverlag.ch/en/daten/celeste-dt/'}},
+{r:0,t:'Non piangere, non ridere, non giocare',c:'Vanna Cercenà',d:['romanzo, Lapis 2014, 144 pagine','Roman, Lapis 2014, 144 Seiten'],l:'it',eta:10,i:'Teresa vive nascosta in una soffitta. Poi arrivano un gatto rosso e un nuovo amico.',k:'Teresa lebt versteckt in einem Dachzimmer. Dann kommen eine rote Katze und ein neuer Freund.',v:'z',u:'https://www.edizionilapis.it/libro/9788878743243-non-piangere-non-ridere-non-giocare'},
+{r:0,t:'Nino. Il bambino nascosto',c:'Nicolino Sapio',d:['romanzo, Töpffer 2026, 254 pagine','Roman, Töpffer 2026, 254 Seiten'],l:'it',i:'Nell’estate del 1971 Nino ha dieci anni e parte dalla Calabria. A Zurigo deve restare in soffitta, in silenzio.',k:'Sommer 1971: Nino ist zehn und verlässt Kalabrien. In Zürich muss er still in einer Dachkammer bleiben.',v:'s',u:'https://www.elzevir.it/narrativa/nino-il-bambino-nascosto-come-i-tanti-che-la-svizzera-non-voleva/'},
+// Romanzi per adulti
+{r:0,t:'Il bambino lucertola / Das Eidechsenkind',c:'Vincenzo Todisco',d:['romanzo, Rotpunktverlag, Armando Dadò e Zoé, prima edizione 2018, in italiano 184 pagine, in tedesco 216, in francese 204','Roman, Rotpunktverlag, Armando Dadò und Zoé, Erstausgabe 2018, auf Italienisch 184 Seiten, auf Deutsch 216, auf Französisch 204'],l:'it de fr',i:'Un bambino nascosto si muove come una lucertola: nell’appartamento, poi in tutta la casa. L’originale è in tedesco, in francese si intitola «L’Enfant lézard».',k:'Ein verstecktes Kind bewegt sich wie eine Eidechse: in der Wohnung, dann im ganzen Haus. Das Original ist deutsch, auf Französisch heisst der Roman «L’Enfant lézard».',v:'c',w:{it:'https://www.editore.ch/shop/libri/la-libellula/il-bambino-lucertola/',de:'https://rotpunktverlag.ch/buecher/das-eidechsenkind',fr:'https://editionszoe.ch/livre/lenfant-lezard/'}},
+{r:0,t:'Chiamami sottovoce',c:'Nicoletta Bortolotti',d:['romanzo, HarperCollins 2018, 357 pagine','Roman, HarperCollins 2018, 357 Seiten'],l:'it',i:'Ad Airolo, nel 1976, Nicole scopre che nella soffitta accanto vive Michele. Un giorno Michele sparisce.',k:'Airolo, 1976: Nicole entdeckt, dass im Estrich nebenan Michele lebt. Eines Tages ist er weg.',v:'c',u:'https://www.harpercollins.it/9788869053122/chiamami-sottovoce/'},
+{r:0,t:'L’armadio dei bambini. Figli sotto chiave',c:'Nunzia Pasqua',d:['romanzo, Marotta e Cafiero 2026, 130 pagine','Roman, Marotta e Cafiero 2026, 130 Seiten'],l:'it',i:'Giovanna è una bambina «invisibile»: vive chiusa in casa a Zurigo.',k:'Giovanna ist ein «unsichtbares» Kind: Sie lebt eingeschlossen in Zürich.',v:'s',u:'https://www.coppolaeditore.it/le-zanzare/700-l-armadio-dei-bambini.html'},
+{r:0,t:'L’Enfant du placard',c:'Tiffany Jaquet',d:['romanzo, Plaisir de lire 2016, 281 pagine','Roman, Plaisir de lire 2016, 281 Seiten'],l:'fr',i:'Losanna, anni Sessanta: una coppia italiana nasconde la figlia Maria. Nel 2010, una lettera porta Claire sulle loro tracce.',k:'Lausanne, 1960er-Jahre: Ein italienisches Paar versteckt seine Tochter Maria. 2010 führt ein Brief Claire auf ihre Spur.',v:'c',u:'https://www.plaisirdelire.ch/produit/lenfant-du-placard'},
+{r:0,e:1,t:'No grazie, non fumo',c:'Francesca Petrarca, Flavia Grossmann',d:['racconto e storia, Edition Clandestin 2021, 80 pagine','Erzählung und Geschichte, Edition Clandestin 2021, 80 Seiten'],l:'it de',i:'Francesca Petrarca racconta sua nonna. Le pagine storiche di Flavia Grossmann spiegano l’epoca.',k:'Francesca Petrarca erzählt von ihrer Nonna. Die historischen Seiten von Flavia Grossmann erklären die Zeit.',v:'c',u:'https://www.edition-clandestin.ch/buecher/f21d4ef8-f624-4aba-a7b4-ad3e40098963'},
+{r:0,e:1,t:'Musica Leggera',c:'Franco Supino',d:['romanzo, Rotpunktverlag, prima edizione 1995, 176 pagine','Roman, Rotpunktverlag, Erstausgabe 1995, 176 Seiten'],l:'de',i:'Una storia d’amore tra due culture: parla dei figli degli immigrati italiani.',k:'Eine Liebesgeschichte zwischen zwei Kulturen: Es geht um die Kinder italienischer Einwanderer.',v:'c',u:'https://rotpunktverlag.ch/buecher/musica-leggera'},
+// Storia
+{r:1,t:'Bambini proibiti',c:'Marina Frigerio Martina',d:['testimonianze, Il Margine 2012, 190 pagine','Zeugnisse, Il Margine 2012, 190 Seiten'],l:'it',i:'I bambini di allora raccontano: chi viveva nascosto e chi era lontano dai genitori.',k:'Die Kinder von damals erzählen: Manche lebten versteckt, andere weit weg von den Eltern.',v:'s',u:'https://www.hoepli.it/libro/bambini-proibiti-storie-di-famiglie-italiane-in-svizzera-tra-clandestinita-e-separazione/9788860891020.html'},
+{r:1,t:'Verbotene Kinder',c:'Marina Frigerio',d:['testimonianze, Rotpunktverlag 2014, prefazione di Franz Hohler, 184 pagine','Zeugnisse, Rotpunktverlag 2014, Vorwort von Franz Hohler, 184 Seiten'],l:'de',i:'È l’edizione tedesca di «Bambini proibiti».',k:'Die deutsche Ausgabe von «Bambini proibiti».',v:'c',u:'https://rotpunktverlag.ch/buecher/verbotene-kinder-2'},
+{r:1,t:'Versteckte Kinder. Zwischen Illegalität und Trennung',c:'Marina Frigerio, Simone Burgherr',d:['studio, Rex 1992, 95 pagine','Studie, Rex 1992, 95 Seiten'],l:'de',i:'Un libro molto importante sul tema: gli storici lo citano ancora oggi.',k:'Ein wichtiges Buch zum Thema: Die Forschung zitiert es bis heute.',v:'s',u:'https://hls-dhs-dss.ch/de/articles/062287/2026-04-09/'},
+{r:1,t:'Enfants du placard. À l’école de la clandestinité',c:'Francesco Garufo, Sarah Kiani, Kristina Schulz',d:['studio, Alphil 2024, 184 pagine','Studie, Alphil 2024, 184 Seiten'],l:'fr',i:'I bambini nascosti e le scuole clandestine, con molte testimonianze.',k:'Die versteckten Kinder und die heimlichen Schulen, mit vielen Zeugnissen.',v:'c',u:'https://www.alphil.com/livres/1347-enfants-du-placard.html'},
+{r:1,t:'I figli degli stagionali: bambini clandestini',c:'Toni Ricciardi',d:['articolo, «Studi Emigrazione» 180, 2010, pagine 872-886','Artikel, «Studi Emigrazione» 180, 2010, Seiten 872-886'],l:'it',i:'Uno storico spiega perché tanti bambini vivevano nascosti.',k:'Ein Historiker erklärt, warum so viele Kinder versteckt lebten.',v:'l',u:'https://access.archive-ouverte.unige.ch/access/metadata/ccf85a24-4464-47da-a54b-a04b12f7202c/download'},
+{r:1,t:'Infanzia e genitorialità negata nella Svizzera del miracolo economico',c:'Toni Ricciardi',d:['capitolo, in «Più svizzeri, sempre italiani», Carocci 2022, pagine 61-78','Kapitel, in «Più svizzeri, sempre italiani», Carocci 2022, Seiten 61-78'],l:'it',i:'Bambini nascosti, in collegio o lontani: tre forme di infanzia negata.',k:'Versteckt, im Heim oder weit weg: drei Formen einer verweigerten Kindheit.',v:'l',u:'https://access.archive-ouverte.unige.ch/access/metadata/6acf1b52-55b1-4872-bc66-ebb31f7c9cc8/download',v2:'c',u2:'https://www.carocci.it/prodotto/piu-svizzeri-sempre-italiani'},
+{r:1,t:'Leben im Versteck',c:'Kristina Schulz',d:['articolo, «L’Homme» 32/1, 2021, pagine 89-104','Artikel, «L’Homme» 32/1, 2021, Seiten 89-104'],l:'de',i:'La storia dei bambini nascosti, vista da più prospettive.',k:'Die Geschichte der versteckten Kinder aus mehreren Perspektiven.',v:'l',u:'https://libra.unine.ch/server/api/core/bitstreams/25c82f64-3e66-43c3-a28c-1901efa29f34/content'},
+{r:1,t:'Casa del Fanciullo',c:'Marco Nardone',d:['articolo, Dizionario storico della Svizzera 2026','Artikel, Historisches Lexikon der Schweiz 2026'],l:'de',i:'A Domodossola, vicino al confine, una casa accoglieva figli di stagionali.',k:'In Domodossola, nahe der Grenze, nahm ein Heim Kinder von Saisonniers auf.',v:'l',u:'https://hls-dhs-dss.ch/de/articles/062287/2026-04-09/'},
+{r:1,t:'Gastarbeiter-Kinder: Verboten, versteckt und abgeschoben',c:'Sarah Berndt, Jasmine Helbling',d:['reportage, Beobachter 2019','Reportage, Beobachter 2019'],l:'de',i:'Un lungo reportage sui bambini nascosti e sulle ferite che restano.',k:'Eine lange Reportage über die versteckten Kinder und die Wunden, die bleiben.',v:'l',u:'https://www.beobachter.ch/gesellschaft/long-read/gastarbeiter-kinder-verboten-versteckt-und-abgeschoben-264977'},
+{r:1,t:'Die versteckten Kinder',c:'Urs Hafner',d:['articolo, Horizonte 146, 2025','Artikel, Horizonte 146, 2025'],l:'de',i:'Che cosa ha scoperto la ricerca? E che cosa chiedono oggi i bambini di allora?',k:'Was hat die Forschung herausgefunden? Und was fordern die Kinder von damals heute?',v:'l',u:'https://www.infosperber.ch/gesellschaft/die-versteckten-kinder/'},
+{r:1,t:'Voix d’enfants « interdits »',c:'Magali Michelet',d:['tesi di dottorato, Università di Neuchâtel 2025, 527 pagine','Dissertation, Universität Neuenburg 2025, 527 Seiten'],l:'fr',i:'Una ricerca recente. Il link porta a una panoramica degli studi sugli stagionali, dove è citata.',k:'Eine neue Forschungsarbeit. Der Link führt zu einem Überblick über die Studien zu den Saisonniers, der sie nennt.',v:'s',u:'https://libra.unine.ch/bitstreams/87e708c7-277b-4160-af97-c20a54daae37/download'},
+{r:1,e:1,t:'Breve storia dell’emigrazione italiana in Svizzera',c:'Toni Ricciardi',d:['saggio, Donzelli 2018, 250 pagine','Sachbuch, Donzelli 2018, 250 Seiten'],l:'it',i:'Dall’esodo di massa alle nuove mobilità: tutta la storia in un libro.',k:'Von der Massenauswanderung bis heute: die ganze Geschichte in einem Buch.',v:'c',u:'https://www.donzelli.it/libro/9788868437312'},
+{r:1,e:1,t:'Eine kurze Geschichte der italienischen Migration in der Schweiz',c:'Toni Ricciardi',d:['saggio, Seismo 2023, 236 pagine','Sachbuch, Seismo 2023, 236 Seiten'],l:'de',i:'La storia dell’emigrazione italiana in Svizzera, in tedesco.',k:'Die Geschichte der italienischen Einwanderung in die Schweiz.',v:'c',u:'https://www.seismoverlag.ch/en/daten/eine-kurze-geschichte-der-italienischen-migration-in-der-schweiz/'},
+{r:1,e:1,t:'Cacciateli! Quando i migranti eravamo noi',c:'Concetto Vecchio',d:['reportage storico, Feltrinelli 2019, edizione tascabile 192 pagine','historische Reportage, Feltrinelli 2019, Taschenbuch 192 Seiten'],l:'it',i:'Un giornalista racconta l’iniziativa Schwarzenbach e la storia dei suoi genitori, emigrati dalla Sicilia.',k:'Ein Journalist erzählt von der Schwarzenbach-Initiative und von seinen Eltern, die aus Sizilien kamen.',v:'c',u:'https://www.feltrinellieditore.it/opera/cacciateli-1/'},
+{r:1,e:1,t:'Jagt sie weg!',c:'Concetto Vecchio',d:['reportage storico, Orell Füssli 2020, 224 pagine','historische Reportage, Orell Füssli 2020, 224 Seiten'],l:'de',i:'È l’edizione tedesca di «Cacciateli!».',k:'Die deutsche Ausgabe von «Cacciateli!».',v:'s',u:'https://www.orellfuessli.ch/shop/home/artikeldetails/A1056472256'},
+{r:1,e:1,t:'Les saisonniers·ères en Suisse / Saisonarbeitende in der Schweiz',c:'Marc Gigase, Yan Schubert',d:['rivista «traverse» 2022/3, 212 pagine (qui si legge l’editoriale)','Zeitschrift «traverse» 2022/3, 212 Seiten (hier das Editorial)'],l:'fr de',i:'Lavoro, migrazione, xenofobia e solidarietà: un numero intero sugli stagionali.',k:'Arbeit, Migration, Fremdenfeindlichkeit und Solidarität: ein ganzes Heft über die Saisonniers.',v:'l',u:'https://libra.unine.ch/server/api/core/bitstreams/92b39a23-c484-4023-813b-15c1cd0ccd02/content',v2:'c',u2:'https://chronos-verlag.ch/node/28477'},
+// Rassegna stampa
+{r:1,e:2,t:'Medienspiegel 2026',c:'Verein Tesoro',d:['rassegna stampa, PDF','Medienspiegel, PDF'],l:'de it',i:'Ex allievi di un collegio di Domodossola si ritrovano. Altri articoli parlano di documenti distrutti, delle baracche di Bienne e di scuse ufficiali.',k:'Ehemalige aus einem Heim in Domodossola treffen sich wieder. Weitere Artikel handeln von vernichteten Akten, den Baracken in Biel und einer offiziellen Entschuldigung.',v:'l',u:'https://www.tesoro2021.ch/clubdesk/w_tesoro2/fileservlet?type=file&amp;id=1000727&amp;s=djEt96q-FXT8IngtOU1noVY7AkPtDYWr74oDsQgXFEVuORc='},
+{r:1,e:2,t:'Medienspiegel 2025',c:'Verein Tesoro',d:['rassegna stampa, PDF','Medienspiegel, PDF'],l:'de',i:'La famiglia Kadriu racconta: il padre lavorava in Svizzera, la moglie e i figli restavano in Kosovo.',k:'Die Familie Kadriu erzählt: Der Vater arbeitete in der Schweiz, seine Frau und die Kinder blieben in Kosovo.',v:'l',u:'https://www.tesoro2021.ch/clubdesk/w_tesoro2/fileservlet?type=file&amp;id=1000726&amp;s=djEtGxSdV3vXcxjttZwCfS9XmjK8abdU-rVbdpjP1Ny-30A='},
+{r:1,e:2,t:'Medienspiegel 2024',c:'Verein Tesoro',d:['rassegna stampa, PDF','Medienspiegel, PDF'],l:'de',i:'Articoli sulle madri, sui «Gastarbeiter», sul film di Samir e su una mostra di Tesoro.',k:'Artikel über die Mütter, die «Gastarbeiter», den Film von Samir und eine Ausstellung von Tesoro.',v:'l',u:'https://www.tesoro2021.ch/clubdesk/w_tesoro2/fileservlet?type=file&amp;id=1000725&amp;s=djEtwVNW5ZcKY8eg8CLd4nLU0H255EXDkfYFDOjpr6s7Xps='},
+// Radio e TV
+{r:2,t:'Figli proibiti',c:'Mariano Snider',d:['TV, RSI Falò, 30 maggio 2024','TV, RSI Falò, 30. Mai 2024'],l:'it',i:'I bambini nascosti di allora raccontano la loro storia.',k:'Die versteckten Kinder von damals erzählen ihre Geschichte.',v:'g',u:'https://www.rsi.ch/play/tv/falo/video/figli-proibiti-versione-integrale?urn=urn:rsi:video:2169364'},
+{r:2,t:'La legge è tua, il figlio è mio',c:'Renato Pugina',d:['documentario TV, RSI 2025','TV-Dokumentarfilm, RSI 2025'],l:'it',i:'Immagini d’archivio e testimonianze sulle emozioni di una generazione.',k:'Archivbilder und Zeugnisse über die Gefühle einer Generation.',v:'s',u:'https://www.varesenews.it/2025/10/la-legge-e-tua-il-figlio-e-mio-la-memoria-ferita-degli-emigranti-italiani-in-svizzera/2389525/'},
+{r:2,t:'Bambini nascosti',c:'Lina Simoneschi Finocchiaro',d:['radio, RSI Laser, 23 gennaio 2023, 27 minuti','Radio, RSI Laser, 23. Januar 2023, 27 Minuten'],l:'it',i:'Egidio, un ex bambino nascosto, racconta. Lo storico Toni Ricciardi spiega.',k:'Egidio war ein verstecktes Kind und erzählt. Der Historiker Toni Ricciardi erklärt.',v:'a',u:'https://www.rsi.ch/rete-due/programmi/cultura/laser/Bambini-nascosti--1556020.html'},
+{r:2,t:'Chiamami sottovoce',c:'Alessandro Vicario',d:['radio, RSI Laser, 20 luglio 2018','Radio, RSI Laser, 20. Juli 2018'],l:'it',i:'Dal romanzo di Nicoletta Bortolotti alla realtà storica.',k:'Vom Roman von Nicoletta Bortolotti zur historischen Realität.',v:'a',u:'https://www.rsi.ch/rete-due/programmi/cultura/laser/Chiamami-sottovoce--1093459.html'},
+{r:2,t:'Das Eidechsenkind',c:'Vincenzo Todisco, Linda Olsansky',d:['lettura alla radio, SRF, 29 settembre 2021','Radiolesung, SRF, 29. September 2021'],l:'de',i:'Linda Olsansky legge una versione breve del romanzo.',k:'Linda Olsansky liest eine gekürzte Fassung des Romans.',v:'a',u:'https://www.srf.ch/sendungen/hoerspiel/lesung-das-eidechsenkind-von-vincenzo-todisco'},
+{r:2,t:'Ab in den Schrank',c:'SRF Kulturplatz',d:['TV, 9 aprile 2008, 7 minuti','TV, 9. April 2008, 7 Minuten'],l:'de',i:'I bambini nell’armadio: lo hai già visto nel modulo 1.',k:'Die Kinder im Schrank: Das kennst du aus Modul 1.',v:'g',u:'https://www.srf.ch/play/tv/kulturplatz/video/ab-in-den-schrank-immigranten-kinder-in-der-schweiz-mussten-sich-jahrelang-verstecken?urn=urn:srf:video:b0397425-26ae-4dbd-9a12-9c15fef9f3db'},
+{r:2,t:'Die vergessenen Kinder des Schweizer Wirtschaftswunders',c:'SRF Tagesschau',d:['TV, 1° ottobre 2021, 3 minuti','TV, 1. Oktober 2021, 3 Minuten'],l:'de',i:'Il telegiornale parla dei bambini dimenticati: anche questo è nel modulo 1.',k:'Die Tagesschau über die vergessenen Kinder: auch das kennst du aus Modul 1.',v:'g',u:'https://www.srf.ch/play/tv/tagesschau/video/die-vergessenen-kinder-des-schweizer-wirtschaftswunders?urn=urn:srf:video:6c4110a4-5f0e-40f4-bdc0-1c8f65c016a4'},
+{r:2,t:'Die versteckten Kinder der Saisonniers',c:'SRF Kulturplatz',d:['TV, 2023','TV, 2023'],l:'de',i:'Alcune persone parlano per la prima volta della loro infanzia nascosta.',k:'Betroffene sprechen zum ersten Mal über ihre versteckte Kindheit.',v:'g',u:'https://www.srf.ch/play/tv/kulturplatz/video/die-versteckten-kinder-der-saisonniers?urn=urn:srf:video:59e4133d-a6e8-4835-afaa-3dfd2077082d'},
+{r:2,t:'Die versteckten Kinder der Saisonniers',c:'SRF Treffpunkt',d:['radio, 15 ottobre 2021','Radio, 15. Oktober 2021'],l:'de',i:'«Tu non esisti»: era la regola più importante.',k:'«Du existierst nicht»: Das war die wichtigste Regel.',v:'a',u:'https://www.srf.ch/audio/treffpunkt/die-versteckten-kinder-der-saisonniers?id=5660feb2-a964-4e5e-89cd-08241ad02ece'},
+{r:2,t:'Schrankkinder',c:'SRF 100 Sekunden Wissen',d:['radio, 6 novembre 2018','Radio, 6. November 2018'],l:'de',i:'Che cosa vuol dire «Schrankkinder»? La risposta è breve.',k:'Warum heissen sie «Schrankkinder»? Die Antwort ist kurz.',v:'a',u:'https://www.srf.ch/audio/100-sekunden-wissen/schrankkinder?id=ea9f5bf4-a743-4094-a996-c148fdea30fb'},
+{r:2,t:'Die Schrankkinder',c:'Albinfo, Eidgenössische Migrationskommission',d:['podcast, 7 giugno 2020','Podcast, 7. Juni 2020'],l:'de',i:'La fotografa Catia Porri, una storica e un rappresentante dei portoghesi parlano degli stagionali.',k:'Die Fotografin Catia Porri, eine Historikerin und ein Vertreter der Portugiesen sprechen über die Saisonniers.',v:'a',u:'https://www.albinfo.ch/de/die-schrankkinder-ein-podcast-ueber-die-situation-der-saisonniers/'},
+{r:2,t:'Les enfants du placard',c:'Raphaël Engel',d:['TV, RTS Temps présent 2009','TV, RTS Temps présent 2009'],l:'fr',i:'Il reportage della televisione romanda sui bambini nascosti.',k:'Die Reportage des Westschweizer Fernsehens über die versteckten Kinder.',v:'g',u:'https://www.rts.ch/play/tv/temps-present/video/les-enfants-du-placard?urn=urn:rts:video:856136'},
+{r:2,e:1,t:'Fremdenhass und versteckte Kinder: das Saisonnierstatut',c:'SRF Zeitblende',d:['radio, 26 marzo 2022','Radio, 26. März 2022'],l:'de',i:'Che cos’era lo statuto dello stagionale? E che cosa ha lasciato?',k:'Was war das Saisonnierstatut? Und was wirkt bis heute nach?',v:'a',u:'https://www.srf.ch/audio/geschichte/fremdenhass-und-versteckte-kinder-das-saisonnierstatut?id=ea683687-a1e3-4b20-95a5-a47fc4c86828'},
+{r:2,e:1,t:'«Jagt sie weg!»',c:'SRF Kontext',d:['radio, 10 maggio 2020','Radio, 10. Mai 2020'],l:'de',i:'L’iniziativa Schwarzenbach e il libro di Concetto Vecchio.',k:'Die Schwarzenbach-Initiative und das Buch von Concetto Vecchio.',v:'a',u:'https://www.srf.ch/audio/kontext/jagt-sie-weg-schwarzenbachs-initiative-gegen-ueberfremdung?id=2d05b52b-f6f6-4a1e-b2db-6f54e0b02a0a'},
+// Film
+{r:3,t:'Lo stagionale',c:'Alvaro Bizzarri',d:['film, 1971, 62 minuti, sottotitoli in italiano, tedesco e francese','Spielfilm, 1971, 62 Minuten, Untertitel auf Italienisch, Deutsch und Französisch'],l:'it',i:'Giuseppe è stagionale e vedovo. Porta in Svizzera suo figlio di sei anni e deve nasconderlo. Il regista era operaio.',k:'Giuseppe ist Saisonnier und Witwer. Er nimmt seinen sechsjährigen Sohn mit und muss ihn verstecken. Der Regisseur war Arbeiter.',v:'t',u:'https://www.filmo.ch/it/Edition/katalog/staffel-16/lo-stagionale.html'},
+{r:3,t:'Gli imagonauti',c:'Maurizio Losi',d:['film, 2012','Spielfilm, 2012'],l:'it',i:'Svizzera, anni Settanta: un gruppo di emigrati italiani lotta contro le leggi che costringono i bambini a nascondersi. Il film nasce dal cortometraggio «Non ridere, non piangere, non giocare», che oggi non si trova più.',k:'Schweiz, 1970er-Jahre: Eine Gruppe italienischer Auswanderer wehrt sich gegen die Gesetze, wegen denen sich Kinder verstecken müssen. Der Film beruht auf dem Kurzfilm «Non ridere, non piangere, non giocare», der nicht mehr erhältlich ist.',v:'e',u:'https://vimeo.com/48045092'},
+{r:3,t:'Verboten und versteckt – Saisonnierkinder erzählen',c:'Karin Baumann',d:['cortometraggio, 2014, 7 minuti','Kurzfilm, 2014, 7 Minuten'],l:'de',i:'Figli di stagionali raccontano la loro infanzia.',k:'Saisonnierkinder erzählen von ihrer Kindheit.',v:'g',u:'https://www.youtube.com/watch?v=JYYq_iU3lSo'},
+{r:3,t:'Non far rumore',c:'Alessandra Rossi, Mario Maellaro',d:['documentario, Rai Italia 2019, 48 minuti','Dokumentarfilm, Rai Italia 2019, 48 Minuten'],l:'it',i:'La storia dei bambini che vivevano chiusi in casa, senza scuola e senza giochi all’aperto. Per vedere la RAI dalla Svizzera serve un VPN.',k:'Die Geschichte der Kinder, die eingeschlossen lebten, ohne Schule und ohne Spielen im Freien. Um RAI in der Schweiz zu schauen, brauchst du ein VPN.',v:'r',u:'https://www.raiplay.it/programmi/nonfarrumore'},
+{r:3,t:'Im Land der verbotenen Kinder / Nel Paese dei bambini proibiti',c:'Beat Bieri, Jörg Huwyler',d:['documentario, 2023, 50 minuti (al cinema più lungo)','Dokumentarfilm, 2023, 50 Minuten (im Kino länger)'],l:'de it',i:'Ex bambini nascosti raccontano. Le immagini d’archivio mostrano l’epoca.',k:'Ehemalige versteckte Kinder erzählen. Archivbilder zeigen die Zeit.',v:'g',u:'https://www.playsuisse.ch/it/show/2271040'},
+{r:3,t:'Lettres ouvertes',c:'Katharine Dominicé',d:['documentario, 2023, 61 minuti','Dokumentarfilm, 2023, 61 Minuten'],l:'fr',i:'Ex stagionali e i loro figli raccontano in lettere aperte. Si parla anche albanese e portoghese.',k:'Frühere Saisonniers und ihre Kinder erzählen in offenen Briefen. Man hört auch Albanisch und Portugiesisch.',v:'v',u:'https://vimeo.com/802704899'},
+{r:3,e:1,t:'Siamo italiani',c:'Alexander J. Seiler, June Kovach, Rob Gnant',d:['documentario, 1964, 79 minuti','Dokumentarfilm, 1964, 79 Minuten'],l:'it de',i:'Un classico: gli italiani in Svizzera, visti da vicino.',k:'Ein Klassiker: die Italienerinnen und Italiener in der Schweiz, aus der Nähe gesehen.',v:'x',u:'https://de.cinefile.ch/movie/8889-we-italians'},
+{r:3,e:1,t:'Il vento di settembre / Septemberwind',c:'Alexander J. Seiler',d:['documentario, 2002, 105 minuti','Dokumentarfilm, 2002, 105 Minuten'],l:'it de',i:'Quasi quarant’anni dopo «Siamo italiani», Seiler ritrova le stesse persone.',k:'Fast vierzig Jahre nach «Siamo italiani» trifft Seiler die Menschen von damals wieder.',v:'s',u:'https://www.swissfilms.ch/en/movie/septemberwind/82df36008ff3419993c81c4abcf37db4'},
+{r:3,e:1,t:'Pane e cioccolata',c:'Franco Brusati',d:['film, 1974, 111 minuti','Spielfilm, 1974, 111 Minuten'],l:'it',i:'Nino lavora in Svizzera e perde il permesso. Una commedia amara.',k:'Nino arbeitet in der Schweiz und verliert die Bewilligung. Eine bittere Komödie.',v:'s',u:'https://en.wikipedia.org/wiki/Bread_and_Chocolate'},
+{r:3,e:1,t:'Azzurro',c:'Denis Rabaglia',d:['film, 2000, 84 minuti','Spielfilm, 2000, 84 Minuten'],l:'it fr',i:'Giuseppe ha lavorato per anni in Svizzera. Ora ci torna per aiutare la nipote.',k:'Giuseppe hat jahrelang in der Schweiz gearbeitet. Jetzt kehrt er zurück, um seiner Enkelin zu helfen.',v:'s',u:'https://en.wikipedia.org/wiki/Azzurro_(film)'},
+{r:3,e:1,t:'Die wundersame Verwandlung der Arbeiterklasse in Ausländer',c:'Samir',d:['documentario, 2024','Dokumentarfilm, 2024'],l:'de it fr',i:'In italiano: «La prodigiosa trasformazione della classe operaia in stranieri». Parla anche dei bambini nell’armadio.',k:'Wie aus Arbeitern «Ausländer» wurden. Auch die Schrankkinder kommen vor.',v:'v',u:'https://vimeo.com/1080319703'},
+{r:3,e:1,t:'La Svizzera degli altri',c:'Ambra Guidotti',d:['cortometraggio, 2023, 5 minuti','Kurzfilm, 2023, 5 Minuten'],l:'it',i:'La regista cerca la storia di suo nonno Emilio negli archivi della televisione.',k:'Die Regisseurin sucht in den Archiven des Fernsehens nach der Geschichte ihres Grossvaters Emilio.',v:'g',u:'https://www.rsi.ch/play/tv/spring-academy/video/la-svizzera-degli-altri?urn=urn:rsi:video:2083250'},
+// Teatro
+{r:4,t:'Versteckt',c:'Ariane von Graffenried, Martin Bieri',d:['teatro, Luzerner Theater, dal 2023','Theater, Luzerner Theater, ab 2023'],l:'de',eta:13,i:'Negli anni Settanta Lucia deve restare nascosta in casa.',k:'1970er-Jahre: Lucia muss sich in der Wohnung verstecken.',v:'p',u:'https://www.luzernertheater.ch/versteckt'},
+{r:4,t:'La Felicità',c:'Pablo Jakob Montefusco',d:['teatro, 2023','Theater, 2023'],l:'fr',i:'Una festa di compleanno tra Svizzera e Italia apre vecchie ferite. Puoi leggere il testo sul sito del giornale.',k:'Ein Geburtstagsfest zwischen der Schweiz und Italien reisst alte Wunden auf. Den Text findest du auf der Website der Zeitung.',v:'o',u:'https://www.rts.ch/info/culture/spectacles/14064392-la-felicita-du-theatre-en-hommage-aux-enfants-du-placard.html',v2:'lt',u2:'https://lecourrier.ch/2026/07/26/la-felicita/'},
+{r:4,t:'Così lontano così Ticino',c:'Fondazione Piemonte dal Vivo',d:['teatro, Novara 2026','Theater, Novara 2026'],l:'it',i:'Due ex bambini nascosti sono adulti, ma la rabbia è rimasta.',k:'Zwei ehemals versteckte Kinder sind erwachsen, aber die Wut ist geblieben.',v:'f',u:'https://www.facebook.com/CabiriaTeatro/videos/cos%C3%AC-lontano-cos%C3%AC-ticino-vi-aspettiamo-il-2-luglio-ore-2130-giardino-di-palazzo/2101456003919427/'},
+{r:4,t:'Les enfants du placard',c:'Frédérique Nardin, la mezclita',d:['teatro e danza, 2023, 30 minuti','Theater und Tanz, 2023, 30 Minuten'],l:'fr',i:'Sette giovani raccontano in modo poetico la vita dei bambini nascosti.',k:'Sieben Jugendliche erzählen poetisch vom Leben der versteckten Kinder.',v:'s',u:'https://theatre-du-jura.ch/d/programme/detail/277-les-enfants-du-placard'},
+{r:4,t:'Il bambino lucertola',c:'Erik Altorfer, Vincenzo Todisco',d:['radiodramma, RSI Rete Due, 10 aprile 2022','Hörspiel, RSI Rete Due, 10. April 2022'],l:'it',i:'Il romanzo di Todisco diventa un radiodramma.',k:'Der Roman von Todisco als Hörspiel.',v:'a',u:'https://www.rsi.ch/rete-due/programmi/cultura/domenica-in-scena/Il-bambino-lucertola-15169936.html'},
+{r:4,t:'Welcher Art die Wärme ist',c:'Verein Tesoro',d:['radiodramma, Bayerischer Rundfunk 2022','Hörspiel, Bayerischer Rundfunk 2022'],l:'de',i:'I membri dell’associazione Tesoro raccontano illegalità e storie di famiglia.',k:'Mitglieder des Vereins Tesoro erzählen von Illegalität und von ihren Familien.',v:'a',u:'https://www.br.de/mediathek/podcast/hoerspiel-pool/welcher-art-die-waerme-ist-hoerspiel-collage-ueber-migrationsgeschichten-der-schweiz/1884691'},
+// Esposizioni
+{r:5,t:'Enfants du placard. À l’école de la clandestinité',c:'Musée d’histoire, La Chaux-de-Fonds',d:['La Chaux-de-Fonds 2022-2023, Ecublens 2024','La Chaux-de-Fonds 2022-2023, Ecublens 2024'],l:'fr',i:'Le voci dei bambini di allora e la storia delle scuole clandestine. Il libro della mostra è nel reiter «Storia e stampa».',k:'Die Stimmen der Kinder von damals und die Geschichte der heimlichen Schulen. Das Buch zur Ausstellung findest du unter «Geschichte und Presse».',v:'s',u:'https://www.evenement.ch/articles/les-enfants-du-placard-sortent-de-lombre-ecublens'},
+{r:5,t:'Celeste: bambina nascosta',c:'Pierdomenico Bortune, Cecilia Bozzoli',d:['Paradiso, marzo 2025','Paradiso, März 2025'],l:'it',i:'Le tavole del fumetto, schizzi originali, foto e testimonianze.',k:'Die Seiten des Comics, Originalskizzen, Fotos und Zeugnisse.',v:'s',u:'https://rec.swiss/celeste-bambina-nascosta-mostra-e-fumetto/'},
+{r:5,e:1,t:'Wir, Saisonniers… / Nous, saisonniers, saisonnières…',c:'Archives contestataires, Collège du travail, Rosa Brux',d:['Ginevra 2019, Bienne 2023, Zurigo 2026','Genf 2019, Biel 2023, Zürich 2026'],l:'de fr',i:'Il lavoro, le baracche e la vita lontano dalla famiglia: documenti, interviste, foto e film.',k:'Die Arbeit, die Baracken und das Leben weit weg von der Familie: Dokumente, Interviews, Fotos und Filme.',v:'s',u:'https://www.infoclio.ch/en/%C2%ABwir-saisonniers%E2%80%A6%C2%BB-z%C3%BCrich-1931%E2%80%932026-eine-ausstellung-%C3%BCber-sichtbare-arbeit-und-unsichtbar-gemachtes'},
+{r:5,e:1,t:'Der Elefant ist der Raum',c:'Paola De Martin, Verein Tesoro',d:['ETH Zurigo, ottobre e novembre 2024','ETH Zürich, Oktober und November 2024'],l:'de',i:'Che cosa c’era dietro la legge sugli stranieri? Una mostra difficile, con arte e storia.',k:'Was steckte hinter dem Ausländergesetz? Eine anspruchsvolle Ausstellung mit Kunst und Geschichte.',v:'s',u:'https://ausstellungen.arch.ethz.ch/de/exhibitions/der-elefant-ist-der-raum'},
+{r:5,e:1,t:'Spuren der Saisonniers',c:'Verein Spuren der Saisonniers',d:['luogo della memoria, Bienne, visite guidate, 2026','Erinnerungsort, Biel, Führungen, 2026'],l:'de fr',i:'A Bienne ci sono ancora vere baracche degli stagionali. Un’associazione le conserva e organizza visite.',k:'In Biel stehen noch echte Baracken der Saisonniers. Ein Verein erhält sie und bietet Führungen an.',v:'s',u:'https://traces-spuren.ch/'}
+];
+const scheda=s=>{const l=s.l.split(' ');return `<li class="scheda"><h4 lang="${l[0]}-CH">${s.t}</h4><p class="chi">${s.c}</p>
+  <p>${T(s.d[0],s.d[1])}</p><p>${T(s.i,s.k)}</p>
+  <div class="piede">${s.w?`<p>${s.v?verbo(s):T('Compralo qui','Hier kaufen')}</p>${l.map(x=>`<a href="${s.w[x]}" target="_blank" rel="noopener">${T('in '+LINGUE[x][0],'auf '+LINGUE[x][1])}</a>`).join('')}${s.eta?`<span>${T(`Da ${s.eta} anni`,`Ab ${s.eta} Jahren`)}</span>`:''}`:`<a href="${s.u}" target="_blank" rel="noopener" aria-label="${s.t}">${verbo(s)}</a>${s.u2?` <a href="${s.u2}" target="_blank" rel="noopener" aria-label="${s.t}, ${VERBI[s.v2][0]}">${verbo({v:s.v2,u:s.u2})}</a>`:''}<span>${T('In '+l.map(x=>LINGUE[x][0]).join(' e '),l.map(x=>LINGUE[x][1]).join(' und '))}${s.eta?T(`, da ${s.eta} anni`,`, ab ${s.eta} Jahren`):''}</span>`}</div></li>`};
+
+const ICONE={
+libro:['Libri','Bücher','<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>'],
+stampa:['Articoli e stampa','Artikel und Presse','<path d="M4 4h13v16H6a2 2 0 0 1-2-2zM17 9h3v9a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h4"/>'],
+radio:['Radio e podcast','Radio und Podcast','<path d="M3 9h18v11H3zM7 9l10-6M13 13h5M13 16h5"/><circle cx="8" cy="14.5" r="2.5"/>'],
+tv:['TV','TV','<path d="M3 8h18v12H3zM8 3l4 5 4-5M17 12v4"/>'],
+film:['Film','Filme','<path d="M3 10h18v10H3zM3 10l1-5 17-2v4zM9 4.500l2 4M15 3.700l2 4"/>'],
+teatro:['Teatro e radiodramma','Theater und Hörspiel','<path d="M5 4c5 2 9 2 14 0v8c0 5-3 8-7 9-4-1-7-4-7-9zM8.500 10h2M13.500 10h2M9 15c2 2 4 2 6 0"/>'],
+mostra:['Esposizioni','Ausstellungen','<path d="M12 2L7 7M12 2l5 5M3 7h18v13H3zM6 17l4-5 3 3 2-2 3 4"/>']};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONE[k][2]}</svg>`;
+// Il tipo viene dal reiter e dalla prima parola della descrizione
+const tipo=s=>s.r===4?'teatro':/radio|podcast/i.test(s.d[0])?'radio':s.r===0?'libro':s.r===1?(/^(articolo|capitolo|rivista|rassegna|pagina|reportage,)/.test(s.d[0])?'stampa':'libro'):({2:'tv',3:'film',5:'mostra'})[s.r];
+// L'anno è quello della prima edizione, se la scheda la indica
+const anno=s=>s.y||+((s.d[0].match(/prima edizione (\d{4})/)||(s.r===1&&s.e===2?s.t:s.d[0]).match(/\b((?:19|20)\d\d)\b/)||[])[1]||0);
+const ORDINE=Object.keys(ICONE);
+SCHEDE.forEach((s,i)=>{s.n=i;s.tipo=tipo(s);s.anno=anno(s)});
+const anni=[...new Set(SCHEDE.map(s=>s.anno))].sort((a,b)=>(a||9999)-(b||9999));
+$('asse').innerHTML=anni.map((a,i)=>`<section class="anno${!a?' senza':i&&a-anni[i-1]>1?' salto':''}"><ul>${SCHEDE.filter(s=>s.anno===a).sort((x,y)=>!!x.e-!!y.e||ORDINE.indexOf(x.tipo)-ORDINE.indexOf(y.tipo)).map(s=>`<li><button type="button" class="ico${s.e?'':' n'}" data-n="${s.n}" aria-expanded="false" aria-label="${s.t}, ${ICONE[s.tipo][0]}${a?', '+a:''}">${svg(s.tipo)}</button></li>`).join('')}</ul><h3>${a||T('senza data','ohne Jahr')}</h3></section>`).join('');
+// Schede: un gruppo per tipo, prima i titoli sui bambini nascosti
+$('vista-schede').innerHTML=ORDINE.map(k=>`<section class="gruppo"><h3>${svg(k)}<span>${T(ICONE[k][0],ICONE[k][1])}</span></h3><ul class="schede">${SCHEDE.filter(s=>s.tipo===k).sort((x,y)=>!!x.e-!!y.e).map(s=>scheda(s).replace('<li class="scheda"',`<li data-n="${s.n}" class="scheda${s.e?'':' n'}"`)).join('')}</ul></section>`).join('');
+// Filtri: lingua, tema e tipo, uguali per le due viste
+let lin='',tip='';
+$('lingue').innerHTML=[['','Tutte le lingue','Alle Sprachen'],['it','Italiano','Italienisch'],['de','Tedesco','Deutsch'],['fr','Francese','Französisch']].map(([v,it,de])=>`<label><input type="radio" autocomplete="off" name="lin" value="${v}" id="lin-${v||'x'}"${v?'':' checked'}><span>${T(it,de)}</span></label>`).join('');
+$('tipi').innerHTML=['',...ORDINE].map(k=>`<label><input type="radio" autocomplete="off" name="tipo" value="${k}" id="tipo-${k||'x'}"${k?'':' checked'}>${k?svg(k):''}<span>${k?T(ICONE[k][0],ICONE[k][1]):T('Tutti i media','Alle Medien')}</span></label>`).join('');
+$('temi').innerHTML=[['n','Sui bambini nascosti','Über die versteckten Kinder'],['e','Per capire l’epoca, rassegne stampa','Um die Zeit zu verstehen, Medienspiegel']].map(([k,it,de])=>`<label class="${k}"><input type="checkbox" autocomplete="off" id="tema-${k}" checked><span>${T(it,de)}</span></label>`).join('');
+const icone=[...document.querySelectorAll('.ico')];
+const tessere=[...document.querySelectorAll('.schede .scheda')],gruppi=[...document.querySelectorAll('.gruppo')];
+const va=s=>(!lin||s.l.split(' ').includes(lin))&&(!tip||s.tipo===tip)&&$(s.e?'tema-e':'tema-n').checked;
+const filtra=()=>{chiudi();tessere.forEach(t=>t.hidden=!va(SCHEDE[t.dataset.n]));gruppi.forEach(g=>g.hidden=!g.querySelector('.scheda:not([hidden])'));
+  icone.forEach(b=>{const ok=va(SCHEDE[b.dataset.n]);b.classList.toggle('via',!ok);b.disabled=!ok});$('vuoto').hidden=icone.some(b=>!b.disabled)};
+$('lingue').addEventListener('change',e=>{lin=e.target.value;filtra()});
+$('tipi').addEventListener('change',e=>{tip=e.target.value;filtra()});
+$('temi').addEventListener('change',filtra);
+// Piastrella: con il mouse compare da sola, con un clic o un tocco resta aperta
+let aperta=null,ferma=false,attesa;
+const P=document.createElement('div');P.id='piastrella';P.className='scheda';
+function chiudi(){clearTimeout(attesa);if(aperta){aperta.setAttribute('aria-expanded','false');P.remove();aperta=null}ferma=false}
+const apri=b=>{clearTimeout(attesa);if(aperta===b)return;chiudi();aperta=b;b.setAttribute('aria-expanded','true');
+  P.innerHTML=`<button type="button" id="chiudi">${T('Chiudi','Schliessen')}</button>`+scheda(SCHEDE[b.dataset.n]).replace(/^<li class="scheda">|<\/li>$/g,'');
+  const r=b.getBoundingClientRect();P.classList.toggle('alto',r.top>innerHeight/2);$('lato').append(P);P.scrollTop=0;posto()};
+const stretto=matchMedia('(max-width:1000px)');
+// Se in basso non c'è posto, la piastrella sale quanto basta per restare tutta visibile
+const posto=()=>{P.style.transform='';if(!aperta||stretto.matches)return;const q=P.getBoundingClientRect(),giu=Math.min(q.bottom-innerHeight+12,q.top-12);if(giu>0)P.style.transform=`translateY(${-giu}px)`};
+addEventListener('scroll',posto,{passive:true});
+const lascia=()=>{clearTimeout(attesa);if(!ferma&&stretto.matches)attesa=setTimeout(chiudi,300)};
+icone.forEach(b=>{
+  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!ferma){clearTimeout(attesa);attesa=setTimeout(()=>apri(b),aperta?160:0)}});
+  b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')lascia()});
+  b.addEventListener('click',()=>{if(aperta===b&&ferma)chiudi();else{apri(b);ferma=true}})});
+P.addEventListener('pointerenter',()=>clearTimeout(attesa));
+// Chi torna al menu lo trova libero
+document.querySelector('fieldset').addEventListener('pointerenter',()=>{if(!ferma)chiudi()});
+P.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')lascia()});
+P.addEventListener('click',e=>{if(e.target.closest('#chiudi')){const b=aperta;chiudi();b.focus()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&aperta){const b=aperta;chiudi();b.focus()}});
+addEventListener('click',e=>{if(aperta&&!e.target.closest('.ico,#piastrella'))chiudi()});
+addEventListener('resize',chiudi);
+// Due viste della stessa raccolta: i filtri restano quando si cambia vista
+const VISTE=[['asse','Asse del tempo','Zeitachse','<path d="M4 2v20M8 3.500h3v3H8zM8 10.500h3v3H8zM14.500 10.500h3v3h-3zM8 17.500h3v3H8zM14.500 17.500h3v3h-3z"/>'],['schede','Schede','Karten','<path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/>']];
+$('viste').innerHTML=VISTE.map(([id,it,de,p])=>`<button type="button" role="tab" id="tab-${id}" aria-controls="foglio"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg><span>${T(it,de)}</span></button>`).join('');
+const linguette=[...$('viste').children];
+const vista=n=>{chiudi();VISTE.forEach(([id],i)=>{$('vista-'+id).hidden=i!==n;linguette[i].setAttribute('aria-selected',i===n);linguette[i].tabIndex=i===n?0:-1});$('foglio').setAttribute('aria-labelledby',linguette[n].id)};
+const vai=n=>{vista(n);try{history.replaceState(null,'','#'+VISTE[n][0])}catch{}};
+linguette.forEach((t,i)=>{t.addEventListener('click',()=>vai(i));t.addEventListener('keydown',e=>{if(/^Arrow(Left|Right)$/.test(e.key)){vai(1-i);linguette[1-i].focus()}})});
+const daIndirizzo=()=>vista(location.hash==='#schede'?1:0);
+addEventListener('hashchange',daIndirizzo);daIndirizzo();
+// Levetta: la stessa lingua in tutto il sito
+let lingua='it';try{if(localStorage.getItem('nds-lingua')==='de')lingua='de'}catch{}
+const gira=()=>{document.documentElement.lang=lingua;$('leva').setAttribute('aria-checked',lingua==='de')};
+$('leva').addEventListener('click',()=>{lingua=lingua==='de'?'it':'de';try{localStorage.setItem('nds-lingua',lingua)}catch{}gira()});gira();
+}
+</script>
+</body>
+</html>

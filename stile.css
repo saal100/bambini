@@ -137,7 +137,10 @@ a.dentro:focus-visible{outline-offset:-6px}
 .targa{background:var(--paper);color:var(--ink);border:3px solid var(--ink);padding:6px 14px 2px;font:400 32px/1.1 "Special Elite","Courier Prime",monospace}
 .maniglia{position:absolute;bottom:13px;left:50%;width:64px;height:16px;margin-left:-32px;border:3px solid var(--ink);border-radius:8px;background:var(--paper)}
 @media(prefers-reduced-motion:reduce){.serranda{transition:none}}
-.terra{height:12px;background:var(--ink);margin:0 -10px}
+/* Il basamento nero contiene la mediateca */
+.terra{display:flex;align-items:center;justify-content:center;gap:12px;min-height:88px;margin:0 -10px;padding:10px 16px;background:var(--ink);color:#efe4cd;font:400 clamp(26px,3.4vw,34px)/1.1 "Special Elite","Courier Prime",monospace;text-decoration:none}
+.terra span{margin-right:10px;padding-top:6px}.terra:hover{color:#fff}.terra:hover span{text-decoration:underline;text-underline-offset:6px}.terra:focus-visible{outline:3px solid #fff;outline-offset:-7px}
+.terra svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .sotto{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:28px}
 @media(max-width:760px){.muro{grid-template-columns:repeat(2,minmax(0,1fr))}.fin{grid-column:1/-1;min-height:0}.fin.chiusa{grid-column:auto;min-height:150px}}
 /* Gioco: regole numerate e miniature delle carte */
@@ -180,3 +183,5 @@ a.dentro:focus-visible{outline-offset:-6px}
 .gira .retro{padding-top:12px;border-top:2px dashed var(--ink);color:var(--red);font-weight:700}
 .gira .retro b{font:400 24px/1.3 "Special Elite","Courier Prime",monospace}
 @media(max-width:620px){.pellicola{grid-template-columns:repeat(2,minmax(0,1fr))}.pellicola button{font-size:15px}}
+.leggi{max-width:716px;margin-top:22px;padding:18px 22px 20px;background:#efe4cd;border-left:6px solid var(--red)}
+.scena .leggi h4{margin:0 0 8px}.leggi p{max-width:none}.leggi p+p{margin-top:10px}

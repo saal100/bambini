@@ -64,7 +64,7 @@ const w=51,gap='|'+' '.repeat(w)+'|';
 const casa=[' '+'_'.repeat(w)+' ','/'+'/'.repeat(w)+'/',gap,row([open,open,open,shut,open]),gap,row([open,open,door,open,open]),'='.repeat(w+2)].join('\n');
 
 const it={nome:'Nome',classe:'Classe',t1:'Inventa regole',t2:'Confronta i due video',v:['Primo video','Secondo video'],
-  c1:'Individualmente: ricorda le risposte che hai dato e scrivi le regole per la tua giornata.',
+  c1:'Individualmente: ricorda le tue risposte e scrivi le regole per la tua giornata.',
   c2:'Completa le frasi. Scegli gli aggettivi.',t3:'Chi erano i bambini nascosti?',
   t4:'A che cosa pensa la donna allo sportello?',c5:'Individualmente: scrivi i suoi pensieri.',
   c3:'Individualmente: spiega a una persona che non lo sa. Usa almeno tre nomi.',
@@ -72,23 +72,26 @@ const it={nome:'Nome',classe:'Classe',t1:'Inventa regole',t2:'Confronta i due vi
 // Nelle frasi: _ riga breve, = riga intera
 const V={
  a:{n:'A1/A2',...it,
+  c1:'Individualmente: scrivi le regole per la tua giornata.',
   c3:'Individualmente: spiega a una persona che non lo sa. Usa tre nomi.',
   c6:['Penso a …','Ho paura, perché …','Non posso dire che …','Vorrei …'],
   g4:'lo sportello = Schalter · i suoi pensieri = ihre Gedanken · ho paura = ich habe Angst · non posso dire = ich darf nicht sagen · vorrei = ich möchte',
   c4:['Io uso …','Il nome … è giusto, perché …','Il nome … è troppo duro.'],
   g3:'spiega = erkläre es · nascosto = versteckt · l’armadio = Schrank · clandestino = illegal · proibito = verboten · l’ombra = Schatten · l’orfano = Waise · la lucertola = Eidechse · l’infanzia negata = verweigerte Kindheit',
-  g1:'individualmente = Einzelarbeit · ricorda = erinnere dich an · le risposte che hai dato = deine Antworten · le regole per la tua giornata = die Regeln für deinen Tag',
+  g1:'individualmente = Einzelarbeit · le regole per la tua giornata = die Regeln für deinen Tag',
   c:['Sì, posso …','No, non posso …',{se:['faccio rumore,','vado alla finestra,','…'],poi:['mi sentono.','mi vedono.','…']}],
   agg:['informativo|informativ','interessante|interessant','triste|traurig','lungo|lang','breve|kurz','chiaro|klar','difficile|schwierig','semplice|einfach','personale|persönlich','commovente|berührend','impattante|eindrücklich','critico|kritisch','neutrale|neutral','attuale|aktuell'],
   f:['Il primo video è più _ .','Il primo video è meno _ .','Il secondo video è più _ .','Il secondo video è meno _ .','Il video più critico verso la Svizzera è il _ .','Preferisco il _ video,','perché è _ e _ .']},
  b:{n:'B1',...it,c:['Non è permesso …','È vietato …','Non bisogna …','È meglio …','Devo stare attento/a a …','…, altrimenti / sennò …'],
+  c5:'Individualmente: scrivi i suoi pensieri con «io».',
   c6:['Spero che …','Ho paura che …','Devo far finta di …','Se l’impiegato sapesse che …','Mancano ancora … anni, poi …'],
   c4:['Li chiamavano … perché …','Io userei …, perché …','Questo nome mette in evidenza …','Invece il nome … non dice che …'],
   agg:['informativo','impattante','critico','commovente','oggettivo','personale','neutrale','emotivo','superficiale','approfondito','attuale','chiaro','complesso','convincente','provocatorio','equilibrato'],
   f:['Il primo video è più _ , perché =','Il secondo video è più _ , perché =','Il primo video è meno _ del secondo, perché =','Il video più critico verso la Svizzera è il _ , perché =','Il video che mi ha colpito di più è il _ , perché =']},
  m:{n:'Madrelingua',...it,
-  c3:'Individualmente: spiega a una persona che non lo sa. Usa almeno quattro nomi e di’ quale punto di vista c’è dietro ognuno.',
-  c1:'Scrivi un dialogo tra te e mamma o papà. Lei/lui ti spiega le regole da rispettare mentre loro sono al lavoro. Tu reagisci e chiedi precisazioni.',dial:1,
+  c5:'Individualmente: scrivi il suo monologo interiore: che cosa vuole dire e che cosa non può dire?',
+  c3:'Individualmente: spiega a una persona che non lo sa. Usa almeno quattro nomi. Per ogni nome spiega: chi parla così, e perché?',
+  c1:'Scrivi un dialogo tra te e mamma o papà. Lei/lui ti spiega le regole per quando loro sono al lavoro. Tu reagisci e fai domande.',dial:1,
   agg:['informativo','impattante','critico','commovente','oggettivo','distaccato','empatico','incisivo','esaustivo','superficiale','approfondito','sobrio','crudo','retorico','provocatorio','equilibrato','convincente','attuale'],
   f:['Il primo video è più _ , mentre il secondo =','Rispetto al primo, il secondo video è meno _ , perché =','Il più critico verso la Svizzera è il _ , come dimostra =','Il video che mi ha colpito di più è il _ , perché =','Nessuno dei due video dice che =']},
  d:{n:'Deutsch',nome:'Name',classe:'Klasse',t1:'Erfinde Regeln',t2:'Vergleiche die zwei Videos',v:['Erstes Video','Zweites Video'],
@@ -106,7 +109,7 @@ const pagine=v=>`<section class="a4 cop"><h1 class="se">DOSSIER</h1><pre class="
 <section class="a4"><h2>${v.t1}</h2><p class="do">${v.c1}</p>${v.c?`<ul class="chunks">${v.c.map(x=>x.se?scelta(x):`<li>${x}</li>`).join('')}</ul>`:''}<div class="dial">${v.dial?'<div>Mamma:</div><div></div><div>Io:</div><div></div>'.repeat(5):'<div></div>'.repeat(v.g1?13:v.c?17:21)}</div>${v.g1?`<p class="parole">${v.g1}</p>`:''}<span class="num">1</span></section>
 <section class="a4"><h2>${v.t2}</h2><div class="film">${film.map((f,i)=>`<div><h3>${v.v[i]}</h3><div class="schermo"><i></i></div><p class="t" lang="de">«${f[0]}»</p><p class="d">${f[1]}</p></div>`).join('')}</div>
 <p class="do">${v.c2}</p><ul class="agg">${v.agg.map(a=>{const[p,t]=a.split('|');return `<li>${p}${t?` <small>(${t})</small>`:''}</li>`}).join('')}</ul><ol class="frasi">${v.f.map(frase).join('')}</ol><span class="num">2</span></section>
-<section class="a4"><h2>${v.t4}</h2><p class="do">${v.c5}</p><div class="pensa"><img src="video/donna.jpg" alt=""><i></i><i></i><i></i>${v.c6?`<ul class="chunks">${v.c6.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div><div class="dial">${'<div></div>'.repeat(v.g4?13:15)}</div>${v.g4?`<p class="parole">${v.g4}</p>`:''}<span class="num">3</span></section>
+<section class="a4"><h2>${v.t4}</h2><p class="do">${v.c5}</p><div class="pensa"><img src="video/donna.jpg" alt=""><i></i><i></i><i></i>${v.c6?`<ul class="chunks">${v.c6.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div><div class="dial">${'<div></div>'.repeat(v.g4?13:v.dial?14:15)}</div>${v.g4?`<p class="parole">${v.g4}</p>`:''}<span class="num">3</span></section>
 <section class="a4"><h2>${v.t3}</h2><p class="do">${v.c3}</p><ul class="agg">${v.nomi.map(x=>`<li>${x}</li>`).join('')}</ul>${v.c4?`<ul class="chunks">${v.c4.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="dial">${'<div></div>'.repeat(v.g3?13:v.c4?15:17)}</div>${v.g3?`<p class="parole">${v.g3}</p>`:''}<span class="num">4</span></section>`;
 const misura=()=>{$('fogli').style.zoom=Math.min(1,(document.documentElement.clientWidth-16)/794)};
 const scegli=k=>{document.documentElement.lang=k==='d'?'de':'it';$('fogli').innerHTML=pagine(V[k]);misura()};
